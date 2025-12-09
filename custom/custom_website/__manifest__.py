@@ -7,8 +7,7 @@
     'summary': 'Flipbook PDF/Image viewer using Turn.js',
     'depends': ['base', 'website'],
     'data': [
-        # Optional, only if you later add QWeb or templates
-        # 'views/flipbook_template.xml',
+        "views/custom_crm.xml"
     ],
     'assets': {
         'web.assets_frontend': [
