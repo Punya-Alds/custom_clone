@@ -1,0 +1,64 @@
+<odoo>
+    <template id="otp_verify_template" name="OTP Verification">
+        <t t-call="website.layout">
+            <div class="container mt-5 mb-5">
+                <div class="row justify-content-center">
+                    <div class="col-md-5 col-lg-4">
+                        <div class="card shadow-sm">
+                            <div class="card-body">
+
+                                <h4 class="text-center mb-3">
+                                    Verify OTP
+                                </h4>
+
+                                <p class="text-muted text-center">
+                                    Enter the one-time password sent to your mobile number
+                                </p>
+
+                                <!-- Error Message -->
+                                <t t-if="error">
+                                    <div class="alert alert-danger" role="alert">
+                                        <t t-esc="error"/>
+                                    </div>
+                                </t>
+
+                                <!-- OTP Form -->
+                                <form action="/web/otp/verify" method="post">
+                                    <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+
+                                    <div class="mb-3">
+                                        <label for="otp" class="form-label">OTP</label>
+                                        <input
+                                            type="text"
+                                            id="otp"
+                                            name="otp"
+                                            class="form-control"
+                                            placeholder="Enter OTP"
+                                            maxlength="6"
+                                            pattern="[0-9]{4,6}"
+                                            required="required"
+                                        />
+                                    </div>
+
+                                    <div class="d-grid">
+                                        <button type="submit" class="btn btn-primary">
+                                            Verify OTP
+                                        </button>
+                                    </div>
+                                </form>
+
+                                <!-- Resend OTP -->
+                                <div class="text-center mt-3">
+                                    <a href="/web/otp/resend" class="text-muted">
+                                        Resend OTP
+                                    </a>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+</odoo>
