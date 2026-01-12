@@ -12,7 +12,14 @@ class CustomProductApi(http.Controller):
     @http.route('/api/categories', type='http', auth='public', csrf=False)
     def get_categories(self):
         try:
-            categories = request.env['product.category'].sudo().search([])
+            parent = request.env['product.category'].sudo().search(
+                [('name', '=', 'Auric Category')],
+                limit=1
+            )
+
+            categories = request.env['product.category'].sudo().search([
+                ('parent_id', '=', parent.id)
+            ])
             data = [
                 {"id": c.id, "name": c.name}
                 for c in categories
