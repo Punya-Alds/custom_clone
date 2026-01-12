@@ -1,0 +1,137 @@
+<style>
+  .o_wsale_product_details_content_section.o_wsale_product_details_content_section_attributes.mb-4 {
+    display: none !important;
+  }
+
+  .options-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    max-width: 500px;
+  }
+
+  .option-card {
+    background: #f8fff8;
+    border: 2px solid #b3e1b3;
+    border-radius: 12px;
+    padding: 15px;
+    text-align: center;
+    cursor: pointer;
+    position: relative;
+    transition: 0.3s;
+  }
+
+  .option-card:hover {
+    transform: scale(1.02);
+  }
+
+  .option-card.active {
+    border: 3px solid #1c7c1c;
+    box-shadow: 0 0 10px rgba(0, 128, 0, 0.3);
+  }
+
+  .bestseller {
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #1c7c1c;
+    color: #fff;
+    font-size: 12px;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-weight: bold;
+  }
+
+  .title {
+    font-weight: bold;
+    font-size: 16px;
+    margin-top: 10px;
+  }
+
+  .price {
+    font-size: 18px;
+    font-weight: bold;
+    margin-top: 5px;
+  }
+
+  .per-ml {
+    font-size: 14px;
+    color: #333;
+    margin-top: 3px;
+  }
+</style>
+
+<div class="options-container" id="options"></div>
+<script>
+  const container = document.getElementById("options");
+
+  // Extract template ID from URL (slug-name-123)
+  const urlParts = window.location.pathname.split("-");
+  const templateId = parseInt(urlParts[urlParts.length - 1]);
+
+  if (isNaN(templateId)) {
+    container.innerHTML = "<p>Invalid product template ID.</p>";
+  } else {
+    fetch(`/api/product-by-id?id=${templateId}`)
+      .then((res) => res.json())
+      .then((data) => {
+        console.log("API response:", data);
+
+        if (!data.products || !data.products.length) {
+          container.innerHTML = "<p>No product found.</p>";
+          return;
+        }
+
+        const product = data.products[0];
+        const variants = product.variants || [];
+
+        if (!variants.length) {
+          container.innerHTML = "<p>No variants available.</p>";
+          return;
+        }
+
+        variants.forEach((variant) => {
+          // Extract numeric quantity from variant name (e.g. 2kg → 2)
+          let qty = 0;
+          const match = variant.name && variant.name.match(/(\d+)/);
+          if (match) qty = parseInt(match[1]);
+
+          const card = document.createElement("div");
+          card.className = "option-card";
+
+          card.innerHTML = `
+            <div class="title">${variant.name}</div>
+            <div class="price">₹${variant.final_price.toLocaleString()}</div>
+            ${
+              qty
+                ? `<div class="per-ml">(₹${(variant.final_price / qty).toFixed(
+                    2
+                  )}/kg)</div>`
+                : ""
+            }
+          `;
+
+          card.addEventListener("click", () => {
+            document
+              .querySelectorAll(".option-card")
+              .forEach((c) => c.classList.remove("active"));
+
+            card.classList.add("active");
+
+            console.log("Selected variant:", variant);
+
+            // 👉 here is where you SHOULD update hidden input / add-to-cart logic
+            // example:
+            // document.querySelector('input[name="product_id"]').value = variant.product_id;
+          });
+
+          container.appendChild(card);
+        });
+      })
+      .catch((err) => {
+        console.error("API error:", err);
+        container.innerHTML = "<p>Failed to load variants.</p>";
+      });
+  }
+</script>

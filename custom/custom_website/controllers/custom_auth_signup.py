@@ -11,6 +11,7 @@ from odoo.exceptions import UserError
 from odoo.tools.translate import LazyTranslate
 from odoo.http import request
 from markupsafe import Markup
+import json
 
 _lt = LazyTranslate(__name__)
 _logger = logging.getLogger(__name__)
@@ -18,50 +19,35 @@ _logger = logging.getLogger(__name__)
 LOGIN_SUCCESSFUL_PARAMS.add('account_created')
 
 class CustomAuthHandler(Home):
-
+    '''
 
     @http.route('/web/signup', type='http', auth='public', website=True, sitemap=False, captcha='signup', list_as_website_content=_lt("Sign Up"))
     def web_auth_signup(self, *args, **kw):
-        print(f"Sign up called")
-        print(f"Args: {args}")
-        print(f"kw: {kw}")
         qcontext = self.get_auth_signup_qcontext()
-        qcontext['mobile'] = kw.get("mobile")
-        print(f"Context: {qcontext}")
 
         if not qcontext.get('token') and not qcontext.get('signup_enabled'):
             raise werkzeug.exceptions.NotFound()
 
         if 'error' not in qcontext and request.httprequest.method == 'POST':
             try:
-                print(f"Initiating Sign up process")
                 self.do_signup(qcontext)
-                print(f"Sign up process done")
-                return request.render('custom_website.otp_verify_template', qcontext)
 
                 # Set user to public if they were not signed in by do_signup
                 # (mfa enabled)
-                print(f"1111111111111111")
-                '''if request.session.uid is None:
-                    print(f"222222222222222222")
+                if request.session.uid is None:
                     public_user = request.env.ref('base.public_user')
                     request.update_env(user=public_user)
 
                 # Send an account creation confirmation email
-                print(f"3333333333333333")
                 User = request.env['res.users']
                 user_sudo = User.sudo().search(
                     User._get_login_domain(qcontext.get('login')), order=User._get_login_order(), limit=1
                 )
-                print(f"4444444444444444444444: {user_sudo}")
                 template = request.env.ref('auth_signup.mail_template_user_signup_account_created', raise_if_not_found=False)
-                print(f"5555555555555555")
                 if user_sudo and template:
-                    print(f"6666666666666666666")
                     template.sudo().send_mail(user_sudo.id, force_send=True)
                 request.update_context(skip_captcha_login=SKIP_CAPTCHA_LOGIN)
-                print(f"777777777777777777777")
-                return self.web_login(*args, **kw)'''
+                return self.web_login(*args, **kw)
             except UserError as e:
                 qcontext['error'] = e.args[0]
             except (SignupError, AssertionError) as e:
@@ -74,22 +60,18 @@ class CustomAuthHandler(Home):
                     qcontext['error'] = _("Could not create a new account.") + Markup('<br/>') + str(e)
 
         elif 'signup_email' in qcontext:
-            print(f"Going in elif")
             user = request.env['res.users'].sudo().search([('email', '=', qcontext.get('signup_email')), ('state', '!=', 'new')], limit=1)
-            print(f"User: {user}")
             if user:
-                print(f"88888888888888888888888")
                 return request.redirect('/web/login?%s' % url_encode({'login': user.login, 'redirect': '/web'}))
 
         response = request.render('auth_signup.signup', qcontext)
-        print(f"Final Response: {response}")
         response.headers['X-Frame-Options'] = 'SAMEORIGIN'
         response.headers['Content-Security-Policy'] = "frame-ancestors 'self'"
         return response
 
 
     def _prepare_signup_values(self, qcontext):
-        values = { key: qcontext.get(key) for key in ('login', 'name', 'password', 'mobile') }
+        values = { key: qcontext.get(key) for key in ('login', 'name', 'password') }
         if not values:
             raise UserError(_("The form was not properly filled in."))
         if values.get('password') != qcontext.get('confirm_password'):
@@ -101,26 +83,197 @@ class CustomAuthHandler(Home):
         return values
 
     def do_signup(self, qcontext, do_login=True):
-        print(f"Calling do_signup ")
         """ Shared helper that creates a res.partner out of a token """
         values = self._prepare_signup_values(qcontext)
-        print(f"Values: {values}")
-        print(f"Sign up with values calling")
         self._signup_with_values(qcontext.get('token'), values, do_login)
-        print(f"Sign up with values callled")
-        # request.env.cr.commit()
+        request.env.cr.commit()
 
     def _signup_with_values(self, token, values, do_login):
-        print(f"Calling _signup_with_values ")
-        self.validate_mobile_in_partner(values.get('mobile'))
-        # login, password = request.env['res.users'].sudo().signup(values, token)
-        # print(f"Login : {login}")
-        # print(f"Password : {password}")
-        # credential = {'login': login, 'password': password, 'type': 'password'}
-        # if do_login:
-        #     request.session.authenticate(request.env, credential)
+        login, password = request.env['res.users'].sudo().signup(values, token)
+        credential = {'login': login, 'password': password, 'type': 'password'}
+        if do_login:
+            request.session.authenticate(request.env, credential)
+
+    '''
 
 
+    @http.route('/web/signup', type='http', auth='public', website=True,
+                sitemap=False, captcha='signup',
+                list_as_website_content=_lt("Sign Up"))
+    def web_auth_signup(self, *args, **kw):
+        _logger.info("🔵 Signup request received. Method=%s Params=%s",
+                    request.httprequest.method, kw)
+
+        qcontext = self.get_auth_signup_qcontext()
+        _logger.debug("🟡 Signup qcontext initialized: %s", qcontext)
+
+        if not qcontext.get('token') and not qcontext.get('signup_enabled'):
+            _logger.warning("🔴 Signup not allowed: no token & signup disabled")
+            raise werkzeug.exceptions.NotFound()
+
+        if 'error' not in qcontext and request.httprequest.method == 'POST':
+            try:
+                _logger.info("🟢 Processing signup for login=%s",
+                            qcontext.get('login'))
+
+                self.do_signup(qcontext)
+
+                _logger.info("✅ Signup successful for login=%s",
+                            qcontext.get('login'))
+
+                if request.session.uid is None:
+                    public_user = request.env.ref('base.public_user')
+                    request.update_env(user=public_user)
+                    _logger.debug("ℹ️ User reset to public after signup")
+
+                User = request.env['res.users']
+                user_sudo = User.sudo().search(
+                    User._get_login_domain(qcontext.get('login')),
+                    order=User._get_login_order(),
+                    limit=1
+                )
+
+                if user_sudo:
+                    _logger.info(
+                        "👤 User record found: id=%s login=%s partner_id=%s",
+                        user_sudo.id,
+                        user_sudo.login,
+                        user_sudo.partner_id.id if user_sudo.partner_id else None
+                    )
+
+                template = request.env.ref(
+                    'auth_signup.mail_template_user_signup_account_created',
+                    raise_if_not_found=False
+                )
+                if user_sudo and template:
+                    template.sudo().send_mail(user_sudo.id, force_send=True)
+                    _logger.info("📧 Signup confirmation email sent to user_id=%s",
+                                user_sudo.id)
+
+                request.update_context(skip_captcha_login=SKIP_CAPTCHA_LOGIN)
+                return self.web_login(*args, **kw)
+
+            except UserError as e:
+                _logger.error("❌ Signup UserError: %s", e)
+                qcontext['error'] = e.args[0]
+
+            except (SignupError, AssertionError) as e:
+                _logger.exception("❌ Signup internal error")
+                User = request.env['res.users']
+                if User.sudo().with_context(active_test=False).search_count(
+                    User._get_login_domain(qcontext.get('login')), limit=1
+                ):
+                    qcontext["error"] = _(
+                        "Another user is already registered using this email address."
+                    )
+                else:
+                    qcontext['error'] = _("Could not create a new account.") + Markup('<br/>') + str(e)
+
+        elif 'signup_email' in qcontext:
+            user = request.env['res.users'].sudo().search(
+                [('email', '=', qcontext.get('signup_email')),
+                ('state', '!=', 'new')],
+                limit=1
+            )
+            if user:
+                _logger.info("🔁 Existing user found, redirecting to login: %s",
+                            user.login)
+                return request.redirect(
+                    '/web/login?%s' % url_encode({
+                        'login': user.login,
+                        'redirect': '/web'
+                    })
+                )
+
+        response = request.render('auth_signup.signup', qcontext)
+        response.headers['X-Frame-Options'] = 'SAMEORIGIN'
+        response.headers['Content-Security-Policy'] = "frame-ancestors 'self'"
+        return response
+
+
+    def _prepare_signup_values(self, qcontext):
+        _logger.debug("🟡 Preparing signup values")
+
+        values = {key: qcontext.get(key) for key in ('login', 'name', 'password')}
+        _logger.debug("🟡 Raw signup values: %s", values)
+
+        if not values:
+            _logger.error("❌ Signup form empty")
+            raise UserError(_("The form was not properly filled in."))
+
+        if values.get('password') != qcontext.get('confirm_password'):
+            _logger.warning("❌ Password mismatch for login=%s",
+                            values.get('login'))
+            raise UserError(_("Passwords do not match; please retype them."))
+
+        supported_lang_codes = [
+            code for code, _ in request.env['res.lang'].get_installed()
+        ]
+        lang = request.env.context.get('lang', '')
+        if lang in supported_lang_codes:
+            values['lang'] = lang
+
+        _logger.info("✅ Signup values prepared for login=%s",
+                    values.get('login'))
+        return values
+
+
+    def do_signup(self, qcontext, do_login=True):
+        _logger.info("🟢 Starting do_signup for login=%s",
+                    qcontext.get('login'))
+
+        values = self._prepare_signup_values(qcontext)
+
+        self._signup_with_values(qcontext.get('token'), values, do_login)
+
+        request.env.cr.commit()
+        _logger.info("💾 Database committed after signup")
+
+
+    def _signup_with_values(self, token, values, do_login):
+        _logger.info("🟢 Creating user via signup() for login=%s",
+                    values.get('login'))
+
+        login, password = request.env['res.users'].sudo().signup(values, token)
+
+        _logger.info("✅ res.users created: login=%s", login)
+
+        user = request.env['res.users'].sudo().search(
+            [('login', '=', login)],
+            limit=1
+        )
+
+        if user:
+            _logger.info(
+                "👤 User confirmed: user_id=%s partner_id=%s",
+                user.id,
+                user.partner_id.id if user.partner_id else None
+            )
+
+            program_obj = request.env['loyalty.program'].sudo().search([("name",'=','NEW50OFF')], limit=1)
+
+            if program_obj:
+
+                coupon = request.env['loyalty.card'].sudo().create(
+                    {
+                        "points": 1.0,
+                        "program_id": program_obj.id,
+                        "partner_id": user.partner_id.id
+                    }
+                )
+
+            # 🎯 THIS IS THE SAFEST PLACE TO CREATE CRM LEAD
+            # request.env['crm.lead'].sudo().create({...})
+
+        if do_login:
+            credential = {'login': login, 'password': password, 'type': 'password'}
+            request.session.authenticate(request.env, credential)
+            _logger.info("🔐 User authenticated after signup: %s", login)
+
+
+
+
+#  CUSTOM#################################################################################
     def validate_mobile_in_partner(self, mobile):
         try:
             partner = request.env['res.partner'].sudo().search(
@@ -193,6 +346,5 @@ class CustomAuthHandler(Home):
                 raise UserError(_(f"Otp send failed on email: {e}"))
         except Exception as e:
             raise UserError(_(f"Otp send failed on email: {e}"))
-
 
     

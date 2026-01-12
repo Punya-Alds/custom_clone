@@ -1,0 +1,197 @@
+<!-- ================= CUSTOM PRICE BLOCK ================= -->
+<div id="custom-price-block" class="cpb-wrapper d-none">
+  <div class="description" id="product-description">Loading description...</div>
+  <!-- MEMBERS PRICE BANNER (REPLACED GST TAG) -->
+  <div class="member-banner">
+    <div class="member-left">
+      <span class="member-badge">COLLECTIVE</span>
+      <span class="member-text">
+        Membersip@ <strong id="member-price">₹ 500</strong>
+      </span>
+    </div>
+
+    <a href="/membership" class="member-cta">
+      Join Auric Circle<span class="arrow">›</span>
+    </a>
+  </div>
+
+  <div class="features">
+    <div class="feature">
+      <img
+        src="https://twobrothersindiashop.com/cdn/shop/files/Product_page_USPS_1_-961_75017cdd-1218-4213-a6e8-c8ebeebfd664.png?v=1759324614"
+        loading="lazy"
+      />
+    </div>
+    <div class="feature">
+      <img
+        src="https://twobrothersindiashop.com/cdn/shop/files/Product_page_USPS_1_-962.png?v=1759324613"
+        loading="lazy"
+      />
+    </div>
+    <div class="feature">
+      <img
+        src="https://twobrothersindiashop.com/cdn/shop/files/Product_page_USPS_1_-963.png?v=1759324614"
+        loading="lazy"
+      />
+    </div>
+    <div class="feature">
+      <img
+        src="https://twobrothersindiashop.com/cdn/shop/files/Product_page_USPS_1_-964.png?v=1759324614"
+        loading="lazy"
+      />
+    </div>
+  </div>
+</div>
+
+<!-- ================= CSS ================= -->
+<style>
+  .cpb-wrapper {
+    margin-top: 12px;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  /* MEMBERS BANNER */
+  .member-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #f4f9f6;
+    border-radius: 6px;
+    padding: 8px 12px;
+    margin: 8px 0 14px;
+    gap: 10px;
+  }
+
+  .member-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .member-badge {
+    background: #1a9d0b;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 3px;
+    letter-spacing: 0.4px;
+  }
+
+  .member-text {
+    color: #222;
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  .member-text strong {
+    color: #1a9d0b;
+  }
+
+  .member-cta {
+    color: #a86f24;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .member-cta .arrow {
+    font-size: 18px;
+    line-height: 1;
+  }
+
+  .description {
+    font-size: 14px;
+    color: #555;
+    margin-bottom: 14px;
+  }
+
+  .features {
+    display: flex;
+    gap: 10px;
+    justify-content: space-between;
+  }
+
+  .feature img {
+    max-height: 95px;
+    object-fit: contain;
+    display: block;
+    margin: auto;
+  }
+
+  /* MOBILE */
+  @media (max-width: 768px) {
+    .member-banner {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+    }
+    .features {
+      gap: 6px;
+    }
+    .product_price.d-inline-block.decimal_precision {
+      width: 100%;
+    }
+  }
+</style>
+
+<!-- ================= JS ================= -->
+<script>
+  (function () {
+    function insertBlock() {
+      const priceContainer = document.querySelector(
+        'div[name="product_price_container"]'
+      );
+      const block = document.getElementById("custom-price-block");
+
+      if (!priceContainer || !block) return;
+      if (priceContainer.nextElementSibling === block) return;
+
+      priceContainer.insertAdjacentElement("afterend", block);
+      block.classList.remove("d-none");
+      priceContainer.classList.remove("justify-content-end");
+    }
+
+    function fetchProductData() {
+      const parts = window.location.pathname.split("-");
+      const templateId = parseInt(parts[parts.length - 1]);
+      if (!templateId) return;
+
+      fetch(`/api/product-by-id/?id=${templateId}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({}),
+      })
+        .then((res) => res.json())
+        .then((data) => {
+          const price = Number(data.products[0].price || 0);
+
+          // OPTIONAL: adjust logic if member price differs
+
+          document.getElementById("product-description").textContent =
+            data.products[0].description || "";
+        })
+        .catch(() => {
+          document.getElementById("product-description").textContent =
+            "Unable to load product details";
+        });
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      insertBlock();
+      fetchProductData();
+    });
+
+    /* Re-run on variant change */
+    document.addEventListener("change", (e) => {
+      if (e.target.closest(".js_product")) {
+        setTimeout(insertBlock, 50);
+        setTimeout(fetchProductData, 80);
+      }
+    });
+  })();
+</script>

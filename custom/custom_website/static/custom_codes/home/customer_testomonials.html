@@ -1,0 +1,224 @@
+<style>
+  /* ===== SECTION HEADER ===== */
+  .carousel-section-header {
+    text-align: center;
+    margin-bottom: 10px;
+  }
+
+  .carousel-section-title {
+    font-size: 26px;
+    font-weight: 700;
+    color: #40362b;
+    margin-bottom: 6px;
+  }
+
+  .carousel-section-desc {
+    font-size: 15px;
+    color: #6b6b6b;
+    margin-bottom: 20px;
+  }
+
+  /* ===== CAROUSEL ===== */
+  .carousel-container {
+    overflow: hidden;
+    width: 100%;
+    margin: 30px 0;
+  }
+
+  .carousel-track {
+    display: flex;
+    gap: 20px;
+    padding: 15px;
+    width: max-content;
+    will-change: transform;
+  }
+
+  .testimonial-card {
+    background: #fff;
+    padding: 20px;
+    border-radius: 14px;
+    width: 260px;
+    min-width: 260px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    text-align: center;
+  }
+
+  .quote-icon {
+    font-size: 28px;
+    color: #c57b36;
+    margin-bottom: 10px;
+  }
+
+  .testimonial-text {
+    font-size: 14px;
+    color: #4f4f4f;
+    margin-bottom: 15px;
+    line-height: 1.4;
+  }
+
+  .profile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .profile img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+  }
+
+  .profile-name {
+    font-size: 14px;
+    font-weight: bold;
+    color: #40362b;
+  }
+
+  .profile-role {
+    font-size: 12px;
+    color: #7a6a5a;
+  }
+
+  @media (max-width: 500px) {
+    .testimonial-card {
+      width: 220px;
+      min-width: 220px;
+    }
+
+    .carousel-section-title {
+      font-size: 22px;
+    }
+  }
+</style>
+
+<div class="carousel-section-header">
+  <div class="carousel-section-title">Real Kitchen Feedback</div>
+</div>
+
+<div class="carousel-container">
+  <div class="carousel-track">
+    <div class="testimonial-card">
+      <div class="quote-icon">❝</div>
+      <p class="testimonial-text">
+        The wheat flour was tasty to begin with, there was a certain aromatic
+        freshness to it...
+      </p>
+      <div class="profile">
+        <img src="https://i.pravatar.cc/40?img=12" loading="lazy" />
+        <div class="profile-name">Vikram Joshi</div>
+        <div class="profile-role">
+          Textile Technologist &amp; Owner, Rangotri Jaipur
+        </div>
+      </div>
+    </div>
+
+    <div class="testimonial-card">
+      <div class="quote-icon">❝</div>
+      <p class="testimonial-text">
+        Amazing bread made from your emmer wheat flour — really wonderful!
+      </p>
+      <div class="profile">
+        <img
+          src="https://auricmills.com/web/image/2053-08e7f12c/icon-7797704_640.webp"
+          loading="lazy"
+        />
+        <div class="profile-name">Mr. Alok Sharma</div>
+        <div class="profile-role">Steinmuhle Artisan Baker</div>
+      </div>
+    </div>
+
+    <div class="testimonial-card">
+      <div class="quote-icon">❝</div>
+      <p class="testimonial-text">
+        Jowar atta rotis are really tasty and fluffy. I felt lighter instantly.
+      </p>
+      <div class="profile">
+        <img
+          src="https://auricmills.com/web/image/2053-08e7f12c/icon-7797704_640.webp"
+          loading="lazy"
+        />
+        <div class="profile-name">Manoj Gupta</div>
+        <div class="profile-role">IT Hardware Businessman</div>
+      </div>
+    </div>
+
+    <div class="testimonial-card">
+      <div class="quote-icon">❝</div>
+      <p class="testimonial-text">
+        First time trying Auric Mills flour, rotis felt soft &amp; tasty.
+      </p>
+      <div class="profile">
+        <img
+          src="https://media.licdn.com/dms/image/v2/D5603AQGSSgL6QmRwVA/profile-displayphoto-scale_400_400/B56Zq2m5a1IYAg-/0/1764000242907?e=2147483647&amp;v=beta&amp;t=5u0_21aoIVOhYCvFC1smMwLguBFVhAozZWPS011h_E4"
+          loading="lazy"
+        />
+        <div class="profile-name">Mr. Irfan Khan</div>
+        <div class="profile-role">Director, Runners Club Jaipur</div>
+      </div>
+    </div>
+
+    <div class="testimonial-card">
+      <div class="quote-icon">❝</div>
+      <p class="testimonial-text">
+        Auric Mills atta — soft texture, great taste, no heaviness.
+      </p>
+      <div class="profile">
+        <img
+          src="https://auricmills.com/web/image/2053-08e7f12c/icon-7797704_640.webp"
+          loading="lazy"
+        />
+        <div class="profile-name">Veena Agrawal</div>
+        <div class="profile-role">Food Enthusiast</div>
+      </div>
+    </div>
+
+    <div class="testimonial-card">
+      <div class="quote-icon">❝</div>
+      <p class="testimonial-text">
+        We now buy flour only from Auric Mills. It’s worth it.
+      </p>
+      <div class="profile">
+        <img
+          src="https://auricmills.com/web/image/2053-08e7f12c/icon-7797704_640.webp"
+          loading="lazy"
+        />
+        <div class="profile-name">Kiran Bhosle</div>
+        <div class="profile-role">Working Mom</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function () {
+    const track = document.querySelector(".carousel-track");
+    let speed = 0.5;
+    let pos = 0;
+    let paused = false;
+
+    function loop() {
+      if (!paused) {
+        pos -= speed;
+        track.style.transform = `translateX(${pos}px)`;
+
+        const first = track.children[0];
+        const gap = parseInt(getComputedStyle(track).gap) || 20;
+        const width = first.offsetWidth + gap;
+
+        if (Math.abs(pos) >= width) {
+          pos += width;
+          track.appendChild(first);
+        }
+      }
+      requestAnimationFrame(loop);
+    }
+
+    track.addEventListener("mouseenter", () => (paused = true));
+    track.addEventListener("mouseleave", () => (paused = false));
+    track.addEventListener("touchstart", () => (paused = true));
+    track.addEventListener("touchend", () => (paused = false));
+
+    loop();
+  })();
+</script>

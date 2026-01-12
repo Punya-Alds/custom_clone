@@ -5,15 +5,13 @@
     'license': 'LGPL-3',
     'category': 'custom',
     'summary': 'Flipbook PDF/Image viewer using Turn.js',
-    'depends': ['base', 'website', 'auth_signup', 'crm'],
+    'depends': ['base', 'website', 'auth_signup', 'crm', 'website_sale'],
     'data': [
-        "views/custom_auth_signup_login_template.xml",
         "views/custom_crm.xml",
-        "views/otp_template.xml"
     ],
     'assets': {
         'web.assets_frontend': [
-            '/web_flipbook/static/src/js/turn.min.js',
+            '/custom_website/static/src/js/turn.min.js',
         ],
     },
     'installable': True,

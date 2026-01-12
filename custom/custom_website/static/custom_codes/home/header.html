@@ -1,0 +1,114 @@
+<style>
+  /* ---------------- RESET / FIXES ---------------- */
+  .s_embed_code_embedded.o_not_editable.container-fluid {
+    padding: 0 !important;
+    --gutter-x: 0 !important;
+  }
+
+  .badge.text-bg-primary {
+    display: none !important;
+  }
+
+  .row s_nb_column_fixed o_grid_mode {
+    display: none !important;
+  }
+
+  /* ---------------- DESKTOP HEADER ---------------- */
+  .navbar-expand-lg .navbar-nav {
+    gap: 55px;
+  }
+
+  .navbar-brand img,
+  .o_logo {
+    height: 60px !important;
+    width: auto !important;
+    margin-left: 60px !important;
+  }
+
+  /* ---------------- TABLET ---------------- */
+  @media (max-width: 992px) {
+    .navbar-expand-lg .navbar-nav {
+      gap: 35px;
+    }
+
+    .navbar-brand img,
+    .o_logo {
+      height: 65px !important;
+      margin-left: 40px !important;
+    }
+  }
+
+  /* ---------------- MOBILE HEADER CENTER ALIGN ---------------- */
+  @media (max-width: 767px) {
+    .navbar {
+      justify-content: center !important;
+    }
+
+    .navbar-brand {
+      margin: 0 auto !important;
+      display: flex !important;
+      justify-content: center !important;
+      width: 100%;
+    }
+
+    .navbar-brand img,
+    .o_logo {
+      height: 55px !important;
+      margin-left: 0 !important;
+      margin-right: 0 !important;
+    }
+
+    .navbar-toggler {
+      position: absolute;
+      left: 15px;
+    }
+
+    header .navbar-brand.logo img {
+      max-height: 3rem;
+    }
+  }
+
+  /* ---------------- MARQUEE ---------------- */
+  .marquee-wrapper {
+    display: none;
+  }
+
+  @media (max-width: 767px) {
+    .marquee-wrapper {
+      display: block;
+      background-color: #c1812b !important;
+      color: #ffffff;
+      overflow: hidden;
+      white-space: nowrap;
+      padding: 3px 0;
+    }
+
+    .marquee-content {
+      display: inline-block;
+      padding-left: 100%;
+      animation: marquee 34s linear infinite;
+      font-weight: 500;
+      font-size: 12px;
+    }
+
+    .marquee-content span {
+      margin-right: 60px;
+    }
+  }
+
+  @keyframes marquee {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(-100%);
+    }
+  }
+</style>
+<div class="marquee-wrapper">
+  <div class="marquee-content">
+    <span>🎉 Flat ₹50 OFF on your first purchase</span>
+    <span>✨ Sign up for FREE Auric Membership</span>
+    <span>🔥 150+ orders placed yesterday</span>
+  </div>
+</div>

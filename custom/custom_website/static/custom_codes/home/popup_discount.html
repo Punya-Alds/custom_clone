@@ -1,0 +1,110 @@
+<div id="promoPopup" class="popup-overlay">
+  <div class="popup-box" id="popupClickable">
+    <span class="popup-close" id="popupClose">×</span>
+  </div>
+</div>
+
+<style>
+  /* Overlay */
+  .popup-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+  }
+
+  /* Popup box */
+  .popup-box {
+    width: 620px;
+    max-width: 90%;
+    height: 480px;
+    border-radius: 16px;
+    background-image: url("/custom_website/static/src/img/coupon.png");
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    cursor: pointer;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    transition: transform 0.3s ease;
+  }
+
+  .popup-box:hover {
+    transform: scale(1.02);
+  }
+
+  /* Close button */
+  .popup-close {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    font-size: 22px;
+    font-weight: bold;
+    color: #fff;
+    background: rgba(0, 0, 0, 0.5);
+    width: 32px;
+    height: 32px;
+    line-height: 30px;
+    text-align: center;
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 2;
+  }
+
+  /* Tablet */
+  @media (max-width: 768px) {
+    .popup-box {
+      height: 240px;
+    }
+  }
+
+  /* Mobile */
+  @media (max-width: 480px) {
+    .popup-box {
+      height: 210px;
+      border-radius: 12px;
+    }
+  }
+</style>
+
+<script>
+  const popup = document.getElementById("promoPopup");
+  const closeBtn = document.getElementById("popupClose");
+  const popupClickable = document.getElementById("popupClickable");
+
+  // Show popup after 5 seconds
+  setTimeout(() => {
+    popup.style.display = "flex";
+  }, 5000);
+
+  // Close popup
+  closeBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    popup.style.display = "none";
+  });
+
+  popupClickable.addEventListener("click", () => {
+    fetch("/web/is-user", {
+      method: "POST",
+      credentials: "include", // IMPORTANT for session cookies
+    })
+      .then((res) => res.json())
+      .then((data) => {
+        popup.style.display = "none";
+
+        if (data.user === true) {
+          // Logged-in user → products page
+          window.location.href = "/shop";
+        } else {
+          // Guest user → signup page
+          window.location.href = "/web/signup";
+        }
+      })
+      .catch((err) => {
+        console.error("API Error:", err);
+        popup.style.display = "none";
+      });
+  });
+</script>

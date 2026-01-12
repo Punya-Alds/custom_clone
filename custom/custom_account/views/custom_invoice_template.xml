@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <template id="custom_remove_description" inherit_id="account.report_invoice_document">
+
+    <xpath expr="//td[@name='account_invoice_line_name']/span" position="replace">
+        <span t-if="line.display_type == 'product' and line.product_id"
+              t-field="line.product_id.name"/>
+    </xpath>
+
+  </template>
+
+  <template id="custom_show_amount_with_taxes" inherit_id="account.report_invoice_document">
+    <xpath expr="//td[@name='td_subtotal']/span[@t-field='line.price_subtotal']"
+           position="replace"/>
+    <xpath expr="//td[@name='td_subtotal']/span[1]" position="replace">
+        <span class="text-nowrap" t-field="line.price_total"/>
+    </xpath>
+  </template>
+
+</odoo>

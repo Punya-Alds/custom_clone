@@ -1,0 +1,177 @@
+<style>
+  /* ===== SECTION HEADER ===== */
+  .tm-section-header {
+    text-align: center;
+    margin-bottom: 10px;
+  }
+
+  .tm-section-title {
+    font-size: 26px;
+    font-weight: 700;
+    color: #40362b;
+    margin-bottom: 6px;
+  }
+
+  .tm-section-desc {
+    font-size: 15px;
+    color: #6b6b6b;
+    margin-bottom: 20px;
+  }
+
+  /* ===== COMMON ===== */
+  .tm-carousel-wrapper {
+    overflow: hidden;
+    width: 100%;
+    margin: 0px 0;
+  }
+
+  .tm-carousel-track {
+    display: flex;
+    gap: 20px;
+    padding: 15px;
+    width: max-content;
+    will-change: transform;
+  }
+
+  .tm-testimonial-card {
+    background: #fff;
+    padding: 20px;
+    border-radius: 14px;
+    width: 260px;
+    min-width: 260px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    text-align: center;
+  }
+
+  .tm-quote {
+    font-size: 28px;
+    color: #c57b36;
+    margin-bottom: 10px;
+  }
+
+  .tm-text {
+    font-size: 14px;
+    color: #4f4f4f;
+    margin-bottom: 15px;
+    line-height: 1.4;
+  }
+
+  .tm-profile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .tm-profile img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+  }
+
+  .tm-name {
+    font-size: 14px;
+    font-weight: bold;
+    color: #40362b;
+  }
+
+  .tm-role {
+    font-size: 12px;
+    color: #7a6a5a;
+  }
+
+  @media (max-width: 500px) {
+    .tm-testimonial-card {
+      width: 220px;
+      min-width: 220px;
+    }
+
+    .tm-section-title {
+      font-size: 22px;
+    }
+  }
+</style>
+
+<div class="tm-section-header">
+  <div class="tm-section-title">Note From Health Experts</div>
+</div>
+
+<div class="tm-carousel-wrapper">
+  <div class="tm-carousel-track" data-speed="0.5">
+    <div class="tm-testimonial-card">
+      <div class="tm-quote">❝</div>
+      <p class="tm-text">
+        Auric Mills’ slow stone-milling preserves nutrients, ensures purity,
+        traceable sourcing, digestible, and nutritious flour.
+      </p>
+      <div class="tm-profile">
+        <img src="https://i.pravatar.cc/40?img=12" loading="lazy" />
+        <div class="tm-name">Dr. Rajesh Bhojwani</div>
+        <div class="tm-role">Surgical Gastroenterologist, SDMH Jaipur</div>
+      </div>
+    </div>
+
+    <div class="tm-testimonial-card">
+      <div class="tm-quote">❝</div>
+      <p class="tm-text">
+        As a dietitian, I recommend Auric Mills’ chemical-free, fibre-rich,
+        traditional stone-ground flours for superior health.
+      </p>
+      <div class="tm-profile">
+        <img src="https://i.pravatar.cc/40?img=12" loading="lazy" />
+        <div class="tm-name">Niveta Bajaj Arora</div>
+        <div class="tm-role">Dietician</div>
+      </div>
+    </div>
+
+    <div class="tm-testimonial-card">
+      <div class="tm-quote">❝</div>
+      <p class="tm-text">
+        Auric Mills delivers honest, unadulterated, nutrient-preserving
+        flour—clean, digestible, gut-friendly, and naturally wholesome.
+      </p>
+      <div class="tm-profile">
+        <img
+          src="https://auricmills.com/web/image/2053-08e7f12c/icon-7797704_640.webp"
+          loading="lazy"
+        />
+        <div class="tm-name">Jyoti Mathur</div>
+        <div class="tm-role">Dietician</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function () {
+    document.querySelectorAll(".tm-carousel-track").forEach((track) => {
+      let speed = parseFloat(track.dataset.speed) || 0.4;
+      let pos = 0;
+      let paused = false;
+
+      function animate() {
+        if (!paused) {
+          pos -= speed;
+          track.style.transform = `translateX(${pos}px)`;
+
+          const first = track.children[0];
+          const gap = parseInt(getComputedStyle(track).gap) || 20;
+          const width = first.offsetWidth + gap;
+
+          if (Math.abs(pos) >= width) {
+            pos += width;
+            track.appendChild(first);
+          }
+        }
+        requestAnimationFrame(animate);
+      }
+
+      track.addEventListener("mouseenter", () => (paused = true));
+      track.addEventListener("mouseleave", () => (paused = false));
+      track.addEventListener("touchstart", () => (paused = true));
+      track.addEventListener("touchend", () => (paused = false));
+
+      animate();
+    });
+  })();
+</script>

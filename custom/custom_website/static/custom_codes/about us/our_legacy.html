@@ -1,0 +1,158 @@
+<style>
+  .fw-timeline {
+    background: #e7ddd2;
+    padding: 60px 20px;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  .fw-wrapper {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .fw-title {
+    text-align: center;
+    font-size: 24px;
+    font-weight: 600;
+    color: #6f4e2e;
+    margin-bottom: 60px;
+  }
+
+  .fw-line {
+    position: relative;
+  }
+
+  /* CENTER LINE – DESKTOP */
+  .fw-line::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 2px;
+    background: #6f4e2e;
+    transform: translateX(-50%);
+  }
+
+  .fw-item {
+    position: relative;
+    width: 50%;
+    padding: 20px 40px;
+  }
+
+  .fw-item.left {
+    left: 0;
+    text-align: right;
+  }
+
+  .fw-item.right {
+    left: 50%;
+    text-align: left;
+  }
+
+  .fw-card {
+    background: #ffffff;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+    font-size: 14px;
+    line-height: 1.6;
+    color: #4b3a2a;
+  }
+
+  /* YEAR MARKER — PERFECTLY CENTERED */
+  .fw-marker {
+    position: absolute;
+    top: 30px;
+    left: 100%;
+    transform: translateX(-50%);
+    width: 48px;
+    height: 48px;
+    background: #6f4e2e;
+    color: #ffffff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 600;
+    z-index: 2;
+  }
+
+  .fw-item.right .fw-marker {
+    left: 0;
+    transform: translateX(-50%);
+  }
+
+  /* ================= MOBILE ================= */
+  @media (max-width: 768px) {
+    /* MOVE LINE TO RIGHT */
+    .fw-line::before {
+      left: auto;
+      right: 20px;
+      transform: none;
+    }
+
+    .fw-item {
+      width: 100%;
+      padding: 20px 70px 20px 20px;
+      left: 0 !important;
+      text-align: left;
+    }
+
+    .fw-item.right.fw-marker {
+      right: -28px;
+    }
+
+    /* MARKER ON RIGHT LINE */
+    .fw-marker {
+      left: auto !important;
+      right: 20px;
+      transform: translateX(50%);
+    }
+  }
+</style>
+
+<div class="fw-timeline">
+  <div class="fw-wrapper">
+    <div class="fw-title">
+      Flourworks: From a Family Legacy to a Flourishing Brand
+    </div>
+
+    <div class="fw-line">
+      <div class="fw-item left">
+        <div class="fw-marker">2018</div>
+        <div class="fw-card">
+          In 2018, fueled by a passion for elevating the family business and
+          providing fresh, unadulterated flour, we began our journey of
+          innovation and problem-solving.
+        </div>
+      </div>
+
+      <div class="fw-item right">
+        <div class="fw-marker">2019</div>
+        <div class="fw-card">
+          In 2019, we invested in branded packaging and launched premium flour,
+          strengthening our identity and commitment to quality.
+        </div>
+      </div>
+
+      <div class="fw-item left">
+        <div class="fw-marker">2020</div>
+        <div class="fw-card">
+          During the pandemic, word-of-mouth growth and partnerships with
+          delivery platforms helped us expand rapidly and serve a loyal customer
+          base.
+        </div>
+      </div>
+
+      <div class="fw-item right">
+        <div class="fw-marker">2022</div>
+        <div class="fw-card">
+          In 2022, we rebranded for nationwide distribution with a new name,
+          logo, and packaging that truly set us apart.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,344 @@
+import json
+import logging
+from odoo import http
+from odoo.http import request
+import re
+import unicodedata
+
+_logger = logging.getLogger(__name__)
+
+class CustomProductApi(http.Controller):
+
+    @http.route('/api/categories', type='http', auth='public', csrf=False)
+    def get_categories(self):
+        try:
+            categories = request.env['product.category'].sudo().search([])
+            data = [
+                {"id": c.id, "name": c.name}
+                for c in categories
+            ]
+
+            return http.Response(
+                json.dumps({"categories": data}),
+                content_type='application/json',
+                status=200
+            )
+
+        except Exception as e:
+            _logger.exception("Error fetching categories")
+            return http.Response(
+                json.dumps({
+                    "message": "Internal server error",
+                    "categories": []
+                }),
+                content_type='application/json',
+                status=500
+            )
+
+
+    @http.route('/api/concerns', type='http', auth='public', csrf=False)
+    def get_concerns(self):
+        try:
+            concerns = request.env['product.tag'].sudo().search([])
+
+            data = [
+                {"id": c.id, "name": c.name}
+                for c in concerns
+            ]
+
+            return http.Response(
+                json.dumps({"concerns": data}),
+                content_type='application/json',
+                status=200
+            )
+
+        except Exception as e:
+            _logger.exception("Error fetching concerns")
+            return http.Response(
+                json.dumps({
+                    "message": "Internal server error",
+                    "concerns": []
+                }),
+                content_type='application/json',
+                status=500
+            )
+
+
+    @http.route('/api/products-by-id', type='http', auth='public', csrf=False)
+    def get_product_by_category(self, **kwargs):
+        try:
+            _logger.info(f"Params: {kwargs}")
+
+            category_id = kwargs.get("category_id")
+            concern_id = kwargs.get("concern_id")
+                
+
+            domain = None
+            if category_id:
+                domain = [
+                    ('categ_id', '=', int(category_id))
+                ]
+            elif concern_id:
+                template_tag_relation_objs = request.env.cr.execute("""
+                        SELECT product_template_id
+                        FROM product_tag_product_template_rel
+                        WHERE product_tag_id = %s
+                    """, (int(concern_id),))
+                template_ids = [row[0] for row in request.env.cr.fetchall()]
+                domain = [
+                    ('id', 'in', template_ids)
+                ]
+
+            else:
+                return http.Response(
+                    json.dumps({
+                        "message": "Internal server error: category_id or concern_id not found",
+                        "categories": []
+                    }),
+                    content_type='application/json',
+                    status=500
+                )
+
+            product_template = request.env['product.template'].sudo().search(domain)
+
+            products = []
+
+            if product_template:
+                for template in product_template:
+
+                    ratings_obj = request.env['rating.rating'].sudo().search(
+                        [
+                            ("res_model",'=','product.template'),
+                            ("res_id",'=',template.id)
+                        ]
+                    )
+
+                    rating = 0
+
+                    if ratings_obj:
+                        for rate in ratings_obj:
+                            rating = rating + rate.rating
+                        rating = rating / len(ratings_obj)
+
+
+                    product_product_objs = request.env['product.product'].sudo().search(
+                        [
+                            ("product_tmpl_id",'=',template.id)
+                        ]
+                    )
+                    
+
+                    variants = []
+
+                    if product_product_objs:
+                        for product in product_product_objs:
+
+                            variant = {
+                                "product_id": product.id
+                            }
+
+                            if product.combination_indices:
+                                var = request.env['product.template.attribute.value'].sudo().browse(int(product.combination_indices))
+
+                                variant.update({
+                                    "id": var.id,
+                                    "name": var.name,
+                                    "price": var.price_extra,
+                                    "final_price": var.price_extra + template.list_price,  
+                                })
+
+                            variants.append(variant)
+
+
+                    products.append({
+                        "id": template.id,
+                        "title": template.name,
+                        "price": template.list_price,
+                        "short_description": template.description_sale,
+                        "image": template.image_1920 and f"/web/image/product.template/{template.id}/image_1920" or "",
+                        "variants":variants,
+                        "rating": rating,
+                        "rating_count": len(ratings_obj),
+                        # "slug": f"{slugify(template.name)}-{template.id}",
+                        # "url": f"/shop/product/{slugify(template.name)}-{template.id}",
+                        "slug_value": self.odoo_slug(template.name, template.id)
+                    })
+
+
+            _logger.info(f"Products: {products}")
+
+
+
+            return http.Response(
+                json.dumps({"products": products}),
+                content_type='application/json',
+                status=200
+            )
+
+        except Exception as e:
+            _logger.exception("Error fetching product by category")
+            return http.Response(
+                json.dumps({
+                    "message": f"Internal server error: {e}",
+                    "products": []
+                }),
+                content_type='application/json',
+                status=500
+            )
+
+
+    def odoo_slug(self, name: str, record_id: int) -> str:
+        """
+        Generate an Odoo-style slug: <slugified-name>-<id>
+        Example: "Organic Wheat Flour", 42 -> organic-wheat-flour-42
+        """
+
+        if not name:
+            return str(record_id)
+
+        # Normalize unicode (remove accents)
+        name = unicodedata.normalize("NFKD", name)
+        name = name.encode("ascii", "ignore").decode("ascii")
+
+        # Lowercase
+        name = name.lower()
+
+        # Replace non-alphanumeric with hyphen
+        name = re.sub(r"[^a-z0-9]+", "-", name)
+
+        # Remove leading/trailing hyphens
+        name = name.strip("-")
+
+        return f"{name}-{record_id}"
+
+
+
+    @http.route('/api/product-by-id', type='http', auth='public', csrf=False)
+    def get_product_by_id(self, **kwargs):
+        try:
+            _logger.info(f"Params: {kwargs}")
+
+            product_template_id = kwargs.get("id")                
+
+            if not product_template_id:
+                return http.Response(
+                    json.dumps({
+                        "message": "Internal server error: category_id or concern_id not found",
+                        "categories": []
+                    }),
+                    content_type='application/json',
+                    status=500
+                )
+
+            product_template = request.env['product.template'].sudo().browse(int(product_template_id))
+
+            products = []
+
+            if product_template:
+                for template in product_template:
+
+                    ratings_obj = request.env['rating.rating'].sudo().search(
+                        [
+                            ("res_model",'=','product.template'),
+                            ("res_id",'=',template.id)
+                        ]
+                    )
+
+                    rating = 0
+
+                    if ratings_obj:
+                        for rate in ratings_obj:
+                            rating = rating + rate.rating
+                        rating = rating / len(ratings_obj)
+
+
+                    product_product_objs = request.env['product.product'].sudo().search(
+                        [
+                            ("product_tmpl_id",'=',template.id)
+                        ]
+                    )
+                    
+
+                    variants = []
+
+                    if product_product_objs:
+                        for product in product_product_objs:
+
+                            variant = {
+                                "product_id": product.id
+                            }
+
+                            if product.combination_indices:
+                                var = request.env['product.template.attribute.value'].sudo().browse(int(product.combination_indices))
+
+                                variant.update({
+                                    "id": var.id,
+                                    "name": var.name,
+                                    "price": var.price_extra,
+                                    "final_price": var.price_extra + template.list_price,  
+                                })
+
+                            variants.append(variant)
+
+
+                    products.append({
+                        "id": template.id,
+                        "title": template.name,
+                        "price": template.list_price,
+                        "description": template.description_sale,
+                        "image": template.image_1920 and f"/web/image/product.template/{template.id}/image_1920" or "",
+                        "variants":variants,
+                        "rating": rating,
+                        "rating_count": len(ratings_obj),
+                        # "slug": f"{slugify(template.name)}-{template.id}",
+                        # "url": f"/shop/product/{slugify(template.name)}-{template.id}",
+                        "slug_value": self.odoo_slug(template.name, template.id)
+                    })
+
+
+            _logger.info(f"Products: {products}")
+
+
+
+            return http.Response(
+                json.dumps({"products": products}),
+                content_type='application/json',
+                status=200
+            )
+
+        except Exception as e:
+            _logger.exception("Error fetching product by category")
+            return http.Response(
+                json.dumps({
+                    "message": f"Internal server error: {e}",
+                    "products": []
+                }),
+                content_type='application/json',
+                status=500
+            )
+
+
+
+    @http.route('/my_mobile/variants/<int:template_id>', type='jsonrpc', auth='public', methods=['POST'])
+    def get_variants(self, template_id):
+        # Fetch the template
+        template = request.env['product.template'].sudo().browse(template_id)
+        if not template.exists():
+            return {'error': 'Product template not found'}
+
+        variants = []
+        for variant in template.product_variant_ids:
+            # Build attribute dictionary for this variant
+            attr_dict = {}
+            for attr_value in variant.product_template_attribute_value_ids:
+                attr_name = attr_value.attribute_id.name
+                attr_dict[attr_name] = attr_value.name
+
+            variants.append({
+                'id': variant.id,
+                'name': variant.name,        # Variant name
+                'price': variant.lst_price,  # Variant price
+                'attributes': attr_dict      # Attribute dictionary
+            })
+
+        return {'variants': variants}

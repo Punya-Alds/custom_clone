@@ -1,0 +1,253 @@
+<!-- ================= CUSTOM PRICE BLOCK ================= -->
+<div id="custom-price-block" class="cpb-wrapper d-none">
+  <!-- ⭐ CUSTOM PRICE -->
+  <div class="custom-price">
+    ₹<span id="custom-price-value">--</span> (Tax Included)
+  </div>
+
+  <div class="description" id="product-description">Loading description...</div>
+
+  <!-- MEMBERS PRICE BANNER -->
+  <div class="member-banner">
+    <div class="member-left">
+      <span class="member-badge">COLLECTIVE</span>
+      <span class="member-text">
+        Membership @ <strong id="member-price">₹ 500</strong>
+      </span>
+    </div>
+
+    <a href="/membership" class="member-cta">
+      Join Auric Circle<span class="arrow">›</span>
+    </a>
+  </div>
+
+  <!-- FEATURES -->
+  <div class="features">
+    <div class="feature">
+      <img
+        src="https://twobrothersindiashop.com/cdn/shop/files/Product_page_USPS_1_-961_75017cdd-1218-4213-a6e8-c8ebeebfd664.png?v=1759324614"
+      />
+    </div>
+    <div class="feature">
+      <img
+        src="https://twobrothersindiashop.com/cdn/shop/files/Product_page_USPS_1_-962.png?v=1759324613"
+      />
+    </div>
+    <div class="feature">
+      <img
+        src="https://twobrothersindiashop.com/cdn/shop/files/Product_page_USPS_1_-963.png?v=1759324614"
+      />
+    </div>
+    <div class="feature">
+      <img
+        src="https://twobrothersindiashop.com/cdn/shop/files/Product_page_USPS_1_-964.png?v=1759324614"
+      />
+    </div>
+  </div>
+
+  <!-- VARIANTS -->
+  <div class="options-container" id="options"></div>
+</div>
+
+<style>
+  :root {
+    --brand-brown: #7a4a1e;
+    --brand-brown-light: #f6efe9;
+    --brand-brown-border: #d8c3ad;
+  }
+
+  .cpb-wrapper {
+    margin-top: 12px;
+    font-family: system-ui, sans-serif;
+  }
+
+  .custom-price {
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--brand-brown);
+    margin-bottom: 6px;
+  }
+
+  .description {
+    font-size: 14px;
+    color: #555;
+    margin-bottom: 14px;
+  }
+
+  .member-banner {
+    display: flex;
+    justify-content: space-between;
+    background: var(--brand-brown-light);
+    padding: 8px 12px;
+    border-radius: 6px;
+    margin-bottom: 14px;
+    font-size: 12px;
+  }
+
+  .member-badge {
+    background: var(--brand-brown);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 3px;
+  }
+
+  .member-text strong {
+    color: var(--brand-brown);
+  }
+  .member-cta {
+    color: var(--brand-brown);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .features {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .feature img {
+    max-height: 95px;
+    object-fit: contain;
+  }
+
+  .options-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    max-width: 520px;
+  }
+
+  .option-card {
+    background: #f0eae5;
+    border: 2px solid #7a4a1e;
+    border-radius: 12px;
+    padding: 14px;
+    text-align: center;
+    cursor: pointer;
+    transition: 0.25s;
+  }
+
+  .option-card.active {
+    border-color: var(--brand-brown);
+    box-shadow: 0 0 10px rgba(122, 74, 30, 0.35);
+  }
+
+  .title {
+    font-size: 15px;
+    font-weight: 600;
+  }
+  .price {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--brand-brown);
+  }
+  .per-ml {
+    font-size: 13px;
+    color: #444;
+  }
+</style>
+
+<script>
+  (function () {
+    const optionsContainer = document.getElementById("options");
+
+    const parts = window.location.pathname.split("-");
+    const templateId = parseInt(parts[parts.length - 1]);
+    if (!templateId) return;
+
+    function insertBlock() {
+      const priceContainer = document.querySelector(
+        'div[name="product_price_container"]'
+      );
+      const block = document.getElementById("custom-price-block");
+      if (!priceContainer || !block) return;
+      priceContainer.insertAdjacentElement("afterend", block);
+      block.classList.remove("d-none");
+      priceContainer.remove("product_price_container");
+    }
+
+    function loadProduct() {
+      fetch(`/api/product-by-id?id=${templateId}`)
+        .then((r) => r.json())
+        .then((data) => {
+          const product = data.products?.[0];
+          if (!product) return;
+
+          document.getElementById("product-description").textContent =
+            product.description || "";
+
+          document.getElementById("custom-price-value").textContent =
+            product.price.toFixed(2);
+
+          renderVariants(product.variants || []);
+        });
+    }
+
+    function renderVariants(variants) {
+      optionsContainer.innerHTML = "";
+
+      variants.forEach((v) => {
+        const qty = (v.name.match(/(\d+)/) || [])[1];
+        const card = document.createElement("div");
+        card.className = "option-card";
+
+        card.innerHTML = `
+        <div class="title">${v.name}</div>
+        <div class="price">₹${v.final_price}</div>
+        ${
+          qty
+            ? `<div class="per-ml">(₹${(v.final_price / qty).toFixed(
+                2
+              )}/kg)</div>`
+            : ""
+        }
+      `;
+
+        card.onclick = () => {
+          document
+            .querySelectorAll(".option-card")
+            .forEach((c) => c.classList.remove("active"));
+          card.classList.add("active");
+
+          fetch("/website_sale/get_combination_info", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              jsonrpc: "2.0",
+              method: "call",
+              params: {
+                product_template_id: templateId,
+                product_id: v.product_id,
+                combination: v.id ? [v.id] : [],
+                add_qty: 1,
+                uom_id: null,
+              },
+            }),
+          })
+            .then((r) => r.json())
+            .then((r) => {
+              const data = r.result;
+              if (!data) return;
+
+              document.getElementById("custom-price-value").textContent =
+                data.price.toFixed(2);
+
+              const productInput = document.querySelector(
+                '.js_product input[name="product_id"]'
+              );
+              if (productInput) productInput.value = v.product_id;
+            });
+        };
+
+        optionsContainer.appendChild(card);
+      });
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      insertBlock();
+      loadProduct();
+    });
+  })();
+</script>
