@@ -19,7 +19,7 @@ class CustomProductApi(http.Controller):
 
             categories = request.env['product.category'].sudo().search([
                 ('parent_id', '=', parent.id)
-            ])
+            ],order='name desc')
             data = [
                 {"id": c.id, "name": c.name}
                 for c in categories
