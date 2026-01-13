@@ -68,16 +68,29 @@ class DeliveryCarrier(models.Model):
 
     def calculate_delivery_price(self, order):
         try:
+            if not self.allow_cash_on_delivery:
+                return 0.0
+
             if order.amount_total > 1450:
                 return 0.0
 
-            print(f"Returning Not")
             zip_code = order.partner_shipping_id.zip
             is_jaipur = zip_code.startswith(("302", "303"))
 
             if is_jaipur:
-                origin_lat = 26.89063
-                origin_long = 75.7937219
+                origin_lat = 26.8905409
+                origin_long = 75.7941201
+
+                '''origin_location_obj = request.env['res.partner'].sudo().search([
+                    ('category_id.name', 'ilike', 'Origin')
+                ], limit=1)
+
+                if origin_location_obj and origin_location_obj.partner_latitude and origin_location_obj.partner_longitude:
+                    origin_lat = origin_location_obj.partner_latitude
+                    origin_long = origin_location_obj.partner_longitude
+                else:
+                    origin_lat = 26.8905409
+                    origin_long = 75.7941201'''
 
                 destination_lat, destination_long = self.get_destination_lat_long(order)
                 return self.calculate_intercity_price(origin_lat,origin_long,destination_lat,destination_long)
