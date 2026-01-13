@@ -1,0 +1,288 @@
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Connect with Auric Mills</title>
+
+<link
+  rel="stylesheet"
+  href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+/>
+
+<style>
+  body {
+    margin: 0;
+    font-family: "Segoe UI", sans-serif;
+    background: #f9fafb;
+  }
+
+  .container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 0 16px 48px;
+  }
+
+  /* Title */
+  .title {
+    text-align: center;
+    font-size: 32px;
+    font-weight: bolder;
+    margin-top: 0;
+    margin-bottom: 12px;
+  }
+
+  /* Brand Text */
+  .brand-text {
+    text-align: center;
+    font-size: 16px;
+    color: #6b7280;
+    line-height: 1.6;
+    margin-bottom: 45px;
+  }
+
+  /* Input */
+  .connect-box {
+    max-width: 480px;
+    margin: auto;
+  }
+
+  .input-row {
+    display: flex;
+    gap: 8px;
+  }
+
+  .input-row input {
+    flex: 1;
+    padding: 10px 12px;
+    font-size: 15px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+  }
+
+  .input-row button {
+    padding: 10px 18px;
+    border-radius: 8px;
+    border: none;
+    background: #7a4a1d;
+    color: #fff;
+    font-size: 15px;
+    cursor: pointer;
+  }
+
+  .validation {
+    margin-top: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #6b7280;
+  }
+
+  /* Cards */
+  .cards {
+    display: none;
+    margin: 32px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .card {
+    background: #fff;
+    padding: 18px;
+    border-radius: 14px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+    position: relative;
+  }
+
+  .card .type {
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  .type.operational {
+    color: #15803d;
+  }
+  .type.progress {
+    color: #2563eb;
+  }
+  .type.planning {
+    color: #ea580c;
+  }
+
+  .card p {
+    font-size: 14px;
+    margin: 4px 0;
+    color: #444;
+  }
+
+  .map-link {
+    position: absolute;
+    bottom: 14px;
+    right: 14px;
+    font-size: 22px;
+    cursor: pointer;
+  }
+
+  /* Map */
+  #map {
+    height: 420px;
+    border-radius: 14px;
+  }
+
+  /* Mobile */
+  @media (max-width: 600px) {
+    .title {
+      font-size: 24px;
+    }
+    .input-row {
+      flex-direction: column;
+    }
+    #map {
+      height: 320px;
+    }
+  }
+</style>
+
+<div class="container">
+  <div class="title">Let's Connect with Auric Mills</div>
+
+  <div class="brand-text">
+    Connect with Auric Mills to discover verified milling locations near you.<br />
+    Get direct access to operational units and upcoming facilities.<br />
+    Transparency, accessibility, and trust—right at your fingertips.
+  </div>
+
+  <div class="connect-box">
+    <div class="input-row">
+      <input
+        type="text"
+        id="pincode"
+        placeholder="Enter pincode"
+        maxlength="6"
+      />
+      <button onclick="connect()">Connect</button>
+    </div>
+    <div class="validation" id="validationMsg"></div>
+  </div>
+
+  <div class="cards" id="cards"></div>
+
+  <div id="map"></div>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script>
+  const indiaBounds = [
+    [6.5, 68.1],
+    [35.7, 97.4],
+  ];
+
+  const map = L.map("map", {
+    maxBounds: indiaBounds,
+    minZoom: 4,
+    maxZoom: 8,
+  }).setView([22.5937, 78.9629], 5);
+
+  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png").addTo(map);
+
+  let markers = [];
+
+  const icons = {
+    Operational: L.icon({
+      iconUrl: "https://maps.google.com/mapfiles/ms/icons/green-dot.png",
+      iconSize: [32, 32],
+    }),
+    "Under progress": L.icon({
+      iconUrl: "https://maps.google.com/mapfiles/ms/icons/blue-dot.png",
+      iconSize: [32, 32],
+    }),
+    Planning: L.icon({
+      iconUrl: "https://maps.google.com/mapfiles/ms/icons/orange-dot.png",
+      iconSize: [32, 32],
+    }),
+  };
+
+  const allLocations = [
+    {
+      type: "Operational",
+      lat: 28.61,
+      lng: 77.2,
+      Address: "Delhi Unit",
+      contact: "+91XXXX",
+      email: "delhi@auricmills.com",
+    },
+    {
+      type: "Under progress",
+      lat: 19.07,
+      lng: 72.87,
+      Address: "Mumbai Unit",
+      contact: "+91XXXX",
+      email: "mum@auricmills.com",
+    },
+    {
+      type: "Planning",
+      lat: 12.97,
+      lng: 77.59,
+      Address: "Bangalore Unit",
+      contact: "+91XXXX",
+      email: "blr@auricmills.com",
+    },
+  ];
+
+  renderMap(allLocations);
+
+  function renderMap(data) {
+    markers.forEach((m) => map.removeLayer(m));
+    markers = [];
+    data.forEach((l) => {
+      const m = L.marker([l.lat, l.lng], { icon: icons[l.type] })
+        .addTo(map)
+        .bindPopup(`<b>${l.type}</b><br>${l.Address}`);
+      markers.push(m);
+    });
+  }
+
+  function connect() {
+    const pin = document.getElementById("pincode").value.trim();
+    const msg = document.getElementById("validationMsg");
+    const cards = document.getElementById("cards");
+
+    msg.textContent = "";
+    cards.style.display = "none";
+
+    if (!pin) {
+      msg.textContent = "Enter pincode please";
+      return;
+    }
+    if (!/^\d{6}$/.test(pin)) {
+      msg.textContent = "Please enter correct pincode please";
+      return;
+    }
+
+    const response = allLocations;
+
+    cards.innerHTML = "";
+    cards.style.display = "flex";
+
+    response.forEach((l) => {
+      const typeClass =
+        l.type === "Operational"
+          ? "operational"
+          : l.type === "Under progress"
+          ? "progress"
+          : "planning";
+
+      cards.innerHTML += `
+        <div class="card">
+            <div class="type ${typeClass}">${l.type}</div>
+            <p><b>Address:</b> ${l.Address}</p>
+            <p><b>Contact:</b> ${l.contact}</p>
+            <p><b>Email:</b> ${l.email}</p>
+            <div class="map-link" onclick="window.open('https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+              l.Address
+            )}')">📍</div>
+        </div>`;
+    });
+
+    renderMap(response);
+  }
+</script>

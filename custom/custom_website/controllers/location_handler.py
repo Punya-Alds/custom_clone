@@ -13,34 +13,48 @@ class LocationApi(http.Controller):
 
         pincode = kwargs.get("pincode")
 
+        category_objs = request.env['res.partner.category'].sudo().search(
+            [
+                ("name",'in',['Operational','Under Development','Under Planning'])
+            ]
+        )
+
         if not pincode:
             # return all locations
             location_objs = request.env['res.partner'].sudo().search([
-                ('category_id.name', 'ilike', 'Branch')
+                ('category_id', 'in', category_objs.ids)
             ])
+            print(f"Location objs: {location_objs}")
         else:
-            location_objs = None
+            category_objs = request.env['res.partner.category'].sudo().search(
+                [
+                    ("name",'in',['Operational'])
+                ]
+            )
+            location_objs = request.env['res.partner'].sudo().search([
+                ('category_id', 'in', category_objs.ids)
+            ])
 
         # Prepare response
         result = []
         for location in location_objs:
             result.append({
-                "id": partner.id,
-                "name": partner.name,
-                "email": partner.email,
-                "phone": partner.phone,
-                "street": partner.street or "",
-                "street2": partner.street2 or "",
-                "city": partner.city or "",
-                "pincode": partner.zip or "",
-                "state": partner.state_id.name if partner.state_id else "",
-                "country": partner.country_id.name if partner.country_id else "",
-                "tags": partner.category_id.mapped('name')
+                "id": location.id,
+                "name": location.name,
+                "email": location.email,
+                "phone": location.phone,
+                "street": location.street or "",
+                "street2": location.street2 or "",
+                "city": location.city or "",
+                "pincode": location.zip or "",
+                "state": location.state_id.name if location.state_id else "",
+                "country": location.country_id.name if location.country_id else "",
+                "tags": location.category_id.mapped('name'),
+                "lat": location.partner_latitude,
+                "long": location.partner_longitude
             })
 
         return request.make_json_response({
             "status": True,
-            "pincode": pincode,
-            "count": len(result),
             "data": result
         })
