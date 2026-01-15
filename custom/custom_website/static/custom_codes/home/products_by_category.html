@@ -260,7 +260,7 @@
 </style>
 
 <img
-  src="/custom_website/static/src/img/shop_by_category1.png"
+  src="/custom_website/static/src/img/shop_by_category3.jpg"
   style="width: 100%; padding-top: 8px"
   loading="lazy"
 />
@@ -322,9 +322,9 @@
               <div class="product-title">
                 <a href="/shop/${p.slug_value}">${p.title}</a>
               </div>
-              <div class="product-price">₹<span class="price">${
-                p.price
-              }</span></div>
+              <div class="product-price">₹<span class="price">${p.variants[0].final_price.toFixed(
+                2
+              )}</span></div>
             </div>
             <div class="product-desc">${p.short_description || ""}</div>
             <div class="rating-row">

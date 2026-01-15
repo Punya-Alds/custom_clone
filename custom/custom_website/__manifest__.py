@@ -8,6 +8,7 @@
     'depends': ['base', 'website', 'auth_signup', 'crm', 'website_sale'],
     'data': [
         "views/custom_crm.xml",
+        # "views/custom_auth_signup_login_template.xml"
     ],
     'assets': {
         'web.assets_frontend': [

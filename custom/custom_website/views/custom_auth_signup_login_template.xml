@@ -2,11 +2,11 @@
     <odoo>
         <template id="auth_signup.login" inherit_id="web.login" name="Sign up - Reset Password">
             <xpath expr="//div[hasclass('oe_login_buttons')]/button" position="after">
-                <a t-if="signup_enabled" class="btn btn-link btn-sm mt-2" t-attf-href="/web/signup?{{ keep_query() }}">Don't have an account?</a>
+                <a t-if="signup_enabled" class="btn btn-link btn-sm mt-2" t-attf-href="/web/reset_password}}">Reset Password</a>
             </xpath>
         </template>
 
-        <template id="auth_signup_signup_inherit_mobile" inherit_id="auth_signup.signup" name="Signup: Add Mobile Field">
+        <!-- <template id="auth_signup_signup_inherit_mobile" inherit_id="auth_signup.signup" name="Signup: Add Mobile Field">
 
         <xpath expr="//div[contains(@class, 'field-name')]" position="after">
             <div class="mb-3 field-mobile">
@@ -20,5 +20,5 @@
             </div>
         </xpath>
 
-    </template>
+    </template> -->
     </odoo>
