@@ -1,0 +1,36 @@
+<odoo>
+    <template id="delivery_method_inherit_pickup_fields"
+              inherit_id="website_sale.delivery_method">
+
+        <!-- Insert pickup date & time below delivery method name -->
+        <xpath expr="//span[@name='o_delivery_method_name']"
+               position="after">
+
+            <div t-if="dm.delivery_type == 'in_store'"
+                 class="mt-2 d-flex gap-2 align-items-center">
+
+                <!-- tomorrow date -->
+                <t t-set="tomorrow"
+                   t-value="(datetime.date.today() + datetime.timedelta(days=1)).strftime('%Y-%m-%d')"/>
+
+                <input type="date"
+                       name="pickup_date"
+                       class="form-control form-control-sm w-auto"
+                       required="required"
+                       t-att-min="tomorrow"/>
+
+                <select name="pickup_time"
+                        class="form-select form-select-sm w-auto"
+                        required="required">
+                    <option value="">Select time slot</option>
+                    <option value="10_13">10 AM – 1 PM</option>
+                    <option value="13_16">1 PM – 4 PM</option>
+                    <option value="16_19">4 PM – 7 PM</option>
+                </select>
+
+            </div>
+
+        </xpath>
+
+    </template>
+</odoo>

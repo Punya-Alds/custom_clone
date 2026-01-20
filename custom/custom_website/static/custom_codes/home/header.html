@@ -4,6 +4,9 @@
     padding: 0 !important;
     --gutter-x: 0 !important;
   }
+  .s_embed_code_embedded.container.o_not_editable {
+    padding: 0px !important;
+  }
 
   .badge.text-bg-primary {
     display: none !important;
@@ -20,9 +23,13 @@
 
   .navbar-brand img,
   .o_logo {
-    height: 60px !important;
+    height: 80px !important;
     width: auto !important;
     margin-left: 60px !important;
+  }
+
+  section.oe_unremovable.oe_unmovable.s_text_block {
+    display: none;
   }
 
   /* ---------------- TABLET ---------------- */
@@ -56,6 +63,7 @@
       height: 55px !important;
       margin-left: 0 !important;
       margin-right: 0 !important;
+      padding-bottom: 0 !important;
     }
 
     .navbar-toggler {
@@ -64,7 +72,7 @@
     }
 
     header .navbar-brand.logo img {
-      max-height: 3rem;
+      max-height: 4rem;
     }
   }
 
@@ -98,7 +106,7 @@
 
   @keyframes marquee {
     0% {
-      transform: translateX(0);
+      transform: translateX(-20%);
     }
     100% {
       transform: translateX(-100%);
