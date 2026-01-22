@@ -172,6 +172,10 @@ class CustomProductApi(http.Controller):
 
                             variants.append(variant)
 
+                    variants = sorted(
+                        variants,
+                        key=lambda v: self.extract_number(v.get("name"))
+                    )
 
                     products.append({
                         "id": template.id,
@@ -208,6 +212,18 @@ class CustomProductApi(http.Controller):
                 content_type='application/json',
                 status=500
             )
+
+
+    def extract_number(self, name):
+        import re
+        """
+        Extract numeric value from strings like:
+        '1 Kg', '500 g', '1.5 Kg'
+        """
+        if not name:
+            return float('inf')
+        match = re.search(r'[\d.]+', name)
+        return float(match.group()) if match else float('inf')
 
 
 
