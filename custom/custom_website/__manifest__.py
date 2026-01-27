@@ -9,6 +9,7 @@
     'data': [
         "views/custom_crm.xml",
         "views/custom_auth_signup_login_template.xml",
+        "views/custom_search_header_icon.xml",
         # "views/custom_self_collect.xml"
     ],
     'assets': {

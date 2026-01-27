@@ -106,8 +106,8 @@
 
     .video-main {
       width: 100%;
-      height: auto;
-      object-fit: cover;
+      height: 100%;
+      object-fit: contain;
     }
   }
 </style>
@@ -163,6 +163,23 @@
           <video class="video-main" loop="" playsinline="" preload="metadata">
             <source
               src="/custom_website/static/src/video/video3.mp4"
+              type="video/mp4"
+            />
+          </video>
+        </div>
+      </div>
+
+      <div class="video-slide">
+        <div class="video-wrapper">
+          <video class="video-bg" muted="" autoplay="" loop="" playsinline="">
+            <source
+              src="/custom_website/static/src/video/video4.mp4"
+              type="video/mp4"
+            />
+          </video>
+          <video class="video-main" loop="" playsinline="" preload="metadata">
+            <source
+              src="/custom_website/static/src/video/video4.mp4"
               type="video/mp4"
             />
           </video>
