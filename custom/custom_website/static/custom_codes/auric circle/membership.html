@@ -1,0 +1,212 @@
+<div id="membership-wrapper"></div>
+
+<style>
+  .membership-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+    max-width: 1100px;
+    margin: auto;
+    padding: 16px;
+  }
+
+  .membership-card {
+    border: 1px solid #e5e5e5;
+    border-radius: 10px;
+    padding: 20px;
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .membership-title {
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  .membership-price {
+    font-size: 32px;
+    font-weight: 700;
+    margin: 8px 0;
+  }
+
+  .membership-desc {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 10px;
+  }
+
+  .feature {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    margin-bottom: 14px;
+  }
+
+  .feature::before {
+    content: "✔";
+    color: green;
+    font-weight: bold;
+  }
+
+  .join-btn {
+    background: #c88a2a;
+    color: #fff;
+    border: none;
+    padding: 12px;
+    border-radius: 6px;
+    font-size: 15px;
+    cursor: pointer;
+    width: 100%;
+  }
+
+  .join-btn:disabled {
+    background: #aaa;
+    cursor: not-allowed;
+  }
+
+  @media (max-width: 768px) {
+    .membership-price {
+      font-size: 26px;
+    }
+  }
+</style>
+
+<script>
+  (async function () {
+    const wrapper = document.getElementById("membership-wrapper");
+
+    function rpc(route, params) {
+      return fetch(route, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        credentials: "same-origin",
+        body: JSON.stringify({
+          jsonrpc: "2.0",
+          method: "call",
+          params: params,
+          id: Math.random(),
+        }),
+      }).then((r) => r.json());
+    }
+
+    const res = await fetch("/api/membership-products", {
+      method: "GET",
+      headers: { "Content-Type": "application/json" },
+      credentials: "same-origin",
+    });
+    const data = await res.json();
+
+    console.log(`Data: ${data}`);
+    console.log(`Result: ${data.products}`);
+
+    const grid = document.createElement("div");
+    grid.className = "membership-grid";
+
+    for (const tmpl of data.products) {
+      const productId = tmpl.variant_id;
+
+      const card = document.createElement("div");
+      card.className = "membership-card";
+      card.dataset.productTemplateId = tmpl.id;
+      card.dataset.productId = productId;
+
+      card.innerHTML = `
+      <div>
+        <div class="membership-title">${tmpl.name}</div>
+        <div class="membership-price">₹${tmpl.price}/year</div>
+        <div class="membership-desc">
+          ${tmpl.description || "Join our exclusive membership today."}
+        </div>
+        <div class="feature">2 Nutrition Advice</div>
+        <div class="feature">Flat 5% Off on every order</div>
+        <div class="feature">Priority Milling</div>
+      </div>
+      <button class="join-btn">Join Now</button>
+    `;
+
+      const addBtn = card.querySelector(".join-btn");
+
+      function updateCartIcon(cartQuantity) {
+        console.log("entered into _updateCartIcon: ", cartQuantity);
+        window.sessionStorage.setItem(
+          "website_sale_cart_quantity",
+          cartQuantity,
+        );
+        console.log("done");
+        // Mobile and Desktop elements have to be updated.
+        const cartQuantityElements =
+          document.querySelectorAll(".my_cart_quantity");
+        console.log("cartQuantityElements ", cartQuantityElements);
+        for (const cartQuantityElement of cartQuantityElements) {
+          console.log("cartQuantityElement ", cartQuantityElement);
+          if (cartQuantity === 0) {
+            console.log("going into if");
+            cartQuantityElement.classList.add("d-none");
+          } else {
+            console.log("going into else");
+            const cartIconElement =
+              document.querySelector("li.o_wsale_my_cart");
+            console.log("cartIconElement ", cartIconElement);
+            cartIconElement.classList.remove("d-none");
+            cartQuantityElement.classList.remove("d-none");
+            cartQuantityElement.classList.add("o_mycart_zoom_animation");
+            setTimeout(() => {
+              cartQuantityElement.textContent = cartQuantity;
+              cartQuantityElement.classList.remove("o_mycart_zoom_animation");
+            }, 300);
+          }
+        }
+      }
+
+      // 3️⃣ ADD TO CART (YOUR METHOD)
+      addBtn.onclick = async () => {
+        try {
+          addBtn.innerText = "Adding...";
+          addBtn.disabled = true;
+
+          const response = await fetch("/shop/cart/add", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            credentials: "same-origin",
+            body: JSON.stringify({
+              params: {
+                product_template_id: tmpl.id,
+                product_id: productId,
+                add_qty: 1,
+              },
+            }),
+          });
+
+          if (!response.ok) throw new Error("Add to cart failed");
+
+          await response.json();
+
+          // Update cart icon
+          const cartQtyEl = document.querySelector(".my_cart_quantity");
+          if (cartQtyEl) {
+            const qty = Number(cartQtyEl.textContent || 0);
+            cartQtyEl.textContent = qty + 1;
+            updateCartIcon(qty + 1);
+          }
+
+          addBtn.innerText = "Added";
+
+          // Optional redirect
+          // window.location.href = "/shop/cart";
+        } catch (err) {
+          console.error(err);
+          alert("Failed to add membership");
+          addBtn.innerText = "Join Now";
+          addBtn.disabled = false;
+        }
+      };
+
+      grid.appendChild(card);
+    }
+
+    wrapper.appendChild(grid);
+  })();
+</script>
