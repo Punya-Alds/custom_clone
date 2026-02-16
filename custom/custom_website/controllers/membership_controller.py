@@ -12,7 +12,7 @@ class MembershipController(http.Controller):
         try:
             product_objs = request.env['product.template'].sudo().search([
                 ('recurring_invoice', '=', True),
-                ('website_published', '=', True),
+                # ('website_published', '=', True),
             ])
 
             print(f"Products: {product_objs}")

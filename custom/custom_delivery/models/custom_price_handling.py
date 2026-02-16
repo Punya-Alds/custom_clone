@@ -66,6 +66,7 @@ class DeliveryCarrier(models.Model):
             }
 
 
+    '''
     def calculate_delivery_price(self, order):
         try:
             if not self.allow_cash_on_delivery:
@@ -83,17 +84,6 @@ class DeliveryCarrier(models.Model):
                 origin_lat = 26.8905409
                 origin_long = 75.7941201
 
-                '''origin_location_obj = request.env['res.partner'].sudo().search([
-                    ('category_id.name', 'ilike', 'Origin')
-                ], limit=1)
-
-                if origin_location_obj and origin_location_obj.partner_latitude and origin_location_obj.partner_longitude:
-                    origin_lat = origin_location_obj.partner_latitude
-                    origin_long = origin_location_obj.partner_longitude
-                else:
-                    origin_lat = 26.8905409
-                    origin_long = 75.7941201'''
-
                 destination_lat, destination_long = self.get_destination_lat_long(order)
                 delivery_charge =  self.calculate_intercity_price(origin_lat,origin_long,destination_lat,destination_long)
                     
@@ -102,46 +92,42 @@ class DeliveryCarrier(models.Model):
         except Exception as e:
             print(f"Error: {e}")
             return 0.0
+    '''
 
 
-    '''def get_destination_lat_long(self, order):
-        partner = order.partner_shipping_id
+    def calculate_delivery_price(self, order):
+        try:
+            if not self.allow_cash_on_delivery:
+                return 0.0
 
-        if not partner:
-            raise ValueError("No delivery address selected on order")
+            zip_code = order.partner_shipping_id.zip
+            is_rajasthan_or_ncr = zip_code.startswith(
+                (
+                    "30", "31", "32", "33", "34", "110", "121", "122", "131", "201", "250", "301"
+                )
+            )
 
-        # Build address safely from partner fields
-        address_parts = filter(None, [
-            partner.street,
-            partner.street2,
-            partner.city,
-            partner.state_id.name if partner.state_id else None,
-            partner.zip,
-            partner.country_id.name if partner.country_id else None,
-        ])
+            if is_rajasthan_or_ncr:
 
-        address = ", ".join(address_parts)
+                if order.partner_id.grade_id:
+                    return 0.0
 
-        print(f"Address: {address}")
+                if order.amount_total > 399:
+                    return 0.0
+                '''
+                origin_lat = 26.8905409
+                origin_long = 75.7941201
 
-        url = (
-            "https://nominatim.openstreetmap.org/search"
-            f"?q={quote_plus(address)}&format=json&limit=1"
-        )
-
-        resp = requests.get(
-            url,
-            headers={"User-Agent": "Odoo"},
-            timeout=10
-        ).json()
-
-        if not resp:
-            raise ValueError("Unable to geocode delivery address")
-
-        lat = float(resp[0]["lat"])
-        lon = float(resp[0]["lon"])
-
-        return lat, lon'''
+                destination_lat, destination_long = self.get_destination_lat_long(order)
+                delivery_charge =  self.calculate_intercity_price(origin_lat,origin_long,destination_lat,destination_long)
+                    
+                return delivery_charge
+                '''
+                return 39.00
+            return self.calculate_intracity_price(order)
+        except Exception as e:
+            print(f"Error: {e}")
+            return 0.0
 
 
     def get_destination_lat_long(self, order):
@@ -149,15 +135,8 @@ class DeliveryCarrier(models.Model):
         if not partner:
             raise UserError("Delivery address not selected")
 
-        # -------------------------------------------------
-        # 1️⃣ Use cached coordinates if already available
-        # -------------------------------------------------
         if partner.partner_latitude and partner.partner_longitude:
             return partner.partner_latitude, partner.partner_longitude
-
-        # -------------------------------------------------
-        # 2️⃣ Try Odoo built-in geolocation (BEST OPTION)
-        # -------------------------------------------------
         try:
             partner.geo_localize()
         except Exception:
@@ -166,15 +145,10 @@ class DeliveryCarrier(models.Model):
         if partner.partner_latitude and partner.partner_longitude:
             return partner.partner_latitude, partner.partner_longitude
 
-        # -------------------------------------------------
-        # 3️⃣ Manual geocode with aggressive cleanup
-        # -------------------------------------------------
         def clean(value):
             if not value:
                 return None
-            # Remove Plus Codes
             value = re.sub(r'\b[A-Z0-9]{4}\+[A-Z0-9]{2,}\b', '', value)
-            # Remove POI-like long strings
             if len(value.split()) > 8:
                 return None
             return value.strip()
@@ -182,7 +156,7 @@ class DeliveryCarrier(models.Model):
         address_parts = [
             clean(partner.street),
             clean(partner.street2),
-            partner.zip,  # PIN code = highest priority in India
+            partner.zip,
             partner.city,
             partner.state_id.name if partner.state_id else None,
             partner.country_id.name if partner.country_id else None,
@@ -214,7 +188,6 @@ class DeliveryCarrier(models.Model):
             lat = float(resp[0]["lat"])
             lon = float(resp[0]["lon"])
 
-            # Cache it for future checkouts
             partner.write({
                 "partner_latitude": lat,
                 "partner_longitude": lon,
@@ -222,9 +195,6 @@ class DeliveryCarrier(models.Model):
 
             return lat, lon
 
-        # -------------------------------------------------
-        # 4️⃣ City-level fallback (last reliable option)
-        # -------------------------------------------------
         return self._fallback_city_lat_long(partner)
 
 
@@ -289,11 +259,6 @@ class DeliveryCarrier(models.Model):
 
 
     def haversine_distance(self, lat1, lon1, lat2, lon2):
-        """
-        Calculate the great-circle distance between two points
-        on the Earth specified in decimal degrees.
-        Returns distance in kilometers.
-        """
         lat1, lon1, lat2, lon2 = map(math.radians, [lat1, lon1, lat2, lon2])
 
         dlat = lat2 - lat1

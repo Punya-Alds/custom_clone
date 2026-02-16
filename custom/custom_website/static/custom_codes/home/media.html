@@ -1,0 +1,283 @@
+<style>
+  .auric-vc2 * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  .auric-vc2-section {
+    text-align: center;
+    padding: 4px 16px;
+  }
+
+  .auric-vc2-title {
+    font-size: clamp(22px, 3vw, 36px);
+    margin-bottom: 8px;
+  }
+
+  .auric-vc2-desc {
+    max-width: 720px;
+    margin: 0 auto 24px;
+    font-size: clamp(14px, 2vw, 18px);
+    color: #555;
+  }
+
+  .auric-vc2-carousel {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+  }
+
+  .auric-vc2-slides {
+    display: flex;
+    transition: transform 0.6s ease;
+  }
+
+  .auric-vc2-slide {
+    min-width: 100%;
+    display: flex;
+    justify-content: center;
+  }
+
+  .auric-vc2-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 1200px;
+    height: 70vh;
+    overflow: hidden;
+    background: black;
+  }
+
+  .auric-vc2-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: blur(30px) brightness(0.6);
+    transform: scale(1.2);
+    z-index: 1;
+  }
+
+  .auric-vc2-main {
+    position: relative;
+    z-index: 2;
+    height: 100%;
+    width: auto;
+    max-width: 100%;
+    object-fit: contain;
+    margin: auto;
+    display: block;
+  }
+
+  .auric-vc2-controls {
+    display: flex;
+    justify-content: space-between;
+    max-width: 1200px;
+    margin: 12px auto 0;
+    padding: 0 12px;
+  }
+
+  .auric-vc2-btn {
+    background: rgba(0, 0, 0, 0.45);
+    color: white;
+    border: none;
+    border-radius: 999px;
+    padding: 10px 18px;
+    cursor: pointer;
+    font-size: 15px;
+    backdrop-filter: blur(6px);
+  }
+
+  .auric-vc2-btn:hover {
+    background: rgba(0, 0, 0, 0.7);
+  }
+
+  @media (max-width: 768px) {
+    .auric-vc2-wrapper {
+      aspect-ratio: 16 / 9;
+      height: auto;
+    }
+
+    .auric-vc2-main {
+      width: 100%;
+      height: 100%;
+    }
+  }
+</style>
+<div class="auric-vc2 auric-vc2-section">
+  <h2 class="auric-vc2-title">Real Experiences, Real Words</h2>
+  <p class="auric-vc2-desc">
+    Honest thoughts and genuine reactions from real people.
+  </p>
+
+  <div class="auric-vc2-carousel" id="auricVc2Carousel">
+    <div class="auric-vc2-slides" id="auricVc2Slides">
+      <div class="auric-vc2-slide">
+        <div class="auric-vc2-wrapper">
+          <video class="auric-vc2-bg" muted autoplay loop playsinline>
+            <source
+              src="/custom_website/static/src/video/video1.mp4"
+              type="video/mp4"
+            />
+          </video>
+          <video class="auric-vc2-main" loop playsinline preload="metadata">
+            <source
+              src="/custom_website/static/src/video/video1.mp4"
+              type="video/mp4"
+            />
+          </video>
+        </div>
+      </div>
+
+      <div class="auric-vc2-slide">
+        <div class="auric-vc2-wrapper">
+          <video class="auric-vc2-bg" muted autoplay loop playsinline>
+            <source
+              src="/custom_website/static/src/video/video2.mp4"
+              type="video/mp4"
+            />
+          </video>
+          <video class="auric-vc2-main" loop playsinline preload="metadata">
+            <source
+              src="/custom_website/static/src/video/video2.mp4"
+              type="video/mp4"
+            />
+          </video>
+        </div>
+      </div>
+
+      <div class="auric-vc2-slide">
+        <div class="auric-vc2-wrapper">
+          <video class="auric-vc2-bg" muted autoplay loop playsinline>
+            <source
+              src="/custom_website/static/src/video/video3.mp4"
+              type="video/mp4"
+            />
+          </video>
+          <video class="auric-vc2-main" loop playsinline preload="metadata">
+            <source
+              src="/custom_website/static/src/video/video3.mp4"
+              type="video/mp4"
+            />
+          </video>
+        </div>
+      </div>
+
+      <div class="auric-vc2-slide">
+        <div class="auric-vc2-wrapper">
+          <video class="auric-vc2-bg" muted autoplay loop playsinline>
+            <source
+              src="/custom_website/static/src/video/video4.mp4"
+              type="video/mp4"
+            />
+          </video>
+          <video class="auric-vc2-main" loop playsinline preload="metadata">
+            <source
+              src="/custom_website/static/src/video/video4.mp4"
+              type="video/mp4"
+            />
+          </video>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="auric-vc2-controls">
+    <button class="auric-vc2-btn" id="auricVc2Prev">◀ Prev</button>
+    <button class="auric-vc2-btn" id="auricVc2Next">Next ▶</button>
+  </div>
+</div>
+<script>
+  (function () {
+    const vc2Carousel = document.getElementById("auricVc2Carousel");
+    const vc2SlidesWrap = document.getElementById("auricVc2Slides");
+    const vc2Slides = vc2SlidesWrap.querySelectorAll(".auric-vc2-slide");
+    const vc2NextBtn = document.getElementById("auricVc2Next");
+    const vc2PrevBtn = document.getElementById("auricVc2Prev");
+
+    let vc2Index = 0;
+    let vc2Timer = null;
+    let vc2AudioUnlocked = false;
+    const VC2_INTERVAL = 15000;
+
+    function vc2Show(i) {
+      vc2SlidesWrap.style.transform = `translateX(-${i * 100}%)`;
+    }
+
+    function vc2Play() {
+      const video = vc2Slides[vc2Index].querySelector(".auric-vc2-main");
+      if (!vc2AudioUnlocked) video.muted = true;
+      video.play().catch(() => {});
+    }
+
+    function vc2PauseOthers() {
+      vc2Slides.forEach((slide, i) => {
+        const video = slide.querySelector(".auric-vc2-main");
+        if (i !== vc2Index) {
+          video.pause();
+          video.currentTime = 0;
+        }
+      });
+    }
+
+    function vc2Next() {
+      vc2Index = (vc2Index + 1) % vc2Slides.length;
+      vc2Show(vc2Index);
+      vc2PauseOthers();
+      vc2Play();
+    }
+
+    function vc2Prev() {
+      vc2Index = (vc2Index - 1 + vc2Slides.length) % vc2Slides.length;
+      vc2Show(vc2Index);
+      vc2PauseOthers();
+      vc2Play();
+    }
+
+    function vc2Start() {
+      if (!vc2Timer) vc2Timer = setInterval(vc2Next, VC2_INTERVAL);
+    }
+
+    function vc2Stop() {
+      clearInterval(vc2Timer);
+      vc2Timer = null;
+    }
+
+    function vc2UnlockAudio() {
+      if (vc2AudioUnlocked) return;
+      vc2AudioUnlocked = true;
+      vc2Slides.forEach((slide) => {
+        slide.querySelector(".auric-vc2-main").muted = false;
+      });
+      vc2Play();
+    }
+
+    vc2Carousel.addEventListener("mouseenter", () => {
+      vc2UnlockAudio();
+      vc2Stop();
+    });
+
+    vc2Carousel.addEventListener("mouseleave", vc2Start);
+    vc2Carousel.addEventListener("click", vc2UnlockAudio);
+    vc2Carousel.addEventListener("touchstart", vc2UnlockAudio);
+
+    vc2NextBtn.addEventListener("click", () => {
+      vc2UnlockAudio();
+      vc2Stop();
+      vc2Next();
+      vc2Start();
+    });
+
+    vc2PrevBtn.addEventListener("click", () => {
+      vc2UnlockAudio();
+      vc2Stop();
+      vc2Prev();
+      vc2Start();
+    });
+
+    vc2Show(vc2Index);
+    vc2Play();
+    vc2Start();
+  })();
+</script>

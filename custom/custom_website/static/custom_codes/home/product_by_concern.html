@@ -278,7 +278,7 @@
           (variant) =>
             `<option value="${variant.product_id}" data-price="${variant.final_price}">
               ${variant.name}
-            </option>`
+            </option>`,
         )
         .join("");
 
@@ -336,7 +336,7 @@
 
       let currentQty = 1;
       let unitPrice = Number(
-        cpVariantSelectEl.selectedOptions[0].dataset.price
+        cpVariantSelectEl.selectedOptions[0].dataset.price,
       );
       let currentProductId = Number(cpVariantSelectEl.value);
 

@@ -12,7 +12,12 @@
                                 </h4>
 
                                 <p class="text-muted text-center">
-                                    Enter the one-time password sent to your mobile number
+                                    Your OTP has been sent to
+                                    <strong>
+                                        <t t-if="mobile">
+                                            <t t-esc="mobile[:-4].replace(mobile[:-4], '******') + mobile[-4:]"/>
+                                        </t>
+                                    </strong>
                                 </p>
 
                                 <!-- Error Message -->

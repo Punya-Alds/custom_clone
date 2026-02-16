@@ -1,0 +1,182 @@
+<odoo>
+    <template id="mobile_login_template" name="Mobile Verification">
+        <t t-call="website.layout">
+            <div class="container mt-5 mb-5">
+                <div class="row justify-content-center">
+                    <div class="col-md-5 col-lg-4">
+                        <div class="card shadow-sm">
+                            <div class="card-body">
+
+                                <h4 class="text-center mb-3">
+                                    Login with Mobile Number
+                                </h4>
+
+
+                                <!-- Error Message -->
+                                <t t-if="error">
+                                    <div class="alert alert-danger" role="alert">
+                                        <t t-esc="error"/>
+                                    </div>
+                                </t>
+
+                                <!-- OTP Form -->
+                                <form action="/web/mobile/verify" method="post">
+                                    <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+
+                                    <div class="mb-3">
+                                        <label for="mobile" class="form-label">Mobile Number</label>
+                                        <input
+                                            type="text"
+                                            id="mobile"
+                                            name="mobile"
+                                            class="form-control"
+                                            placeholder="Mobile number"
+                                            maxlength="20"
+                                            required="required"
+                                        />
+                                    </div>
+                                    <!-- <div class="mb-3">
+                                        <label for="password" class="form-label">Password</label>
+                                        <a class="btn btn-link btn-xl" tabindex="1" t-attf-href="/web/mobile/forgot-password">Forgot Password ?</a>
+                                        <input
+                                            type="text"
+                                            id="password"
+                                            name="password"
+                                            class="form-control"
+                                            placeholder="Password"
+                                            required="required"
+                                        />
+                                        
+                                    </div> -->
+
+                                    <div class="d-grid">
+                                        <button type="submit" class="btn btn-primary">
+                                            Verify Mobile
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                <a class="btn btn-link btn-xl" tabindex="1" t-attf-href="/web/login">Login with email ?</a>
+                </div>
+            </div>
+        </t>
+    </template>
+
+
+    <template id="mobile_forgot_password_template" name="Mobile Forgot Password">
+        <t t-call="website.layout">
+            <div class="container mt-5 mb-5">
+                <div class="row justify-content-center">
+                    <div class="col-md-5 col-lg-4">
+                        <div class="card shadow-sm">
+                            <div class="card-body">
+
+                                <h4 class="text-center mb-3">
+                                    Forgot Password ?
+                                </h4>
+
+
+                                <!-- Error Message -->
+                                <t t-if="error">
+                                    <div class="alert alert-danger" role="alert">
+                                        <t t-esc="error"/>
+                                    </div>
+                                </t>
+
+                                <!-- OTP Form -->
+                                <form action="/web/mobile/confirm" method="post">
+                                    <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+
+                                    <div class="mb-3">
+                                        <label for="mobile" class="form-label">Mobile Number</label>
+                                        <input
+                                            type="text"
+                                            id="mobile"
+                                            name="mobile"
+                                            class="form-control"
+                                            placeholder="Mobile number"
+                                            maxlength="20"
+                                            required="required"
+                                        />
+                                    </div>
+
+                                    <div class="d-grid">
+                                        <button type="submit" class="btn btn-primary">
+                                            Confirm
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+            <a class="btn btn-link btn-xl" tabindex="1" t-attf-href="/web/mobile-login">Back to login page</a>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <template id="mobile_reset_password_template" name="Reset Password">
+        <t t-call="website.layout">
+            <div class="container mt-5 mb-5">
+                <div class="row justify-content-center">
+                    <div class="col-md-5 col-lg-4">
+                        <div class="card shadow-sm">
+                            <div class="card-body">
+
+                                <h4 class="text-center mb-3">
+                                    Reset Password
+                                </h4>
+
+
+                                <!-- Error Message -->
+                                <t t-if="error">
+                                    <div class="alert alert-danger" role="alert">
+                                        <t t-esc="error"/>
+                                    </div>
+                                </t>
+
+                                <!-- OTP Form -->
+                                <form action="/web/mobile/reset-password" method="post">
+                                    <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+
+                                    <div class="mb-3">
+                                        <label for="password" class="form-label">New Password</label>
+                                        <input
+                                            type="text"
+                                            id="password"
+                                            name="password"
+                                            class="form-control"
+                                            placeholder="Password"
+                                            required="required"
+                                        />
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="confirm-password" class="form-label">Confirm Password</label>
+                                        <input
+                                            type="text"
+                                            id="confirm_password"
+                                            name="confirm_password"
+                                            class="form-control"
+                                            placeholder="Confirm Password"
+                                            required="required"
+                                        />
+                                        
+                                    </div>
+
+                                    <div class="d-grid">
+                                        <button type="submit" class="btn btn-primary">
+                                            Submit
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                    <a class="btn btn-link btn-xl" tabindex="1" t-attf-href="/web/mobile-login">Back to login page</a>
+                </div>
+            </div>
+        </t>
+    </template>
+</odoo>

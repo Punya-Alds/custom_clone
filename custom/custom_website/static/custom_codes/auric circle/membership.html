@@ -67,6 +67,27 @@
     cursor: not-allowed;
   }
 
+  .loader {
+    width: 16px;
+    height: 16px;
+    border: 2px solid rgba(255, 255, 255, 0.4);
+    border-top-color: #fff;
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 8px;
+    vertical-align: middle;
+    animation: spin 0.8s linear infinite;
+  }
+
+  @keyframes spin {
+    0% {
+      transform: rotate(0deg);
+    }
+    100% {
+      transform: rotate(360deg);
+    }
+  }
+
   @media (max-width: 768px) {
     .membership-price {
       font-size: 26px;
@@ -92,6 +113,28 @@
       }).then((r) => r.json());
     }
 
+    // 1️⃣ Fetch membership templates
+    /*const tmplRes = await rpc("/web/dataset/call_kw", {
+      model: "product.template",
+      method: "search_read",
+      args: [
+        [
+          ["recurring_invoice", "=", true],
+          ["website_published", "=", true],
+        ],
+      ],
+      kwargs: {
+        fields: ["id", "name", "list_price", "description_sale"],
+      },
+    });
+
+    console.log(`Template result : ${tmplRes.result}`)
+
+    if (!tmplRes.result || !tmplRes.result.length) {
+      wrapper.innerHTML = "<p>No memberships available.</p>";
+      return;
+    }*/
+
     const res = await fetch("/api/membership-products", {
       method: "GET",
       headers: { "Content-Type": "application/json" },
@@ -106,6 +149,20 @@
     grid.className = "membership-grid";
 
     for (const tmpl of data.products) {
+      // 2️⃣ Fetch variant (single variant assumption)
+      /*const variantRes = await rpc("/web/dataset/call_kw", {
+        model: "product.product",
+        method: "search_read",
+        args: [[["product_tmpl_id", "=", tmpl.id]]],
+        kwargs: {
+          fields: ["id"],
+          limit: 1,
+        },
+      });
+
+      if (!variantRes.result.length) continue;
+
+      const productId = variantRes.result[0].id;*/
       const productId = tmpl.variant_id;
 
       const card = document.createElement("div");
@@ -161,10 +218,18 @@
         }
       }
 
+      function showLoader(text) {
+        addBtn.innerHTML = `
+          <span class="loader"></span>
+          <span>${text}</span>
+        `;
+        addBtn.disabled = true;
+      }
+
       // 3️⃣ ADD TO CART (YOUR METHOD)
       addBtn.onclick = async () => {
         try {
-          addBtn.innerText = "Adding...";
+          showLoader("Initiating Membership…");
           addBtn.disabled = true;
 
           const response = await fetch("/shop/cart/add", {
@@ -192,7 +257,19 @@
             updateCartIcon(qty + 1);
           }
 
-          addBtn.innerText = "Added";
+          setTimeout(() => {
+            showLoader("Process Done..");
+
+            // Step 2: brief confirmation state
+            setTimeout(() => {
+              addBtn.innerHTML = "Taking you to the payment page…";
+
+              // Step 3: redirect immediately after
+              setTimeout(() => {
+                window.location.href = "/shop/payment";
+              }, 1000);
+            }, 1000);
+          }, 1000);
 
           // Optional redirect
           // window.location.href = "/shop/cart";

@@ -17,7 +17,6 @@ class CustomShopPayment(WebsiteSale):
            did go to a payment.provider website but closed the tab without
            paying / canceling
         """
-        print(F"Post: {post}")
         order_sudo = request.cart
 
         if redirection := self._check_cart_and_addresses(order_sudo):
@@ -34,32 +33,3 @@ class CustomShopPayment(WebsiteSale):
         render_values.update(request.website._get_checkout_step_values())
 
         return request.render("website_sale.payment", render_values)
-
-
-    def _check_pickup_details(self, order):
-        if order.carrier_id.delivery_type == 'in_store':
-            if not order.pickup_date or not order.pickup_time:
-                raise ValidationError(
-                    "Pickup date and time slot are required for Self Collect."
-                )
-            if order.pickup_date <= date.today():
-                raise ValidationError(
-                    "Pickup date must be from tomorrow onwards."
-                )
-
-            print(f"")
-
-
-
-
-class PickupController(http.Controller):
-
-    @http.route('/shop/set_pickup_details', type='json', auth='public', website=True)
-    def set_pickup_details(self, pickup_date, pickup_time):
-        order = request.website.sale_get_order()
-        if order:
-            order.write({
-                'pickup_date': pickup_date,
-                'pickup_time': pickup_time,
-            })
-        return True

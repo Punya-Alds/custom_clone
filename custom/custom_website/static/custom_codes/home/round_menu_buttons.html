@@ -1,20 +1,18 @@
 <style>
   /* Parent container */
   .category-strip {
-    background: #fffdf8;
-    padding-bottom: 24px;
+    background: #ffffff;
+    padding: 8px 0;
     overflow: hidden;
+    width: 100%;
   }
-  img {
-    padding-bottom: 6px;
-    width: 90px;
-    height: auto;
-  }
-  /* Scroll wrapper */
+
+  /* Scroll / grid wrapper */
   .category-scroll {
     display: flex;
     justify-content: center;
-    gap: 93px;
+    align-items: flex-start;
+    gap: 64px;
     max-width: 1200px;
     margin: 0 auto;
   }
@@ -24,134 +22,128 @@
     flex: 0 0 auto;
     text-align: center;
     text-decoration: none;
-    color: #1f3d1b;
-    font-family: DM Sans;
-  }
-
-  /* Circle icon */
-  .category-icon {
-    width: 88px;
-    height: 88px;
-    border-radius: 50%;
-    background: #2a431f;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin: 0 auto 10px;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    color: #474747;
+    font-family: "DM Sans", sans-serif;
   }
 
   /* Icon image */
-  .category-icon img {
-    width: 42px;
-    height: 42px;
+  .category-item img {
+    width: 90px;
+    height: auto;
+    display: block;
+    margin: auto;
   }
 
   /* Label */
   .category-label {
-    font-size: 16px;
+    font-size: 13px;
     font-weight: 600;
     white-space: nowrap;
+    font-family: "Poppins", sans-serif;
   }
 
   /* Hover effect (desktop only) */
   @media (hover: hover) {
-    .category-item:hover .category-icon {
+    .category-item:hover img {
       transform: translateY(-4px);
-      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.15);
+      transition: transform 0.2s ease;
     }
   }
 
-  /* MOBILE BEHAVIOR */
+  /* ================= MOBILE ================= */
   @media (max-width: 768px) {
     .category-scroll {
       justify-content: flex-start;
       overflow-x: auto;
-      padding: 0px;
       gap: 20px;
+      padding: 0 16px;
       -webkit-overflow-scrolling: touch;
       scrollbar-width: none;
     }
 
-    img {
-      padding-bottom: 6px;
+    .category-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .category-item img {
       width: 65px;
-      height: auto;
     }
 
     .category-label {
       font-size: 12px;
-      font-weight: 600;
-      white-space: nowrap;
-    }
-
-    .category-scroll::-webkit-scrollbar {
-      display: none;
     }
   }
 </style>
 
 <div class="category-strip">
   <div class="category-scroll">
-    <a href="/new-launches" class="category-item">
+    <a href="/shop" class="category-item">
       <img
-        src="https://twobrothersindiashop.com/cdn/shop/files/Group_97.svg"
-        alt=""
+        src="/custom_website/static/src/img/shop_all.png"
+        alt="Shop All"
         loading="lazy"
       />
-
       <div class="category-label">Shop All</div>
     </a>
 
-    <a href="/membership-deals" class="category-item">
+    <a href="/quick-buy" class="category-item">
       <img
-        src="https://twobrothersindiashop.com/cdn/shop/files/Group_97.svg"
-        alt=""
+        src="/custom_website/static/src/img/shop_all.png"
+        alt="Quick Buy"
+        loading="lazy"
+      />
+      <div class="category-label">Quick Buy</div>
+    </a>
+
+    <a href="/auric-circle" class="category-item">
+      <img
+        src="/custom_website/static/src/img/membership.png"
+        alt="Membership"
         loading="lazy"
       />
       <div class="category-label">Membership</div>
     </a>
 
-    <a href="/shop-by-concern" class="category-item">
+    <a href="/coming-soon" class="category-item">
       <img
-        src="https://twobrothersindiashop.com/cdn/shop/files/Group_97.svg"
-        alt=""
+        src="/custom_website/static/src/img/watch it live.png"
+        alt="Watch it Live"
         loading="lazy"
       />
       <div class="category-label">Watch it Live</div>
     </a>
 
-    <a href="/under-499" class="category-item">
+    <a href="/connect-us" class="category-item">
       <img
-        src="https://twobrothersindiashop.com/cdn/shop/files/Group_97.svg"
-        alt=""
+        src="/custom_website/static/src/img/connection.png"
+        alt="Connect"
         loading="lazy"
       />
       <div class="category-label">Connect</div>
     </a>
 
-    <a href="/shop" class="category-item">
+    <a href="/nutrition-expert" class="category-item">
       <img
-        src="https://twobrothersindiashop.com/cdn/shop/files/Group_97.svg"
-        alt=""
+        src="/custom_website/static/src/img/nutrition expert.png"
+        alt="Nutrition Expert"
         loading="lazy"
       />
       <div class="category-label">Nutrition Expert</div>
     </a>
 
-    <a href="/under-999" class="category-item">
+    <a href="/coming-soon" class="category-item">
       <img
-        src="https://twobrothersindiashop.com/cdn/shop/files/Group_97.svg"
-        alt=""
+        src="/custom_website/static/src/img/gifting.png"
+        alt="Gifting"
         loading="lazy"
       />
       <div class="category-label">Gifting</div>
     </a>
 
-    <a href="/best-sellers" class="category-item">
+    <a href="/our-story" class="category-item">
       <img
-        src="https://twobrothersindiashop.com/cdn/shop/files/Group_97.svg"
-        alt=""
+        src="/custom_website/static/src/img/our story.png"
+        alt="Our Story"
         loading="lazy"
       />
       <div class="category-label">Our Story</div>
@@ -160,10 +152,8 @@
 </div>
 
 <script>
-  /* No JS needed for core behavior
-   Keeping this here so you can later:
-   - track clicks
-   - add swipe analytics
-   - lazy-load icons
-*/
+  // Reserved for future enhancements:
+  // - click tracking
+  // - swipe analytics
+  // - dynamic categories
 </script>

@@ -14,17 +14,18 @@
                    t-value="(datetime.date.today() + datetime.timedelta(days=1)).strftime('%Y-%m-%d')"/>
 
                 <input type="date"
-                       name="pickup_date"
-                       class="form-control form-control-sm w-auto"
-                       required="required"
-                       t-att-min="tomorrow"/>
+                    name="pickup_date"
+                    class="form-control form-control-sm w-auto"
+                    required="required"
+                    t-att-min="tomorrow"
+                    t-att-value="tomorrow"/>
 
                 <select name="pickup_time"
                         class="form-select form-select-sm w-auto"
                         required="required">
                     <option value="">Select time slot</option>
                     <option value="10_13">10 AM – 1 PM</option>
-                    <option value="13_16">1 PM – 4 PM</option>
+                    <option value="13_16" selected="selected">1 PM – 4 PM</option>
                     <option value="16_19">4 PM – 7 PM</option>
                 </select>
 

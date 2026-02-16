@@ -167,7 +167,129 @@ class CustomProductApi(http.Controller):
                                     "base_price": var.price_extra + template.list_price,
                                     "price_excl_tax": taxes_res['total_excluded'],
                                     "final_price": taxes_res['total_included'],
-                                    "tax_amount": taxes_res['total_included'] - taxes_res['total_excluded']
+                                    "tax_amount": taxes_res['total_included'] - taxes_res['total_excluded'],
+                                    "per_gm_price": round(taxes_res['total_included'] / ((int(str(var.name).split(" ")[0])) * 1000),2),
+                                    "on_hand": product.qty_available
+                                })
+
+                            variants.append(variant)
+
+                    variants = sorted(
+                        variants,
+                        key=lambda v: self.extract_number(v.get("name"))
+                    )
+
+                    products.append({
+                        "id": template.id,
+                        "title": template.name,
+                        "price": template.list_price,
+                        "short_description": template.description_sale,
+                        "image": template.image_1920 and f"/web/image/product.template/{template.id}/image_1920" or "",
+                        "variants":variants,
+                        "rating": rating,
+                        "rating_count": len(ratings_obj),
+                        # "slug": f"{slugify(template.name)}-{template.id}",
+                        # "url": f"/shop/product/{slugify(template.name)}-{template.id}",
+                        "slug_value": self.odoo_slug(template.name, template.id)
+                    })
+
+
+            _logger.info(f"Products: {products}")
+
+
+
+            return http.Response(
+                json.dumps({"products": products}),
+                content_type='application/json',
+                status=200
+            )
+
+        except Exception as e:
+            _logger.exception("Error fetching product by category")
+            return http.Response(
+                json.dumps({
+                    "message": f"Internal server error: {e}",
+                    "products": []
+                }),
+                content_type='application/json',
+                status=500
+            )
+
+
+    @http.route('/api/all-products', type='http', auth='public', csrf=False)
+    def get_all_product(self, **kwargs):
+        try:
+            
+
+            product_template = request.env['product.template'].sudo().search(
+                [
+                    ('categ_id','!=',False),
+                    ('type','=','consu')
+                ]
+            )
+
+            products = []
+
+            if product_template:
+                for template in product_template:
+
+                    ratings_obj = request.env['rating.rating'].sudo().search(
+                        [
+                            ("res_model",'=','product.template'),
+                            ("res_id",'=',template.id)
+                        ]
+                    )
+
+                    rating = 0
+
+                    if ratings_obj:
+                        for rate in ratings_obj:
+                            rating = rating + rate.rating
+                        rating = rating / len(ratings_obj)
+
+
+                    product_product_objs = request.env['product.product'].sudo().search(
+                        [
+                            ("product_tmpl_id",'=',template.id)
+                        ]
+                    )
+                    partner = request.env.user.partner_id
+
+                    variants = []
+
+                    if product_product_objs:
+                        for product in product_product_objs:
+
+                            base_price = template.list_price
+                            price_extra = 0.0
+
+                            variant = {
+                                "product_id": product.id
+                            }
+
+                            if product.combination_indices:
+                                var = request.env['product.template.attribute.value'].sudo().browse(int(product.combination_indices))
+                                price_extra = var.price_extra
+                                base_price += price_extra
+
+                                taxes_res = product.taxes_id.compute_all(
+                                    base_price,
+                                    currency=product.currency_id,
+                                    quantity=1,
+                                    product=product,
+                                    partner=partner
+                                )
+
+                                variant.update({
+                                    "id": var.id,
+                                    "name": var.name,
+                                    "price": var.price_extra,
+                                    "base_price": var.price_extra + template.list_price,
+                                    "price_excl_tax": taxes_res['total_excluded'],
+                                    "final_price": taxes_res['total_included'],
+                                    "tax_amount": taxes_res['total_included'] - taxes_res['total_excluded'],
+                                    "per_gm_price": round(taxes_res['total_included'] / ((int(str(var.name).split(" ")[0])) * 1000),2),
+                                    "on_hand": product.qty_available
                                 })
 
                             variants.append(variant)

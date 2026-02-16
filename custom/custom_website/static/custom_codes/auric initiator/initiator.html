@@ -1,0 +1,243 @@
+<div id="auric-initiator-form">
+  <style>
+    #auric-initiator-form * {
+      box-sizing: border-box;
+      font-family:
+        system-ui,
+        -apple-system,
+        BlinkMacSystemFont,
+        sans-serif;
+    }
+
+    .auric-container {
+      max-width: 920px;
+      margin: 40px auto;
+      padding: 32px;
+      background: linear-gradient(180deg, #ffffff, #faf7f2);
+      border-radius: 18px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.08);
+    }
+
+    /* ---------- HEADER ---------- */
+    .auric-header {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+
+    .auric-header h2 {
+      font-size: 32px;
+      margin-bottom: 12px;
+      color: #2a1e12;
+    }
+
+    .auric-header p {
+      font-size: 15px;
+      color: #555;
+      line-height: 1.6;
+      max-width: 760px;
+      margin: auto;
+    }
+
+    /* ---------- FORM GRID ---------- */
+    .auric-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      margin-top: 30px;
+    }
+
+    .auric-field {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .auric-field.full {
+      grid-column: span 2;
+    }
+
+    label {
+      font-size: 13px;
+      margin-bottom: 6px;
+      font-weight: 600;
+      color: #3b2a1a;
+    }
+
+    input,
+    textarea {
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid #d8cfc2;
+      font-size: 14px;
+      background: #fff;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+
+    input[type="file"] {
+      padding: 10px;
+      background: #fff;
+      border-style: dashed;
+      cursor: pointer;
+    }
+
+    input:focus,
+    textarea:focus {
+      outline: none;
+      border-color: #c89b3c;
+    }
+
+    /* ---------- SUBMIT ---------- */
+    .auric-submit {
+      margin-top: 36px;
+      text-align: center;
+    }
+
+    .auric-submit button {
+      padding: 14px 40px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, #d4a64a, #a86f24);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 10px 20px rgba(168, 111, 36, 0.35);
+    }
+
+    .auric-submit button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .auric-message {
+      margin-top: 18px;
+      text-align: center;
+      font-size: 14px;
+    }
+
+    /* ---------- MOBILE ---------- */
+    @media (max-width: 768px) {
+      .auric-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .auric-field.full {
+        grid-column: span 1;
+      }
+
+      .auric-header h2 {
+        font-size: 26px;
+      }
+    }
+  </style>
+
+  <div class="auric-container">
+    <div class="auric-header">
+      <h2>Become an Auric Initiator</h2>
+      <p>
+        The Auric Initiator is not an employee or representative of Auric Mills.
+        It is a curated network of independent dietitians, fitness
+        professionals, and wellness experts who align with the Auric Mills
+        philosophy of conscious nutrition and preventive wellness.
+        <br /><br />
+        Auric Initiators actively promote the wellness agenda of Auric Mills by
+        educating their communities, recommending appropriate products, and
+        encouraging healthier dietary choices. This model allows Auric Mills to
+        scale its impact through trusted wellness voices while maintaining
+        authenticity, transparency, and expert-led advocacy.
+      </p>
+    </div>
+
+    <form id="auricForm">
+      <div class="auric-grid">
+        <div class="auric-field">
+          <label>Photograph</label>
+          <input type="file" name="photography" required="" />
+        </div>
+
+        <div class="auric-field">
+          <label>Full Name</label>
+          <input type="text" name="partner_name" required="" />
+        </div>
+
+        <div class="auric-field">
+          <label>Email Address</label>
+          <input type="email" name="email" required="" />
+        </div>
+
+        <div class="auric-field">
+          <label>Mobile Number</label>
+          <input type="tel" name="mobile" required="" />
+        </div>
+
+        <div class="auric-field full">
+          <label>Address</label>
+          <textarea name="address"></textarea>
+        </div>
+
+        <div class="auric-field">
+          <label>Degree / Certification</label>
+          <input type="file" name="degree" />
+        </div>
+
+        <div class="auric-field">
+          <label>Fee / Consultation</label>
+          <input type="text" name="fee" />
+        </div>
+
+        <div class="auric-field full">
+          <label>Short Description / About You</label>
+          <textarea
+            name="short_description"
+            placeholder="Briefly describe your background, expertise, and wellness philosophy"
+          ></textarea>
+        </div>
+      </div>
+
+      <div class="auric-submit">
+        <button type="submit">Submit Application</button>
+      </div>
+
+      <div class="auric-message" id="auricMessage"></div>
+    </form>
+  </div>
+
+  <script>
+    const form = document.getElementById("auricForm");
+    const messageBox = document.getElementById("auricMessage");
+    const submitBtn = form.querySelector("button");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      submitBtn.disabled = true;
+      messageBox.textContent = "Submitting your application...";
+
+      const formData = new FormData(form);
+
+      try {
+        const response = await fetch("/apply-btn", {
+          method: "POST",
+          body: formData,
+          credentials: "same-origin",
+        });
+
+        const result = await response.json();
+
+        if (result.status === 200) {
+          messageBox.textContent =
+            "Your application has been submitted successfully.";
+          form.reset();
+        } else {
+          messageBox.textContent = result.error || "Submission failed.";
+        }
+      } catch (err) {
+        messageBox.textContent = "Something went wrong. Please try again.";
+      } finally {
+        submitBtn.disabled = false;
+      }
+    });
+  </script>
+</div>

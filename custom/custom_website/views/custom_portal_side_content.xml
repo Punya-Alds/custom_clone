@@ -1,0 +1,17 @@
+<odoo>
+    <template id="custom_portal_side_content_membership"
+              inherit_id="portal.side_content">
+
+        <xpath expr="//div[@class='d-flex flex-column justify-content-center']//h5[@class='mb-0']"
+               position="after">
+
+            <t t-if="user_id.partner_id.grade_id">
+                <div style="background-color:#C1812B;" class="text-white px-2 py-1 rounded">
+                    Auric Member
+                </div>
+            </t>
+
+        </xpath>
+
+    </template>
+</odoo>

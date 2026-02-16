@@ -14,6 +14,7 @@
   .top-picks {
     padding: 6px 0;
     position: relative;
+    background: white !important;
   }
 
   /* ================= CATEGORY TABS ================= */
@@ -25,6 +26,7 @@
     margin-bottom: 16px;
     scrollbar-width: none;
     -webkit-overflow-scrolling: touch;
+    padding-left: 10px;
   }
 
   .category-tabs::-webkit-scrollbar {
@@ -42,6 +44,7 @@
     font-size: 10px;
     text-align: center;
     align-content: center;
+    font-size: 10px;
   }
 
   .category-tab.active {
@@ -53,11 +56,12 @@
 
   .product-strip {
     display: flex;
-    gap: 14px;
+    gap: 30px;
     overflow-x: auto;
     scrollbar-width: none;
     -webkit-overflow-scrolling: touch;
     scroll-snap-type: x mandatory;
+    margin-left: 30px;
   }
 
   .product-strip::-webkit-scrollbar {
@@ -76,6 +80,15 @@
   @media (min-width: 768px) {
     .product-card {
       flex: 0 0 280px;
+    }
+
+    .category-tab {
+      font-size: 18px !important;
+      margin: auto;
+    }
+
+    .category-tabs {
+      width: 90%;
     }
   }
 
@@ -99,7 +112,7 @@
   .product-title {
     font-size: 14px;
     font-weight: 600;
-    color: #d19a45;
+    color: #a86f24;
     flex: 1;
     min-width: 0;
     display: -webkit-box;
@@ -261,7 +274,7 @@
 
 <img
   src="/custom_website/static/src/img/shop_by_category3.jpg"
-  style="width: 100%; padding-top: 8px"
+  style="width: 100%; padding-top: 8px background: white"
   loading="lazy"
 />
 
@@ -322,9 +335,9 @@
               <div class="product-title">
                 <a href="/shop/${p.slug_value}">${p.title}</a>
               </div>
-              <div class="product-price">₹<span class="price">${
-                p.variants[0].final_price.toFixed(2) || ""
-              }</span></div>
+              <div class="product-price">₹<span class="price">${p.variants[0].final_price.toFixed(
+                2,
+              )}</span></div>
             </div>
             <div class="product-desc">${p.short_description || ""}</div>
             <div class="rating-row">
@@ -347,7 +360,7 @@
                        data-price="${v.final_price}">
                     ${v.name}
                   </div>
-                `
+                `,
                   )
                   .join("")}
               </div>
@@ -393,7 +406,7 @@
         console.log("entered into _updateCartIcon: ", cartQuantity);
         window.sessionStorage.setItem(
           "website_sale_cart_quantity",
-          cartQuantity
+          cartQuantity,
         );
         console.log("done");
         // Mobile and Desktop elements have to be updated.

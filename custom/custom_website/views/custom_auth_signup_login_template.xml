@@ -9,7 +9,7 @@
             </xpath>
         </template>
 
-        <!-- <template id="auth_signup_signup_inherit_mobile" inherit_id="auth_signup.signup" name="Signup: Add Mobile Field">
+        <template id="auth_signup_signup_inherit_mobile" inherit_id="auth_signup.signup" name="Signup: Add Mobile Field">
 
         <xpath expr="//div[contains(@class, 'field-name')]" position="after">
             <div class="mb-3 field-mobile">
@@ -23,5 +23,23 @@
             </div>
         </xpath>
 
-    </template> -->
+    </template>
+
+    <template id="web_login_with_mobile" inherit_id="web.login">
+
+        <xpath expr="//form[.//input[@name='login']]" position="inside">
+            <div class="text-center my-3 text-gray">
+                    -- or --
+            </div>
+            <div class="text-center my-3">
+                <a 
+                    class="btn btn-link btn-sm" 
+                    tabindex="1" 
+                    t-attf-href="/web/mobile-login">
+                    Login with Mobile Number
+                </a>
+            </div>
+
+        </xpath>
+    </template>
     </odoo>
