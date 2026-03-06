@@ -1,0 +1,1660 @@
+<odoo>
+    <template id="auric_initiator_apply_template" name="Auric Initiator Apply">
+        <t t-call="website.layout">
+            <div id="wrap" class="oe_structure oe_empty"><section class="s_embed_code pt16 pb16 o_colored_level text-center" data-snippet="s_embed_code" data-name="Embed Code">
+            <template class="s_embed_code_saved"><div id="auric-initiator-form">
+            <style>
+                #auric-initiator-form * {
+                box-sizing: border-box;
+                font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+                }
+
+                .auric-container {
+                max-width: 920px;
+                margin: 40px auto;
+                padding: 32px;
+                background: linear-gradient(180deg, #ffffff, #faf7f2);
+                border-radius: 18px;
+                box-shadow: 0 20px 50px rgba(0, 0, 0, 0.08);
+                }
+
+                .auric-header {
+                text-align: center;
+                margin-bottom: 36px;
+                }
+
+                .auric-header h2 {
+                font-size: 32px;
+                margin-bottom: 12px;
+                color: #2a1e12;
+                }
+
+                .auric-header p {
+                font-size: 15px;
+                color: #555;
+                line-height: 1.6;
+                max-width: 760px;
+                margin: auto;
+                }
+
+                .auric-grid {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 18px;
+                margin-top: 30px;
+                }
+
+                .auric-field {
+                display: flex;
+                flex-direction: column;
+                }
+
+                .auric-field.full {
+                grid-column: span 2;
+                }
+
+                label {
+                font-size: 13px;
+                margin-bottom: 6px;
+                font-weight: 600;
+                color: #3b2a1a;
+                }
+
+                input,
+                textarea,
+                select {
+                padding: 12px 14px;
+                border-radius: 10px;
+                border: 1px solid #d8cfc2;
+                font-size: 14px;
+                background: #fff;
+                }
+
+                textarea {
+                resize: vertical;
+                min-height: 100px;
+                }
+
+                input[type="file"] {
+                padding: 10px;
+                border-style: dashed;
+                cursor: pointer;
+                }
+
+                input:focus,
+                textarea:focus,
+                select:focus {
+                outline: none;
+                border-color: #c89b3c;
+                }
+
+                .auric-submit {
+                margin-top: 36px;
+                text-align: center;
+                }
+
+                .auric-submit button {
+                padding: 14px 40px;
+                border-radius: 999px;
+                border: none;
+                background: linear-gradient(135deg, #d4a64a, #a86f24);
+                color: #fff;
+                font-size: 15px;
+                font-weight: 600;
+                cursor: pointer;
+                box-shadow: 0 10px 20px rgba(168, 111, 36, 0.35);
+                }
+
+                .auric-submit button:disabled {
+                opacity: 0.6;
+                cursor: not-allowed;
+                }
+
+                .auric-message {
+                margin-top: 18px;
+                text-align: center;
+                font-size: 14px;
+                }
+
+                @media (max-width: 768px) {
+                .auric-grid {
+                    grid-template-columns: 1fr;
+                }
+
+                .auric-field.full {
+                    grid-column: span 1;
+                }
+
+                .auric-header h2 {
+                    font-size: 26px;
+                }
+                }
+            </style>
+
+            <div class="auric-container">
+                <div class="auric-header">
+                <h2>Become an Auric Initiator</h2>
+                <p>
+                    Join our curated network of wellness professionals aligned with Auric Mills’ philosophy of conscious nutrition and preventive wellness.
+                </p>
+                </div>
+
+                <form id="auricForm">
+                <div class="auric-grid">
+
+                    <div class="auric-field">
+                    <label>Photograph</label>
+                    <input type="file" name="photography" required=""/>
+                    </div>
+
+                    <div class="auric-field">
+                    <label>Full Name</label>
+                    <input type="text" name="partner_name" id="nameInput" required=""/>
+                    </div>
+
+                    <div class="auric-field">
+                    <label>Email Address</label>
+                    <input type="email" name="email" id="emailInput" required=""/>
+                    </div>
+
+                    <div class="auric-field">
+                    <label>Mobile Number</label>
+                    <input type="tel" name="mobile" id="mobileInput" required=""/>
+                    </div>
+
+                    <div class="auric-field">
+                    <label>Working State</label>
+                    <select name="state" id="stateSelect" required="">
+                        <option value="">Select State</option>
+                    </select>
+                    </div>
+
+                    <div class="auric-field">
+                    <label>Working City</label>
+                    <select name="city" id="citySelect" required="" disabled="">
+                        <option value="">Select City</option>
+                    </select>
+                    </div>
+
+                    <div class="auric-field">
+                    <label>Profession</label>
+                    <input type="text" name="profession"/>
+                    </div>
+
+                    <div class="auric-field">
+                    <label>Degree / Certification</label>
+                    <input type="file" name="degree"/>
+                    </div>
+
+                    <div class="auric-field">
+                    <label>Year of Experience</label>
+                    <input type="text" name="experience"/>
+                    </div>
+
+                    <div class="auric-field">
+                    <label>Fee / Consultation</label>
+                    <input type="text" name="fee"/>
+                    </div>
+
+                    <div class="auric-field full">
+                    <label>Brief Description About You</label>
+                    <textarea name="short_description"/>
+                    </div>
+
+                </div>
+
+                <div class="auric-submit">
+                    <button type="submit">Submit Application</button>
+                </div>
+
+                <div class="auric-message" id="auricMessage"/>
+                </form>
+            </div>
+
+            <script>
+                const form = document.getElementById("auricForm");
+                const messageBox = document.getElementById("auricMessage");
+                const submitBtn = form.querySelector("button");
+
+                const nameInput = document.getElementById("nameInput");
+                const emailInput = document.getElementById("emailInput");
+                const mobileInput = document.getElementById("mobileInput");
+
+                const stateSelect = document.getElementById("stateSelect");
+                const citySelect = document.getElementById("citySelect");
+
+                // Load user + states
+                document.addEventListener("DOMContentLoaded", async () =&gt; {
+                try {
+                    // 1️⃣ Fetch logged in user
+                    const userRes = await fetch("/get-user", {
+                    method: "GET",
+                    credentials: "same-origin",
+                    });
+
+                    if (userRes.status === 401) {
+                    window.location.href = "/web/login";
+                    return;
+                    }
+
+                    const userData = await userRes.json();
+
+                    if (userData.status === 200) {
+                    nameInput.value = userData.name || "";
+                    emailInput.value = userData.email || "";
+                    mobileInput.value = userData.phone || "";
+
+                    } else {
+                    window.location.href = "/web/login";
+                    return;
+                    }
+
+                    // 2️⃣ Load states (India)
+                    const res = await fetch(
+                    "https://countriesnow.space/api/v0.1/countries/states",
+                    {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({ country: "India" }),
+                    }
+                    );
+
+                    const data = await res.json();
+
+                    if (data.data &amp;&amp; data.data.states) {
+                    data.data.states.forEach((state) =&gt; {
+                        const option = document.createElement("option");
+                        option.value = state.name;
+                        option.textContent = state.name;
+                        stateSelect.appendChild(option);
+                    });
+                    }
+                } catch (err) {
+                    console.error("Initialization error:", err);
+                    window.location.href = "/web/login";
+                }
+                });
+
+                // Load cities when state changes
+                stateSelect.addEventListener("change", async () =&gt; {
+                const selectedState = stateSelect.value;
+
+                citySelect.innerHTML = `&lt;option value=""&gt;Loading cities...&lt;/option&gt;`;
+                citySelect.disabled = true;
+
+                if (!selectedState) return;
+
+                try {
+                    const res = await fetch(
+                    "https://countriesnow.space/api/v0.1/countries/state/cities",
+                    {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({
+                        country: "India",
+                        state: selectedState,
+                        }),
+                    }
+                    );
+
+                    const data = await res.json();
+
+                    citySelect.innerHTML = `&lt;option value=""&gt;Select City&lt;/option&gt;`;
+
+                    if (data.data) {
+                    data.data.forEach((city) =&gt; {
+                        const option = document.createElement("option");
+                        option.value = city;
+                        option.textContent = city;
+                        citySelect.appendChild(option);
+                    });
+                    }
+
+                    citySelect.disabled = false;
+                } catch (err) {
+                    citySelect.innerHTML = `&lt;option value=""&gt;Error loading cities&lt;/option&gt;`;
+                }
+                });
+
+                // Submit form
+                form.addEventListener("submit", async (e) =&gt; {
+                e.preventDefault();
+                submitBtn.disabled = true;
+                messageBox.textContent = "Submitting your application...";
+
+                const formData = new FormData(form);
+
+                try {
+                    const response = await fetch("/apply-btn", {
+                    method: "POST",
+                    body: formData,
+                    credentials: "same-origin",
+                    });
+
+                    const result = await response.json();
+
+                    if (result.status === 200) {
+                    messageBox.textContent = "Application submitted successfully.";
+                    form.reset();
+                    } else {
+                    messageBox.textContent = result.error || "Submission failed.";
+                    }
+                } catch (err) {
+                    messageBox.textContent = "Something went wrong. Please try again.";
+                } finally {
+                    submitBtn.disabled = false;
+                }
+                });
+            </script>
+            </div></template>
+                    <div class="s_embed_code_embedded container o_not_editable"><div id="auric-initiator-form">
+            <style>
+                #auric-initiator-form * {
+                box-sizing: border-box;
+                font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+                }
+
+                .auric-container {
+                max-width: 920px;
+                margin: 40px auto;
+                padding: 32px;
+                background: linear-gradient(180deg, #ffffff, #faf7f2);
+                border-radius: 18px;
+                box-shadow: 0 20px 50px rgba(0, 0, 0, 0.08);
+                }
+
+                .auric-header {
+                text-align: center;
+                margin-bottom: 36px;
+                }
+
+                .auric-header h2 {
+                font-size: 32px;
+                margin-bottom: 12px;
+                color: #2a1e12;
+                }
+
+                .auric-header p {
+                font-size: 15px;
+                color: #555;
+                line-height: 1.6;
+                max-width: 760px;
+                margin: auto;
+                }
+
+                .auric-grid {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 18px;
+                margin-top: 30px;
+                }
+
+                .auric-field {
+                display: flex;
+                flex-direction: column;
+                }
+
+                .auric-field.full {
+                grid-column: span 2;
+                }
+
+                label {
+                font-size: 13px;
+                margin-bottom: 6px;
+                font-weight: 600;
+                color: #3b2a1a;
+                }
+
+                input,
+                textarea,
+                select {
+                padding: 12px 14px;
+                border-radius: 10px;
+                border: 1px solid #d8cfc2;
+                font-size: 14px;
+                background: #fff;
+                }
+
+                textarea {
+                resize: vertical;
+                min-height: 100px;
+                }
+
+                input[type="file"] {
+                padding: 10px;
+                border-style: dashed;
+                cursor: pointer;
+                }
+
+                input:focus,
+                textarea:focus,
+                select:focus {
+                outline: none;
+                border-color: #c89b3c;
+                }
+
+                .auric-submit {
+                margin-top: 36px;
+                text-align: center;
+                }
+
+                .auric-submit button {
+                padding: 14px 40px;
+                border-radius: 999px;
+                border: none;
+                background: linear-gradient(135deg, #d4a64a, #a86f24);
+                color: #fff;
+                font-size: 15px;
+                font-weight: 600;
+                cursor: pointer;
+                box-shadow: 0 10px 20px rgba(168, 111, 36, 0.35);
+                }
+
+                .auric-submit button:disabled {
+                opacity: 0.6;
+                cursor: not-allowed;
+                }
+
+                .auric-message {
+                margin-top: 18px;
+                text-align: center;
+                font-size: 14px;
+                }
+
+                @media (max-width: 768px) {
+                .auric-grid {
+                    grid-template-columns: 1fr;
+                }
+
+                .auric-field.full {
+                    grid-column: span 1;
+                }
+
+                .auric-header h2 {
+                    font-size: 26px;
+                }
+                }
+            </style>
+
+            <div class="auric-container">
+                <div class="auric-header">
+                <h2>Become an Auric Initiator</h2>
+                <p>
+                    Join our curated network of wellness professionals aligned with Auric Mills’ philosophy of conscious nutrition and preventive wellness.
+                </p>
+                </div>
+
+                <form id="auricForm">
+                <div class="auric-grid">
+
+                    <div class="auric-field">
+                    <label>Photograph</label>
+                    <input type="file" name="photography" required=""/>
+                    </div>
+
+                    <div class="auric-field">
+                    <label>Full Name</label>
+                    <input type="text" name="partner_name" id="nameInput" required=""/>
+                    </div>
+
+                    <div class="auric-field">
+                    <label>Email Address</label>
+                    <input type="email" name="email" id="emailInput" required=""/>
+                    </div>
+
+                    <div class="auric-field">
+                    <label>Mobile Number</label>
+                    <input type="tel" name="mobile" id="mobileInput" required=""/>
+                    </div>
+
+                    <div class="auric-field">
+                    <label>Working State</label>
+                    <select name="state" id="stateSelect" required="">
+                        <option value="">Select State</option>
+                    </select>
+                    </div>
+
+                    <div class="auric-field">
+                    <label>Working City</label>
+                    <select name="city" id="citySelect" required="" disabled="">
+                        <option value="">Select City</option>
+                    </select>
+                    </div>
+
+                    <div class="auric-field">
+                    <label>Profession</label>
+                    <input type="text" name="profession"/>
+                    </div>
+
+                    <div class="auric-field">
+                    <label>Degree / Certification</label>
+                    <input type="file" name="degree"/>
+                    </div>
+
+                    <div class="auric-field">
+                    <label>Year of Experience</label>
+                    <input type="text" name="experience"/>
+                    </div>
+
+                    <div class="auric-field">
+                    <label>Fee / Consultation</label>
+                    <input type="text" name="fee"/>
+                    </div>
+
+                    <div class="auric-field full">
+                    <label>Brief Description About You</label>
+                    <textarea name="short_description"/>
+                    </div>
+
+                </div>
+
+                <div class="auric-submit">
+                    <button type="submit">Submit Application</button>
+                </div>
+
+                <div class="auric-message" id="auricMessage"/>
+                </form>
+            </div>
+
+            <script>
+                const form = document.getElementById("auricForm");
+                const messageBox = document.getElementById("auricMessage");
+                const submitBtn = form.querySelector("button");
+
+                const nameInput = document.getElementById("nameInput");
+                const emailInput = document.getElementById("emailInput");
+                const mobileInput = document.getElementById("mobileInput");
+
+                const stateSelect = document.getElementById("stateSelect");
+                const citySelect = document.getElementById("citySelect");
+
+                // Load user + states
+                document.addEventListener("DOMContentLoaded", async () =&gt; {
+                try {
+                    // 1️⃣ Fetch logged in user
+                    const userRes = await fetch("/get-user", {
+                    method: "GET",
+                    credentials: "same-origin",
+                    });
+
+                    if (userRes.status === 401) {
+                    window.location.href = "/web/login";
+                    return;
+                    }
+
+                    const userData = await userRes.json();
+
+                    if (userData.status === 200) {
+                    nameInput.value = userData.name || "";
+                    emailInput.value = userData.email || "";
+                    mobileInput.value = userData.phone || "";
+
+                    } else {
+                    window.location.href = "/web/login";
+                    return;
+                    }
+
+                    // 2️⃣ Load states (India)
+                    const res = await fetch(
+                    "https://countriesnow.space/api/v0.1/countries/states",
+                    {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({ country: "India" }),
+                    }
+                    );
+
+                    const data = await res.json();
+
+                    if (data.data &amp;&amp; data.data.states) {
+                    data.data.states.forEach((state) =&gt; {
+                        const option = document.createElement("option");
+                        option.value = state.name;
+                        option.textContent = state.name;
+                        stateSelect.appendChild(option);
+                    });
+                    }
+                } catch (err) {
+                    console.error("Initialization error:", err);
+                    window.location.href = "/web/login";
+                }
+                });
+
+                // Load cities when state changes
+                stateSelect.addEventListener("change", async () =&gt; {
+                const selectedState = stateSelect.value;
+
+                citySelect.innerHTML = `&lt;option value=""&gt;Loading cities...&lt;/option&gt;`;
+                citySelect.disabled = true;
+
+                if (!selectedState) return;
+
+                try {
+                    const res = await fetch(
+                    "https://countriesnow.space/api/v0.1/countries/state/cities",
+                    {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({
+                        country: "India",
+                        state: selectedState,
+                        }),
+                    }
+                    );
+
+                    const data = await res.json();
+
+                    citySelect.innerHTML = `&lt;option value=""&gt;Select City&lt;/option&gt;`;
+
+                    if (data.data) {
+                    data.data.forEach((city) =&gt; {
+                        const option = document.createElement("option");
+                        option.value = city;
+                        option.textContent = city;
+                        citySelect.appendChild(option);
+                    });
+                    }
+
+                    citySelect.disabled = false;
+                } catch (err) {
+                    citySelect.innerHTML = `&lt;option value=""&gt;Error loading cities&lt;/option&gt;`;
+                }
+                });
+
+                // Submit form
+                form.addEventListener("submit", async (e) =&gt; {
+                e.preventDefault();
+                submitBtn.disabled = true;
+                messageBox.textContent = "Submitting your application...";
+
+                const formData = new FormData(form);
+
+                try {
+                    const response = await fetch("/apply-btn", {
+                    method: "POST",
+                    body: formData,
+                    credentials: "same-origin",
+                    });
+
+                    const result = await response.json();
+
+                    if (result.status === 200) {
+                    messageBox.textContent = "Application submitted successfully.";
+                    form.reset();
+                    } else {
+                    messageBox.textContent = result.error || "Submission failed.";
+                    }
+                } catch (err) {
+                    messageBox.textContent = "Something went wrong. Please try again.";
+                } finally {
+                    submitBtn.disabled = false;
+                }
+                });
+            </script>
+            </div></div>
+                </section>
+                
+            </div>
+        </t>
+    </template>
+
+    <template id="auric_initiator_dashboard_page_template" name="Auric Initiator Dashboard">
+        <t t-call="website.layout">
+            <div id="wrap" class="oe_structure oe_empty"><section class="s_embed_code pt16 pb16 o_colored_level text-center" data-snippet="s_embed_code" data-name="Embed Code">
+            <template class="s_embed_code_saved"><meta charset="UTF-8"/>
+            <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+            <title>Initiator Dashboard</title>
+
+            <style>
+            :root {
+                --primary: #6366f1;
+                --bg: #f9fafb;
+                --card-bg: #ffffff;
+                --text-dark: #111827;
+                --text-light: #6b7280;
+                --shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+                --radius: 14px;
+
+                --danger: #ef4444;
+                --warning: #f59e0b;
+                --success: #10b981;
+            }
+
+            body {
+                margin: 0;
+                font-family: system-ui, -apple-system, sans-serif;
+                background: var(--bg);
+            }
+
+            /* ===== Status Bar ===== */
+            .status-bar {
+                max-width: 1200px;
+                margin: 20px auto 0;
+                padding: 14px 18px;
+                border-radius: 10px;
+                font-size: 14px;
+                font-weight: 500;
+                display: none;
+                align-items: center;
+                justify-content: space-between;
+            }
+
+            .status-danger {
+                background: #fee2e2;
+                color: var(--danger);
+            }
+
+            .status-warning {
+                background: #fef3c7;
+                color: var(--warning);
+            }
+
+            .status-success {
+                background: #d1fae5;
+                color: var(--success);
+            }
+
+            .status-btn {
+                padding: 6px 14px;
+                border-radius: 8px;
+                border: none;
+                cursor: pointer;
+                font-weight: 500;
+                background: var(--primary);
+                color: white;
+            }
+
+            /* ===== Header ===== */
+            .dashboard-header {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                padding: 20px 16px;
+                max-width: 1200px;
+                margin: auto;
+            }
+
+            .dashboard-title {
+                font-size: 22px;
+                font-weight: 600;
+                color: var(--text-dark);
+            }
+
+            .account-icon {
+                width: 42px;
+                height: 42px;
+                border-radius: 50%;
+                background: var(--card-bg);
+                box-shadow: var(--shadow);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                cursor: pointer;
+            }
+
+            .cards-container {
+                display: grid;
+                gap: 20px;
+                padding: 10px 16px 40px;
+                max-width: 1200px;
+                margin: auto;
+            }
+
+            .card {
+                background: var(--card-bg);
+                border-radius: var(--radius);
+                box-shadow: var(--shadow);
+                padding: 24px;
+                position: relative;
+            }
+
+            .card-title {
+                font-size: 14px;
+                color: var(--text-light);
+                margin-bottom: 10px;
+            }
+
+            .card-value {
+                font-size: 28px;
+                font-weight: 700;
+                color: var(--text-dark);
+            }
+
+            .card-view {
+                position: absolute;
+                top: 16px;
+                right: 20px;
+                font-size: 13px;
+                color: var(--primary);
+                cursor: pointer;
+            }
+
+            @media (min-width: 768px) {
+                .cards-container {
+                grid-template-columns: repeat(3, 1fr);
+                }
+            }
+            </style>
+
+            <!-- ===== Status Bar ===== -->
+            <div id="statusBar" class="status-bar"/>
+
+            <div class="dashboard-header">
+            <div class="dashboard-title">Initiator Dashboard</div>
+            <div class="account-icon" onclick="goToOnboarding()">
+                👤
+            </div>
+            </div>
+
+            <div class="cards-container">
+            <div class="card">
+                <div class="card-view" onclick="viewDetails('bookings')">View</div>
+                <div class="card-title">Total Bookings</div>
+                <div class="card-value" id="totalBookings">0</div>
+            </div>
+
+            <div class="card">
+                <div class="card-view" onclick="viewDetails('payouts')">View</div>
+                <div class="card-title">Total Payouts</div>
+                <div class="card-value" id="totalPayouts">0</div>
+            </div>
+
+            <div class="card">
+                <div class="card-view" onclick="viewDetails('referrals')">View</div>
+                <div class="card-title">Total Referrals</div>
+                <div class="card-value" id="totalReferrals">0</div>
+            </div>
+            </div>
+
+            <script>
+            const API_URL = "/api/initiator/dashboard";
+
+            async function fetchDashboardData() {
+                try {
+                const response = await fetch(API_URL, {
+                    method: "GET",
+                    credentials: "include",
+                });
+
+                const data = await response.json();
+
+                document.getElementById("totalBookings").innerText =
+                    data.total_bookings ?? 0;
+                document.getElementById("totalPayouts").innerText =
+                    "₹ " + (data.total_payouts ?? 0).toLocaleString();
+                document.getElementById("totalReferrals").innerText =
+                    data.total_referrals ?? 0;
+
+                handleStatusBar(data.active, data.employee_id);
+
+                } catch (error) {
+                console.error("Dashboard API error:", error);
+                }
+            }
+
+            function handleStatusBar(active, employeeId) {
+                const bar = document.getElementById("statusBar");
+                bar.style.display = "flex";
+
+                if (active === false) {
+                bar.className = "status-bar status-danger";
+                bar.innerHTML =
+                    "Your request is refused due to some details mismatch.";
+                }
+                else if (active === true &amp;&amp; !employeeId) {
+                bar.className = "status-bar status-warning";
+                bar.innerHTML =
+                    "Your request is under progress.";
+                }
+                else if (active === true &amp;&amp; employeeId) {
+                bar.className = "status-bar status-success";
+                bar.innerHTML = `
+                    &lt;span&gt;Your account is approved.&lt;/span&gt;
+                    &lt;button class="status-btn" onclick="goToProfile()"&gt;
+                    Complete Profile
+                    &lt;/button&gt;
+                `;
+                }
+            }
+
+            function goToProfile() {
+                window.location.href = "/initiator-profile";
+            }
+
+            function goToOnboarding() {
+                window.location.href = "/initiator-profile";
+            }
+
+            function viewDetails(type) {
+                window.location.href = "/initiator/" + type;
+            }
+
+            document.addEventListener("DOMContentLoaded", fetchDashboardData);
+            </script>
+            </template>
+                    <div class="s_embed_code_embedded o_not_editable container"><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><title>Initiator Dashboard</title><style>
+            :root {
+                --primary: #6366f1;
+                --bg: #f9fafb;
+                --card-bg: #ffffff;
+                --text-dark: #111827;
+                --text-light: #6b7280;
+                --shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+                --radius: 14px;
+
+                --danger: #ef4444;
+                --warning: #f59e0b;
+                --success: #10b981;
+            }
+
+            body {
+                margin: 0;
+                font-family: system-ui, -apple-system, sans-serif;
+                background: var(--bg);
+            }
+
+            /* ===== Status Bar ===== */
+            .status-bar {
+                max-width: 1200px;
+                margin: 20px auto 0;
+                padding: 14px 18px;
+                border-radius: 10px;
+                font-size: 14px;
+                font-weight: 500;
+                display: none;
+                align-items: center;
+                justify-content: space-between;
+            }
+
+            .status-danger {
+                background: #fee2e2;
+                color: var(--danger);
+            }
+
+            .status-warning {
+                background: #fef3c7;
+                color: var(--warning);
+            }
+
+            .status-success {
+                background: #d1fae5;
+                color: var(--success);
+            }
+
+            .status-btn {
+                padding: 6px 14px;
+                border-radius: 8px;
+                border: none;
+                cursor: pointer;
+                font-weight: 500;
+                background: var(--primary);
+                color: white;
+            }
+
+            /* ===== Header ===== */
+            .dashboard-header {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                padding: 20px 16px;
+                max-width: 1200px;
+                margin: auto;
+            }
+
+            .dashboard-title {
+                font-size: 22px;
+                font-weight: 600;
+                color: var(--text-dark);
+            }
+
+            .account-icon {
+                width: 42px;
+                height: 42px;
+                border-radius: 50%;
+                background: var(--card-bg);
+                box-shadow: var(--shadow);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                cursor: pointer;
+            }
+
+            .cards-container {
+                display: grid;
+                gap: 20px;
+                padding: 10px 16px 40px;
+                max-width: 1200px;
+                margin: auto;
+            }
+
+            .card {
+                background: var(--card-bg);
+                border-radius: var(--radius);
+                box-shadow: var(--shadow);
+                padding: 24px;
+                position: relative;
+            }
+
+            .card-title {
+                font-size: 14px;
+                color: var(--text-light);
+                margin-bottom: 10px;
+            }
+
+            .card-value {
+                font-size: 28px;
+                font-weight: 700;
+                color: var(--text-dark);
+            }
+
+            .card-view {
+                position: absolute;
+                top: 16px;
+                right: 20px;
+                font-size: 13px;
+                color: var(--primary);
+                cursor: pointer;
+            }
+
+            @media (min-width: 768px) {
+                .cards-container {
+                grid-template-columns: repeat(3, 1fr);
+                }
+            }
+            </style><div id="statusBar" class="status-bar"/><div class="dashboard-header">
+            <div class="dashboard-title">Initiator Dashboard</div>
+            <div class="account-icon" onclick="goToOnboarding()">
+                👤
+            </div>
+            </div><div class="cards-container">
+            <div class="card">
+                <div class="card-view" onclick="viewDetails('bookings')">View</div>
+                <div class="card-title">Total Bookings</div>
+                <div class="card-value" id="totalBookings">0</div>
+            </div>
+
+            <div class="card">
+                <div class="card-view" onclick="viewDetails('payouts')">View</div>
+                <div class="card-title">Total Payouts</div>
+                <div class="card-value" id="totalPayouts">0</div>
+            </div>
+
+            <div class="card">
+                <div class="card-view" onclick="viewDetails('referrals')">View</div>
+                <div class="card-title">Total Referrals</div>
+                <div class="card-value" id="totalReferrals">0</div>
+            </div>
+            </div><script>
+            const API_URL = "/api/initiator/dashboard";
+
+            async function fetchDashboardData() {
+                try {
+                const response = await fetch(API_URL, {
+                    method: "GET",
+                    credentials: "include",
+                });
+
+                const data = await response.json();
+
+                document.getElementById("totalBookings").innerText =
+                    data.total_bookings ?? 0;
+                document.getElementById("totalPayouts").innerText =
+                    "₹ " + (data.total_payouts ?? 0).toLocaleString();
+                document.getElementById("totalReferrals").innerText =
+                    data.total_referrals ?? 0;
+
+                handleStatusBar(data.active, data.employee_id);
+
+                } catch (error) {
+                console.error("Dashboard API error:", error);
+                }
+            }
+
+            function handleStatusBar(active, employeeId) {
+                const bar = document.getElementById("statusBar");
+                bar.style.display = "flex";
+
+                if (active === false) {
+                bar.className = "status-bar status-danger";
+                bar.innerHTML =
+                    "Your request is refused due to some details mismatch.";
+                }
+                else if (active === true &amp;&amp; !employeeId) {
+                bar.className = "status-bar status-warning";
+                bar.innerHTML =
+                    "Your request is under progress.";
+                }
+                else if (active === true &amp;&amp; employeeId) {
+                bar.className = "status-bar status-success";
+                bar.innerHTML = `
+                    &lt;span&gt;Your account is approved.&lt;/span&gt;
+                    &lt;button class="status-btn" onclick="goToProfile()"&gt;
+                    Complete Profile
+                    &lt;/button&gt;
+                `;
+                }
+            }
+
+            function goToProfile() {
+                window.location.href = "/initiator-profile";
+            }
+
+            function goToOnboarding() {
+                window.location.href = "/initiator-profile";
+            }
+
+            function viewDetails(type) {
+                window.location.href = "/initiator/" + type;
+            }
+
+            document.addEventListener("DOMContentLoaded", fetchDashboardData);
+            </script></div>
+                </section>
+                
+            </div>
+        </t>
+    </template>
+
+    <template id="auric_initiator_profile_template" name="Auric Initiator Profile">
+        <t t-call="website.layout">
+            <div id="wrap" class="oe_structure oe_empty">
+
+                <div id="initiator-profile-form" style="max-width:1100px;margin:40px auto;padding:20px;">
+
+                    <style>
+                        :root {
+                            --primary: #AC762B;
+                            --text-dark: #222;
+                            --text-light: #666;
+                        }
+
+                        #initiator-profile-form * {
+                            box-sizing: border-box;
+                            font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+                        }
+
+                        .top-section {
+                            display: flex;
+                            gap: 40px;
+                            align-items: flex-start;
+                            flex-wrap: wrap;
+                        }
+
+                        .image-section {
+                            flex: 0 0 220px;
+                        }
+
+                        .profile-img {
+                            width: 220px;
+                            height: 220px;
+                            object-fit: cover;
+                            border-radius: 20px;
+                            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+                            cursor: pointer;
+                            transition: 0.3s;
+                        }
+
+                        .profile-img:hover {
+                            opacity: 0.9;
+                            transform: scale(1.02);
+                        }
+
+                        .grid {
+                            flex: 1;
+                            display: grid;
+                            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+                            gap: 20px;
+                        }
+
+                        .group {
+                            display: flex;
+                            flex-direction: column;
+                        }
+
+                        .group label {
+                            font-size: 14px;
+                            margin-bottom: 6px;
+                            color: var(--text-light);
+                        }
+
+                        .group input,
+                        .group textarea,
+                        .group select {
+                            padding: 12px;
+                            border-radius: 10px;
+                            border: 1px solid #ddd;
+                            font-size: 14px;
+                        }
+
+                        .group input:focus,
+                        .group textarea:focus {
+                            outline: none;
+                            border-color: var(--primary);
+                            box-shadow: 0 0 0 2px rgba(172,118,43,0.1);
+                        }
+
+                        textarea {
+                            resize: none;
+                            min-height: 100px;
+                        }
+
+                        .schedule-section {
+                            margin-top: 40px;
+                        }
+
+                        .schedule-row {
+                            display: grid;
+                            grid-template-columns: 1fr 1fr 1fr;
+                            gap: 15px;
+                            margin-bottom: 15px;
+                            align-items: center;
+                        }
+
+                        .save-btn {
+                            margin-top: 30px;
+                            background: var(--primary);
+                            color: white;
+                            border: none;
+                            padding: 14px 35px;
+                            border-radius: 40px;
+                            font-size: 15px;
+                            cursor: pointer;
+                            box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+                            transition: 0.3s;
+                        }
+
+                        .save-btn:hover {
+                            transform: translateY(-2px);
+                            box-shadow: 0 8px 22px rgba(0,0,0,0.2);
+                        }
+
+                        .success {
+                            margin-top: 15px;
+                            color: green;
+                            display: none;
+                        }
+
+                        @media(max-width:768px){
+                            .top-section {
+                                flex-direction: column;
+                                align-items: center;
+                            }
+
+                            .image-section {
+                                text-align:center;
+                            }
+
+                            .schedule-row {
+                                grid-template-columns: 1fr;
+                            }
+                        }
+                    </style>
+
+                    <!-- TOP SECTION -->
+                    <div class="top-section">
+
+                        <!-- IMAGE -->
+                        <div class="image-section">
+                            <img id="previewImage" class="profile-img" src="" alt="Profile Image"/>
+                            <input type="file" id="imageInput" accept="image/*" style="display:none;"/>
+                        </div>
+
+                        <!-- FIELDS -->
+                        <div class="grid">
+
+                            <div class="group">
+                                <label>Full Name</label>
+                                <input type="text" id="name" readonly="true"/>
+                            </div>
+
+                            <div class="group">
+                                <label>Email</label>
+                                <input type="email" id="email"/>
+                            </div>
+
+                            <div class="group">
+                                <label>Phone</label>
+                                <input type="text" id="phone"/>
+                            </div>
+
+                            <div class="group">
+                                <label>Profession</label>
+                                <input type="text" id="profession" readonly="true"/>
+                            </div>
+
+                            <div class="group">
+                                <label>Experience (Years)</label>
+                                <input type="number" id="experience" readonly="true"/>
+                            </div>
+
+                            <div class="group">
+                                <label>Session Cost (₹)</label>
+                                <input type="number" id="wage" readonly="true"/>
+                            </div>
+
+                            <!-- <div class="group">
+                                <label>City</label>
+                                <input type="text" id="city"/>
+                            </div>
+
+                            <div class="group">
+                                <label>State</label>
+                                <input type="text" id="state"/>
+                            </div> -->
+                            <div class="group">
+                                <label>State</label>
+                                <select id="state">
+                                    <option value="">Select State</option>
+                                </select>
+                            </div>
+
+                            <div class="group">
+                                <label>City</label>
+                                <select id="city">
+                                    <option value="">Select City</option>
+                                </select>
+                            </div>
+
+                            <div class="group" style="grid-column:1/-1;">
+                                <label>Description</label>
+                                <textarea id="description"></textarea>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- WORKING SCHEDULE -->
+                    <div class="schedule-section">
+                        <h4 style="margin-bottom:20px;">Working Schedule</h4>
+
+                        <div id="scheduleContainer"></div>
+                    </div>
+
+                    <button class="save-btn" onclick="saveProfile()">Save Changes</button>
+                    <div class="success" id="successMsg">Profile updated successfully.</div>
+
+                </div>
+
+                <script type="text/javascript">
+                <![CDATA[
+                    let employeeId = null;
+                    let imageBase64 = null;
+
+                    const days = ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"];
+
+                    document.addEventListener("DOMContentLoaded", async function () {
+
+                        generateSchedule();
+                        await loadStates();        // Load states first
+                        await loadProfile();       // Then load profile (for prefill)
+
+                        document.getElementById("state").addEventListener("change", async function(){
+                            const stateName = this.value;
+                            if (stateName){
+                                await loadCities(stateName);
+                            } else {
+                                document.getElementById("city").innerHTML =
+                                    `<option value="">Select City</option>`;
+                            }
+                        });
+
+                        document.getElementById("previewImage").addEventListener("click", function(){
+                            document.getElementById("imageInput").click();
+                        });
+
+                        document.getElementById("imageInput").addEventListener("change", function(e){
+                            const file = e.target.files[0];
+                            if (!file) return;
+
+                            const reader = new FileReader();
+                            reader.onload = function(evt){
+                                imageBase64 = evt.target.result.split(",")[1];
+                                document.getElementById("previewImage").src = evt.target.result;
+                            };
+                            reader.readAsDataURL(file);
+                        });
+                    });
+
+                    function generateTimeOptions(){
+                        let options = '<option value="">Select</option>';
+
+                        for(let h=0; h<24; h++){
+                            for(let m=0; m<60; m+=30){
+                                const hh = String(h).padStart(2,"0");
+                                const mm = String(m).padStart(2,"0");
+                                options += `<option value="${hh}:${mm}">${hh}:${mm}</option>`;
+                            }
+                        }
+
+                        return options;
+                    }
+
+                    function generateSchedule(){
+                        const container = document.getElementById("scheduleContainer");
+                        container.innerHTML = "";
+                        const timeOptions = generateTimeOptions();
+
+                        days.forEach(day => {
+                            container.innerHTML += `
+                                <div class="schedule-row">
+                                    <div><strong>${day}</strong></div>
+                                    <select data-day="${day}" class="start-time">
+                                        ${timeOptions}
+                                    </select>
+                                    <select data-day="${day}" class="end-time">
+                                        ${timeOptions}
+                                    </select>
+                                </div>
+                            `;
+                        });
+                    }
+
+                    // -----------------------------
+                    // LOAD STATES
+                    // -----------------------------
+                    async function loadStates(){
+                        const stateSelect = document.getElementById("state");
+                        stateSelect.innerHTML = `<option value="">Select State</option>`;
+
+                        const res = await fetch(
+                            "https://countriesnow.space/api/v0.1/countries/states",
+                            {
+                                method: "POST",
+                                headers: { "Content-Type": "application/json" },
+                                body: JSON.stringify({ country: "India" })
+                            }
+                        );
+
+                        const data = await res.json();
+
+                        if (data.data && data.data.states){
+                            data.data.states.forEach(state => {
+                                const option = document.createElement("option");
+                                option.value = state.name;
+                                option.textContent = state.name;
+                                stateSelect.appendChild(option);
+                            });
+                        }
+                    }
+
+                    // -----------------------------
+                    // LOAD CITIES
+                    // -----------------------------
+                    async function loadCities(stateName, selectedCity=null){
+
+                        const citySelect = document.getElementById("city");
+                        citySelect.innerHTML = `<option value="">Select City</option>`;
+
+                        const res = await fetch(
+                            "https://countriesnow.space/api/v0.1/countries/state/cities",
+                            {
+                                method: "POST",
+                                headers: { "Content-Type": "application/json" },
+                                body: JSON.stringify({
+                                    country: "India",
+                                    state: stateName
+                                })
+                            }
+                        );
+
+                        const data = await res.json();
+
+                        if (data.data){
+                            data.data.forEach(city => {
+                                const option = document.createElement("option");
+                                option.value = city;
+                                option.textContent = city;
+                                citySelect.appendChild(option);
+                            });
+
+                            if (selectedCity){
+                                citySelect.value = selectedCity;
+                            }
+                        }
+                    }
+
+                    // -----------------------------
+                    // LOAD PROFILE + PREFILL
+                    // -----------------------------
+                    async function loadProfile(){
+
+                        const res = await fetch("/api/get-initiator-profile-info", {
+                            method: "GET",
+                            credentials: "include"
+                        });
+
+                        const data = await res.json();
+                        if (data.status !== 200) return;
+
+                        const emp = data.employee;
+                        employeeId = emp.id;
+
+                        document.getElementById("name").value = emp.name || "";
+                        document.getElementById("email").value = emp.work_email || "";
+                        document.getElementById("phone").value = emp.work_phone || "";
+                        document.getElementById("profession").value = emp.profession || "";
+                        document.getElementById("experience").value = emp.experience || "";
+                        document.getElementById("wage").value = emp.wage || "";
+                        document.getElementById("previewImage").src = emp.profile_image || "";
+                        document.getElementById("description").value =
+                            stripHtml(emp.profession_info?.description || "");
+
+                        // IMPORTANT: Must be name, not ID
+                        const stateName = emp.state || "";
+                        const cityName  = emp.city  || "";
+
+                        if (stateName){
+                            document.getElementById("state").value = stateName;
+                            await loadCities(stateName, cityName);
+                        }
+
+                        /* if (emp.schedule){
+                            emp.schedule.forEach(s => {
+                                const start = document.querySelector(
+                                    `.start-time[data-day="${s.day}"]`
+                                );
+                                const end = document.querySelector(
+                                    `.end-time[data-day="${s.day}"]`
+                                );
+                                if (start) start.value = s.start || "";
+                                if (end) end.value = s.end || "";
+                            });
+                        } */
+
+                        if (emp.working_hours && emp.working_hours.length) {
+
+                            emp.working_hours.forEach(s => {
+
+                                const startInput = document.querySelector(
+                                    `.start-time[data-day="${s.day}"]`
+                                );
+
+                                const endInput = document.querySelector(
+                                    `.end-time[data-day="${s.day}"]`
+                                );
+
+                                if (startInput && s.start !== null && s.start !== undefined) {
+                                    startInput.value = convertFloatToTime(s.start);
+                                }
+
+                                if (endInput && s.end !== null && s.end !== undefined) {
+                                    endInput.value = convertFloatToTime(s.end);
+                                }
+                            });
+
+                        }
+                    }
+
+                    function convertFloatToTime(floatHour) {
+                        const hours = Math.floor(floatHour);
+                        const minutes = Math.round((floatHour - hours) * 60);
+
+                        const hh = String(hours).padStart(2, "0");
+                        const mm = String(minutes).padStart(2, "0");
+
+                        return `${hh}:${mm}`;
+                    }
+
+                    function stripHtml(html){
+                        if (!html) return "";
+                        const temp = document.createElement("div");
+                        temp.innerHTML = html;
+                        return temp.textContent || "";
+                    }
+
+                    async function saveProfile(){
+
+                        let schedule = [];
+                        document.querySelectorAll(".schedule-row").forEach(row => {
+                            schedule.push({
+                                day: row.querySelector("strong").innerText,
+                                start: row.querySelector(".start-time").value,
+                                end: row.querySelector(".end-time").value
+                            });
+                        });
+
+                        console.log("STATE VALUE:", document.getElementById("state").value);
+                        console.log("CITY VALUE:", document.getElementById("city").value);
+
+                        const params = {
+                            id: employeeId,
+                            work_email: document.getElementById("email").value,
+                            work_phone: document.getElementById("phone").value,
+                            description: document.getElementById("description").value,
+                            state: document.getElementById("state").value,
+                            city: document.getElementById("city").value,
+                            schedule: schedule
+                        };
+
+                        const res = await fetch("/api/update-initiator-profile", {
+                            method: "POST",
+                            credentials: "include",
+                            headers: {
+                                "Content-Type": "application/json"
+                            },
+                            body: JSON.stringify({
+                                jsonrpc: "2.0",
+                                method: "call",
+                                params: params,
+                                id: Date.now()
+                            })
+                        });
+
+                        const result = await res.json();
+
+                        if (result.result && result.result.status === 200){
+                            document.getElementById("successMsg").style.display = "block";
+                            setTimeout(()=>{
+                                document.getElementById("successMsg").style.display = "none";
+                            }, 3000);
+                        } else {
+                            alert("Update failed");
+                        }
+                    }
+                ]]>
+                </script>
+
+            </div>
+        </t>
+    </template>
+</odoo>

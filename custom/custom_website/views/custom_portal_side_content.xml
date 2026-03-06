@@ -14,4 +14,22 @@
         </xpath>
 
     </template>
+
+    <!-- <template id="custom_portal_initiator_board"
+          inherit_id="portal.portal_my_home">
+
+        <xpath expr="//div[@id='portal_common_category']" position="inside">
+
+                <t t-call="portal.portal_docs_entry">
+                    <t t-set="icon" t-value="'/portal/static/src/img/portal-connection.svg'"/>
+                    <t t-set="title">Initiator Dashboard</t>
+                    <t t-set="text">Manage your initiator dashboard</t>
+                    <t t-set="url" t-value="'/redirect-to-initiator'"/>
+                    <t t-set="config_card" t-value="True"/>
+                </t>
+
+        </xpath>
+
+    </template> -->
+
 </odoo>

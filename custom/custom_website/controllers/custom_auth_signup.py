@@ -58,6 +58,7 @@ class CustomAuthHandler(Home):
 
 
     def _prepare_signup_values(self, qcontext):
+        print(f"Qcontext**********: {qcontext}")
         values = { key: qcontext.get(key) for key in ('login', 'name', 'password') }
         if not values:
             raise UserError(_("The form was not properly filled in."))
@@ -84,6 +85,7 @@ class CustomAuthHandler(Home):
     @http.route('/web/otp/verify', type='http', auth='public', website=True, sitemap=False, captcha='signup', list_as_website_content=_lt("OTP Verification"))
     def web_otp_verify(self, *args, **kw):
         signup_data = request.session.get('signup_otp_data')
+        print(f"Sign up data: {signup_data}")
         otp_verification_result = self.verify_otp_hash(kw.get('otp'), self.SECRET, signup_data['otp']['hash'], signup_data['otp']['expiry'])
         if not otp_verification_result:
             raise UserError(_("Invalid OTP!"))
@@ -135,6 +137,8 @@ class CustomAuthHandler(Home):
                         'password': qcontext['password'],
                         'type': 'password',
                     }
+
+                    self.generate_coupon_for_special_member(signup_data.get('mobile'))
 
                     request.session.authenticate(
                         request.env,
@@ -274,7 +278,7 @@ class CustomAuthHandler(Home):
                 if key_obj:
                     keys[key] = key_obj.value
                 else:
-                    raise UserError(_(f"Keys not found to send otp: {e}"))
+                    raise UserError(_(f"Keys not found to send otp"))
                 
             
             url = f"https://2factor.in/API/V1/{keys['2factor_api_key']}/SMS/+91{mobile}/{otp}/{keys['2factor_otp_verification_template']}"
@@ -306,3 +310,77 @@ class CustomAuthHandler(Home):
 
         expected_hash = hmac.new(key, message, hashlib.sha256).hexdigest()
         return consteq(expected_hash, otp_hash)
+
+
+
+    def generate_coupon_for_special_member(self,mobile):
+        print(f"I am generating coupon for mobile: {mobile}")
+
+        member_obj = request.env['coupon.handler'].sudo().search(
+            [
+                ("phone",'=',mobile)
+            ]
+            ,limit=1
+        )
+
+        print(f"Member obj: {member_obj}")
+
+        if not member_obj:
+            print("No object found, returning")
+            return
+
+        partner_obj = request.env['res.partner'].sudo().search(
+            [
+                ("phone",'=',mobile)
+            ]
+            ,limit=1
+        )
+
+        print(f"Partner obj: {partner_obj}")
+
+        if not partner_obj:
+            print("No Partner found, returning")
+            return
+
+
+        # generating coupon
+
+        coupon = self.generate_coupon(partner_obj)
+
+        print(f"Coupon id: {coupon}")
+
+        if not coupon:
+            return
+
+        member_obj.write(
+            {
+                "partner_id": partner_obj.id,
+                "coupon_id": coupon.code
+            }
+        )
+
+
+    def generate_coupon(self, partner_obj):
+
+        program = request.env['loyalty.program'].sudo().search(
+            [('name', '=', 'GOLD999')],
+            limit=1
+        )
+
+        if not program:
+            print("Program not found")
+            return False
+
+        # coupon = request.env['loyalty.card'].sudo().create({
+        #     'program_id': program.id,
+        #     'partner_id': partner_obj.id,
+        # })
+        coupon = request.env['loyalty.card'].sudo().create({
+            'program_id': program.id,
+            'partner_id': partner_obj.id,
+            "points": 1.0,
+        })
+
+        return coupon
+
+        

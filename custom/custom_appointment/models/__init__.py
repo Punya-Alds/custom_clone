@@ -1,0 +1,1 @@
+from . import custom_appointment_type

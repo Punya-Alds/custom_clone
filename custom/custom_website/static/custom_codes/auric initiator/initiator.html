@@ -174,8 +174,22 @@
         </div>
 
         <div class="auric-field full">
-          <label>Address</label>
-          <textarea name="address"></textarea>
+          <label>Working City</label>
+          <textarea name="city"></textarea>
+        </div>
+
+        <div class="auric-field full">
+          <label>Working State</label>
+          <textarea name="state"></textarea>
+        </div>
+
+        <div class="auric-field">
+          <label>Profession</label>
+          <input
+            type="text"
+            name="profession"
+            placeholder="Dietician, Nutritionist"
+          />
         </div>
 
         <div class="auric-field">
@@ -184,12 +198,17 @@
         </div>
 
         <div class="auric-field">
+          <label>Year of Experience</label>
+          <input type="text" name="experience" placeholder="8" />
+        </div>
+
+        <div class="auric-field">
           <label>Fee / Consultation</label>
           <input type="text" name="fee" />
         </div>
 
         <div class="auric-field full">
-          <label>Short Description / About You</label>
+          <label>Brief Description About You</label>
           <textarea
             name="short_description"
             placeholder="Briefly describe your background, expertise, and wellness philosophy"
@@ -210,6 +229,44 @@
     const messageBox = document.getElementById("auricMessage");
     const submitBtn = form.querySelector("button");
 
+    const nameInput = form.querySelector('input[name="partner_name"]');
+    const emailInput = form.querySelector('input[name="email"]');
+    const mobileInput = form.querySelector('input[name="mobile"]');
+
+    // 1️⃣ Load current user on page load
+    document.addEventListener("DOMContentLoaded", async () => {
+      try {
+        const response = await fetch("/get-user", {
+          method: "GET",
+          credentials: "same-origin",
+        });
+
+        if (response.status === 401) {
+          window.location.href = "/web/login";
+          return;
+        }
+
+        const result = await response.json();
+
+        if (result.status === 200) {
+          nameInput.value = result.name || "";
+          emailInput.value = result.email || "";
+          mobileInput.value = result.phone || "";
+
+          // Optional: lock these fields
+          nameInput.readOnly = true;
+          emailInput.readOnly = true;
+          mobileInput.readOnly = true;
+        } else {
+          window.location.href = "/web/login";
+        }
+      } catch (err) {
+        console.error("User fetch failed:", err);
+        window.location.href = "/web/login";
+      }
+    });
+
+    // 2️⃣ Submit form
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
       submitBtn.disabled = true;
@@ -230,6 +287,9 @@
           messageBox.textContent =
             "Your application has been submitted successfully.";
           form.reset();
+          setTimeout(() => {
+            window.location.href = "/initiator-dashboard";
+          }, 1000);
         } else {
           messageBox.textContent = result.error || "Submission failed.";
         }

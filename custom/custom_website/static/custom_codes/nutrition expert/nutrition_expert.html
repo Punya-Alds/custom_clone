@@ -1,0 +1,471 @@
+<meta charset="UTF-8" />
+<title>Advisor Booking</title>
+
+<style>
+  :root {
+    --primary: #daa345;
+    --primary-dark: #a86f24;
+  }
+
+  body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f8f6f2;
+  }
+
+  #advisor-app {
+    position: relative;
+    padding: 80px 20px 40px;
+  }
+
+  /* ================= TOP BUTTONS ================= */
+
+  .top-buttons {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    display: flex;
+    gap: 12px;
+  }
+
+  .type-btn,
+  .book-btn,
+  .submit-btn {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.3s ease;
+  }
+
+  .type-btn:hover,
+  .book-btn:hover,
+  .submit-btn:hover {
+    background: var(--primary-dark);
+  }
+
+  .type-btn.active {
+    background: var(--primary-dark);
+  }
+
+  /* ================= ADVISOR SLIDER ================= */
+
+  .advisor-wrapper {
+    position: relative;
+    margin-top: 20px;
+  }
+
+  .advisor-list {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    padding: 20px 50px;
+  }
+
+  .advisor-list::-webkit-scrollbar {
+    display: none;
+  }
+
+  .card {
+    min-width: 260px;
+    max-width: 260px;
+    height: 380px; /* Fixed height for consistency */
+    flex: 0 0 auto;
+    background: white;
+    border-radius: 14px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+    border: 2px solid transparent;
+    transition: 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .card.selected {
+    border: 2px solid var(--primary-dark);
+    transform: translateY(-4px);
+  }
+
+  /* Image */
+  .card img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 12px;
+  }
+
+  /* Name */
+  .card h3 {
+    font-size: 20px;
+    margin: 8px 0;
+    min-height: 48px; /* Forces same space for long names */
+    line-height: 1.2;
+    display: -webkit-box;
+    -webkit-line-clamp: 2; /* Max 2 lines */
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  /* Service + Fee */
+  .card p {
+    margin: 4px 0;
+    font-size: 14px;
+  }
+
+  /* Slider Arrows */
+
+  .scroll-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: var(--primary-dark);
+    color: white;
+    border: none;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 5;
+    display: none;
+  }
+
+  .scroll-btn.left {
+    left: 0;
+  }
+
+  .scroll-btn.right {
+    right: 0;
+  }
+
+  /* ================= BOOKING SECTION ================= */
+
+  .booking-section {
+    margin-top: 40px;
+  }
+
+  .booking-container {
+    display: flex;
+    gap: 30px;
+    align-items: stretch;
+    flex-wrap: wrap;
+  }
+
+  .info-card,
+  .form-card {
+    background: white;
+    border-radius: 14px;
+    padding: 25px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .info-card {
+    width: 35%;
+    text-align: center;
+  }
+
+  .form-card {
+    width: 60%;
+  }
+
+  @media (max-width: 900px) {
+    .info-card,
+    .form-card {
+      width: 100%;
+    }
+  }
+
+  .form-card form {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  .form-card input,
+  .form-card select,
+  .form-card textarea {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 14px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    box-sizing: border-box;
+    font-size: 14px;
+  }
+
+  .submit-btn {
+    width: 100%;
+    box-sizing: border-box;
+    background: var(--primary-dark);
+    padding: 12px;
+    border-radius: 8px;
+    font-weight: 600;
+    margin-top: auto;
+  }
+
+  .close-btn {
+    text-align: right;
+    cursor: pointer;
+    font-size: 20px;
+    margin-bottom: 10px;
+    color: #666;
+  }
+
+  .popup {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: var(--primary-dark);
+    color: white;
+    padding: 14px 20px;
+    border-radius: 8px;
+  }
+
+  .hidden {
+    display: none;
+  }
+</style>
+
+<div id="advisor-app">
+  <div class="top-buttons">
+    <button id="free-btn" class="type-btn active">Free Advice</button>
+    <button id="paid-btn" class="type-btn">Paid Advice</button>
+  </div>
+
+  <div class="advisor-wrapper">
+    <button class="scroll-btn left" onclick="scrollAdvisors(-1)">❮</button>
+    <div id="advisor-list" class="advisor-list"></div>
+    <button class="scroll-btn right" onclick="scrollAdvisors(1)">❯</button>
+  </div>
+
+  <div id="booking-section" class="booking-section hidden">
+    <div class="booking-container">
+      <div class="info-card">
+        <div class="close-btn" onclick="closeForm()">✖</div>
+        <img
+          style="
+            height: 160px;
+            border-radius: 100%;
+            object-fit: contain;
+            width: auto;
+          "
+          id="advisor-image"
+          src="https://via.placeholder.com/120"
+          loading="lazy"
+        />
+        <h3 id="advisor-name"></h3>
+        <p id="advisor-fee"></p>
+      </div>
+
+      <div class="form-card">
+        <form id="booking-form">
+          <label>Advisor Name</label>
+          <input type="text" id="form-name" readonly="" />
+
+          <label>Fee</label>
+          <input type="text" id="form-fee" readonly="" />
+
+          <label>Select Date</label>
+          <input type="date" id="form-date" required="" />
+
+          <label>Select Time</label>
+          <select id="form-time" required=""></select>
+
+          <label>Your Query</label>
+          <textarea id="form-query" required=""></textarea>
+
+          <button type="submit" class="submit-btn">Submit</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div id="success-popup" class="popup hidden">
+    Meeting Scheduled Successfully!
+  </div>
+</div>
+
+<script>
+  let selectedAdvisor = {};
+  let currentType = "free";
+
+  /* ===== Scroll Navigation ===== */
+  function scrollAdvisors(direction) {
+    const container = document.getElementById("advisor-list");
+    container.scrollBy({
+      left: direction * 300,
+      behavior: "smooth",
+    });
+  }
+
+  function updateArrows() {
+    const container = document.getElementById("advisor-list");
+    const leftBtn = document.querySelector(".scroll-btn.left");
+    const rightBtn = document.querySelector(".scroll-btn.right");
+
+    if (container.scrollWidth > container.clientWidth) {
+      leftBtn.style.display = "block";
+      rightBtn.style.display = "block";
+    } else {
+      leftBtn.style.display = "none";
+      rightBtn.style.display = "none";
+    }
+  }
+
+  /* ===== Time Slots ===== */
+  function generateTimeSlots() {
+    const select = document.getElementById("form-time");
+    select.innerHTML = "";
+
+    for (let hour = 9; hour <= 18; hour++) {
+      for (let min of [0, 30]) {
+        if (hour === 18 && min === 30) break;
+
+        let displayHour = hour > 12 ? hour - 12 : hour;
+        let ampm = hour >= 12 ? "PM" : "AM";
+        let minutes = min === 0 ? "00" : min;
+
+        let option = document.createElement("option");
+        option.value = `${hour}:${minutes}`;
+        option.text = `${displayHour}:${minutes} ${ampm}`;
+        select.appendChild(option);
+      }
+    }
+  }
+
+  /* ===== Tomorrow Default ===== */
+  function setTomorrowAsDefault() {
+    const input = document.getElementById("form-date");
+    const today = new Date();
+    const tomorrow = new Date(today);
+    tomorrow.setDate(today.getDate() + 1);
+
+    const formatted = tomorrow.toISOString().split("T")[0];
+    input.value = formatted;
+    input.min = formatted;
+  }
+
+  /* ===== Load Advisors ===== */
+  function loadAdvisors(type) {
+    currentType = type;
+
+    document.getElementById("free-btn").classList.remove("active");
+    document.getElementById("paid-btn").classList.remove("active");
+    document.getElementById(type + "-btn").classList.add("active");
+
+    fetch("/api/get-initiators")
+      .then((res) => res.json())
+      .then((data) => {
+        const advisors = type === "free" ? data.in_house : data.paid_initiators;
+        const container = document.getElementById("advisor-list");
+        container.innerHTML = "";
+        console.log("Advisorsssss: ", advisors);
+        advisors.forEach((advisor) => {
+          const card = document.createElement("div");
+          card.className = "card";
+
+          card.innerHTML = `
+          <img src="${advisor.image || "https://via.placeholder.com/260x150"}" alt="">
+          <div>
+            <h3>${advisor.name}</h3>
+            <p>${advisor.service}</p>
+            <p>Fee: ${advisor.wage == 0 ? "Free" : "₹" + advisor.wage}</p>
+          </div>
+          <button class="book-btn">Book</button>
+        `;
+
+          card.querySelector("button").onclick = function () {
+            document
+              .querySelectorAll(".card")
+              .forEach((c) => c.classList.remove("selected"));
+            card.classList.add("selected");
+            openForm(advisor);
+          };
+
+          container.appendChild(card);
+        });
+
+        setTimeout(updateArrows, 200);
+      });
+  }
+
+  function openForm(advisor) {
+    selectedAdvisor = advisor;
+
+    document.getElementById("booking-section").classList.remove("hidden");
+    document.getElementById("advisor-image").src = advisor.image;
+    document.getElementById("advisor-name").innerText = advisor.name;
+    document.getElementById("advisor-fee").innerText =
+      "Fee: " + (advisor.wage == 0 ? "Free" : "₹" + advisor.wage);
+
+    document.getElementById("form-name").value = advisor.name;
+    // document.getElementById("form-service").value = advisor.service;
+    document.getElementById("form-fee").value =
+      advisor.wage == 0 ? "Free" : "₹" + advisor.wage;
+
+    window.scrollTo({
+      top: document.getElementById("booking-section").offsetTop,
+      behavior: "smooth",
+    });
+  }
+
+  function closeForm() {
+    document.getElementById("booking-section").classList.add("hidden");
+    document
+      .querySelectorAll(".card")
+      .forEach((c) => c.classList.remove("selected"));
+  }
+
+  /* ===== Submit ===== */
+  document
+    .getElementById("booking-form")
+    .addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      fetch("/api/create-appointment", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          jsonrpc: "2.0",
+          method: "call",
+          params: {
+            employee_id: selectedAdvisor.employee_id,
+            advisor_user_id: selectedAdvisor.user_id,
+            service: selectedAdvisor.service,
+            fee: selectedAdvisor.wage,
+            date: document.getElementById("form-date").value,
+            time: document.getElementById("form-time").value,
+            query: document.getElementById("form-query").value,
+          },
+          id: Date.now(),
+        }),
+      })
+        .then((res) => res.json())
+        .then((response) => {
+          if (response.result && response.result.status === 200) {
+            document.getElementById("success-popup").classList.remove("hidden");
+            setTimeout(() => {
+              document.getElementById("success-popup").classList.add("hidden");
+              closeForm();
+            }, 3000);
+          }
+        });
+    });
+
+  document.getElementById("free-btn").onclick = () => loadAdvisors("free");
+  document.getElementById("paid-btn").onclick = () => loadAdvisors("paid");
+
+  document.addEventListener("DOMContentLoaded", function () {
+    generateTimeSlots();
+    setTomorrowAsDefault();
+    loadAdvisors("free");
+  });
+</script>

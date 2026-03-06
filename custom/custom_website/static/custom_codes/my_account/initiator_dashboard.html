@@ -1,0 +1,212 @@
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Initiator Dashboard</title>
+
+<style>
+  :root {
+    --primary: #6366f1;
+    --bg: #f9fafb;
+    --card-bg: #ffffff;
+    --text-dark: #111827;
+    --text-light: #6b7280;
+    --shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+    --radius: 14px;
+  }
+
+  body {
+    margin: 0;
+    font-family:
+      system-ui,
+      -apple-system,
+      sans-serif;
+    background: var(--bg);
+  }
+
+  /* ===== Header ===== */
+  .dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 16px;
+    max-width: 1200px;
+    margin: auto;
+  }
+
+  .dashboard-title {
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--text-dark);
+  }
+
+  .account-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: var(--card-bg);
+    box-shadow: var(--shadow);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+
+  .account-icon:hover {
+    background: var(--primary);
+    color: white;
+  }
+
+  .account-icon svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  /* ===== Cards Section ===== */
+  .cards-container {
+    display: grid;
+    gap: 20px;
+    padding: 10px 16px 40px;
+    max-width: 1200px;
+    margin: auto;
+  }
+
+  .card {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 24px;
+    transition: 0.3s ease;
+    position: relative; /* added */
+  }
+
+  .card:hover {
+    transform: translateY(-4px);
+  }
+
+  .card-title {
+    font-size: 14px;
+    color: var(--text-light);
+    margin-bottom: 10px;
+  }
+
+  .card-value {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--text-dark);
+  }
+
+  /* ===== View Button ===== */
+  .card-view {
+    position: absolute;
+    top: 16px;
+    right: 20px;
+    font-size: 13px;
+    color: var(--primary);
+    cursor: pointer;
+    font-weight: 500;
+  }
+
+  .card-view:hover {
+    text-decoration: underline;
+  }
+
+  /* ===== Desktop Layout ===== */
+  @media (min-width: 768px) {
+    .cards-container {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  /* ===== Mobile Layout ===== */
+  @media (max-width: 767px) {
+    .cards-container {
+      grid-template-columns: 1fr;
+    }
+
+    .dashboard-title {
+      font-size: 18px;
+    }
+  }
+</style>
+
+<div class="dashboard-header">
+  <div class="dashboard-title">Initiator Dashboard</div>
+  <div class="account-icon" onclick="goToOnboarding()">
+    <svg fill="currentColor" viewBox="0 0 24 24">
+      <path
+        d="M12 12c2.7 0 5-2.3 5-5s-2.3-5-5-5-5 
+      2.3-5 5 2.3 5 5 5zm0 2c-3.3 
+      0-10 1.7-10 5v3h20v-3c0-3.3-6.7-5-10-5z"
+      ></path>
+    </svg>
+  </div>
+</div>
+
+<div class="cards-container">
+  <div class="card">
+    <div class="card-view" onclick="viewDetails('bookings')">View</div>
+    <div class="card-title">Total Bookings</div>
+    <div class="card-value" id="totalBookings">0</div>
+  </div>
+
+  <div class="card">
+    <div class="card-view" onclick="viewDetails('payouts')">View</div>
+    <div class="card-title">Total Payouts</div>
+    <div class="card-value" id="totalPayouts">0</div>
+  </div>
+
+  <div class="card">
+    <div class="card-view" onclick="viewDetails('referrals')">View</div>
+    <div class="card-title">Total Referrals</div>
+    <div class="card-value" id="totalReferrals">0</div>
+  </div>
+</div>
+
+<script>
+  const API_URL = "/api/initiator/dashboard";
+
+  async function fetchDashboardData() {
+    try {
+      const response = await fetch(API_URL, {
+        method: "GET",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        credentials: "include",
+      });
+
+      if (!response.ok) {
+        throw new Error("Failed to fetch dashboard data");
+      }
+
+      const data = await response.json();
+
+      document.getElementById("totalBookings").innerText =
+        data.total_bookings ?? 0;
+      document.getElementById("totalPayouts").innerText = formatCurrency(
+        data.total_payouts ?? 0,
+      );
+      document.getElementById("totalReferrals").innerText =
+        data.total_referrals ?? 0;
+    } catch (error) {
+      console.error("Dashboard API error:", error);
+    }
+  }
+
+  function formatCurrency(amount) {
+    return "₹ " + amount.toLocaleString();
+  }
+
+  function goToOnboarding() {
+    window.location.href = "/initiator/onboarding";
+  }
+
+  /* ===== View Navigation ===== */
+  function viewDetails(type) {
+    window.location.href = "/initiator/" + type;
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    fetchDashboardData();
+  });
+</script>
