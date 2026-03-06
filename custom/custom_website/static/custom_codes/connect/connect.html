@@ -1,11 +1,8 @@
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Connect with Auric Mills</title>
 
-<link
-  rel="stylesheet"
-  href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
-/>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 
 <style>
   body {
@@ -145,19 +142,14 @@
   <div class="title">Let's Connect with Auric Mills</div>
 
   <div class="brand-text">
-    Connect with Auric Mills to discover verified milling locations near you.<br />
-    Get direct access to operational units and upcoming facilities.<br />
+    Connect with Auric Mills to discover verified milling locations near you.<br>
+    Get direct access to operational units and upcoming facilities.<br>
     Transparency, accessibility, and trust—right at your fingertips.
   </div>
 
   <div class="connect-box">
     <div class="input-row">
-      <input
-        type="text"
-        id="pincode"
-        placeholder="Enter pincode"
-        maxlength="6"
-      />
+      <input type="text" id="pincode" placeholder="Enter pincode" maxlength="6">
       <button onclick="connect()">Connect</button>
     </div>
     <div class="validation" id="validationMsg"></div>
@@ -171,6 +163,8 @@
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
 <script>
+  /* ================= MAP SETUP ================= */
+
   const indiaBounds = [
     [6.5, 68.1],
     [35.7, 97.4],
@@ -186,103 +180,164 @@
 
   let markers = [];
 
+  /* ================= ICONS ================= */
+
   const icons = {
     Operational: L.icon({
       iconUrl: "https://maps.google.com/mapfiles/ms/icons/green-dot.png",
       iconSize: [32, 32],
     }),
-    "Under progress": L.icon({
+    "Under Development": L.icon({
       iconUrl: "https://maps.google.com/mapfiles/ms/icons/blue-dot.png",
       iconSize: [32, 32],
     }),
-    Planning: L.icon({
+    "Under Planning": L.icon({
       iconUrl: "https://maps.google.com/mapfiles/ms/icons/orange-dot.png",
       iconSize: [32, 32],
     }),
   };
 
-  const allLocations = [
-    {
-      type: "Operational",
-      lat: 28.61,
-      lng: 77.2,
-      Address: "Delhi Unit",
-      contact: "+91XXXX",
-      email: "delhi@auricmills.com",
-    },
-    {
-      type: "Under progress",
-      lat: 19.07,
-      lng: 72.87,
-      Address: "Mumbai Unit",
-      contact: "+91XXXX",
-      email: "mum@auricmills.com",
-    },
-    {
-      type: "Planning",
-      lat: 12.97,
-      lng: 77.59,
-      Address: "Bangalore Unit",
-      contact: "+91XXXX",
-      email: "blr@auricmills.com",
-    },
-  ];
+  /* ================= STATE FALLBACK COORDS ================= */
 
-  renderMap(allLocations);
+  const stateFallbackCoords = {
+    Delhi: [28.6139, 77.2090],
+    Maharashtra: [19.7515, 75.7139],
+    Karnataka: [15.3173, 75.7139],
+    "Tamil Nadu": [11.1271, 78.6569],
+    Telangana: [18.1124, 79.0193],
+    Gujarat: [22.2587, 71.1924],
+    Rajasthan: [27.0238, 74.2179],
+    "Uttar Pradesh": [26.8467, 80.9462],
+    "West Bengal": [22.9868, 87.8550],
+    Kerala: [10.8505, 76.2711],
+    Punjab: [31.1471, 75.3412],
+    Haryana: [29.0588, 76.0856],
+    "Madhya Pradesh": [22.9734, 78.6569],
+    Bihar: [25.0961, 85.3131],
+    Odisha: [20.9517, 85.0985],
+    "Andhra Pradesh": [15.9129, 79.7400],
+  };
 
-  function renderMap(data) {
-    markers.forEach((m) => map.removeLayer(m));
-    markers = [];
-    data.forEach((l) => {
-      const m = L.marker([l.lat, l.lng], { icon: icons[l.type] })
-        .addTo(map)
-        .bindPopup(`<b>${l.type}</b><br>${l.Address}`);
-      markers.push(m);
-    });
+  /* ================= API ================= */
+
+  async function fetchLocations(pincode = "") {
+    const url = pincode
+      ? `/api/get-locations?pincode=${pincode}`
+      : `/api/get-locations`;
+
+    const res = await fetch(url);
+    const json = await res.json();
+    return json.data || [];
   }
 
-  function connect() {
-    const pin = document.getElementById("pincode").value.trim();
-    const msg = document.getElementById("validationMsg");
+  /* ================= MAP ================= */
+
+  function clearMarkers() {
+    markers.forEach((m) => map.removeLayer(m));
+    markers = [];
+  }
+
+  function renderMap(locations) {
+    clearMarkers();
+
+    locations.forEach((l) => {
+      let lat = l.lat;
+      let lng = l.long;
+
+      // FALLBACK TO STATE CENTER
+      if ((!lat || !lng) && l.state && stateFallbackCoords[l.state]) {
+        [lat, lng] = stateFallbackCoords[l.state];
+      }
+
+      if (!lat || !lng) return;
+
+      const status = l.tags[0];
+      const icon = icons[status];
+
+      const marker = L.marker([lat, lng], { icon })
+        .addTo(map)
+        .bindPopup(`
+          <b>${l.name}</b><br/>
+          ${status}<br/>
+          ${l.city || l.state}
+        `);
+
+      markers.push(marker);
+    });
+
+    if (markers.length) {
+      const group = new L.featureGroup(markers);
+      map.fitBounds(group.getBounds().pad(0.3));
+    }
+  }
+
+  /* ================= CARDS ================= */
+
+  function renderCards(locations) {
     const cards = document.getElementById("cards");
-
-    msg.textContent = "";
-    cards.style.display = "none";
-
-    if (!pin) {
-      msg.textContent = "Enter pincode please";
-      return;
-    }
-    if (!/^\d{6}$/.test(pin)) {
-      msg.textContent = "Please enter correct pincode please";
-      return;
-    }
-
-    const response = allLocations;
-
     cards.innerHTML = "";
-    cards.style.display = "flex";
+    cards.style.display = locations.length ? "flex" : "none";
 
-    response.forEach((l) => {
+    locations.forEach((l) => {
+      const status = l.tags[0];
+
       const typeClass =
-        l.type === "Operational"
+        status === "Operational"
           ? "operational"
-          : l.type === "Under progress"
+          : status === "Under Development"
           ? "progress"
           : "planning";
 
       cards.innerHTML += `
         <div class="card">
-            <div class="type ${typeClass}">${l.type}</div>
-            <p><b>Address:</b> ${l.Address}</p>
-            <p><b>Contact:</b> ${l.contact}</p>
-            <p><b>Email:</b> ${l.email}</p>
-            <div class="map-link" onclick="window.open('https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-              l.Address
-            )}')">📍</div>
-        </div>`;
+          <div class="type ${typeClass}">${status}</div>
+          <p><b>${l.name}</b></p>
+          <p>${l.street} ${l.street2}</p>
+          <p>${l.city} - ${l.pincode}</p>
+          <p><b>Phone:</b> ${l.phone || "-"}</p>
+          <p><b>Email:</b> ${l.email || "-"}</p>
+          <div class="map-link"
+               onclick="window.open('https://www.google.com/maps/search/?api=1&query=${l.lat || ""},${l.long || ""}')">
+            📍
+          </div>
+        </div>
+      `;
     });
-
-    renderMap(response);
   }
+
+  /* ================= USER ACTION ================= */
+
+  async function connect() {
+    const pin = document.getElementById("pincode").value.trim();
+    const msg = document.getElementById("validationMsg");
+
+    msg.textContent = "";
+
+    if (!pin) {
+      msg.textContent = "Enter pincode";
+      return;
+    }
+
+    if (!/^\d{6}$/.test(pin)) {
+      msg.textContent = "Invalid pincode";
+      return;
+    }
+
+    const locations = await fetchLocations(pin);
+
+    if (!locations.length) {
+      msg.textContent = "No locations found";
+      return;
+    }
+
+    renderMap(locations);
+    renderCards(locations);
+  }
+
+  /* ================= INITIAL LOAD ================= */
+
+  window.addEventListener("DOMContentLoaded", async () => {
+    const locations = await fetchLocations();
+    renderMap(locations);
+  });
 </script>
