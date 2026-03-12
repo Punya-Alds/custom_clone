@@ -81,3 +81,30 @@ def get_inititator_working_hours(employee_obj):
 
 
     return hours
+
+
+
+def get_secrets_from_system_parameters(keys_list):
+
+    print(F"Keys List: {keys_list}")
+
+    keys = {}
+
+    for key in keys_list:
+        keys[key] = None
+
+    print(f"Keys: {keys}")
+            
+    for key, value in keys.items():
+        key_obj = request.env['ir.config_parameter'].sudo().search(
+            [
+                ("key",'=', key),
+            ],
+            limit=1
+        )
+
+        if key_obj:
+            keys[key] = key_obj.value
+
+
+    return keys

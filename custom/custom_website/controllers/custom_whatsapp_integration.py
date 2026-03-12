@@ -2,6 +2,7 @@ from odoo import http
 from odoo.http import request
 import json
 import requests
+from .utils import get_secrets_from_system_parameters
 
 
 class WhatsAppWebhook(http.Controller):
@@ -57,19 +58,19 @@ class WhatsAppWebhook(http.Controller):
         })
         
     def send_message_to_customer(self, customer_number, message):
-        print(f"Message: {message}")
+        secrets = get_secrets_from_system_parameters(["my_number", "wappie_api_key"])
+
         payload = {
-            "from": "+918529059150",
+            "from": f"+91{secrets.get('my_number')}",
             "to": customer_number,
             "type": "text",
             "text": {"body":message}
             
         }
-        print(f"Payload: {payload}")
 
         headers = {
             "Content-Type": "application/json",
-            "X-API-Key": "39b9ec6e1be76302d4ff3991c09acbc4"
+            "X-API-Key": secrets.get("wappie_api_key")
         }
         
         print(f"Headers: {headers}")
