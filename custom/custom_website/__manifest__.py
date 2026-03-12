@@ -10,6 +10,7 @@
         "security/ir.model.access.csv",
         "views/custom_home_template.xml",
         "views/custom_quick_buy_template.xml",
+        "views/custom_our_story_template.xml",
         "views/custom_crm_menu.xml",
         # "views/custom_auric_initiator_advisor.xml",
         # "views/custom_auric_initiator_handler.xml",
