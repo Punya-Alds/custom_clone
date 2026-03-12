@@ -8,6 +8,8 @@
     'depends': ['base', 'website', 'auth_signup', 'crm', 'website_sale','stock','portal'],
     'data': [
         "security/ir.model.access.csv",
+        "views/custom_home_template.xml",
+        "views/custom_quick_buy_template.xml",
         "views/custom_crm_menu.xml",
         # "views/custom_auric_initiator_advisor.xml",
         # "views/custom_auric_initiator_handler.xml",
@@ -15,7 +17,7 @@
         "views/custom_crm.xml",
         "views/custom_auth_signup_login_template.xml",
         "views/custom_search_header_icon.xml",
-        # "views/custom_hr_employee.xml",
+        "views/custom_hr_employee.xml",
         # "views/custom_self_collect.xml",
         "views/custom_portal_side_content.xml",
         "views/custom_auth_login_mobile_template.xml",

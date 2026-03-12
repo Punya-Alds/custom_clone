@@ -1,4 +1,33 @@
 <odoo>
+
+    <record id="view_hr_applicant_form_custom" model="ir.ui.view">
+        <field name="name">view.hr.applicant.form.custom</field>
+        <field name="model">hr.applicant</field>
+        <field name="inherit_id" ref="hr_recruitment.hr_applicant_view_form"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//page[@name='application_note']" position="after">
+                <page string="Other Info">
+                    <group>
+                        <group>
+                            <field name="profession"/>
+                            <field name="fee"/>
+                            <field name="degree"/>
+                            <field name="experience"/>
+                        </group>
+
+                        <group>
+                            <field name="state"/>
+                            <field name="city"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+
+        </field>
+    </record>
+
+
     <template id="auric_initiator_apply_template" name="Auric Initiator Apply">
         <t t-call="website.layout">
             <div id="wrap" class="oe_structure oe_empty"><section class="s_embed_code pt16 pb16 o_colored_level text-center" data-snippet="s_embed_code" data-name="Embed Code">
@@ -336,6 +365,7 @@
                     if (result.status === 200) {
                     messageBox.textContent = "Application submitted successfully.";
                     form.reset();
+                    window.location.href = "/initiator-dashboard";
                     } else {
                     messageBox.textContent = result.error || "Submission failed.";
                     }
@@ -1332,6 +1362,11 @@
                                 <input type="number" id="wage" readonly="true"/>
                             </div>
 
+                            <div class="group">
+                                <label>Referral Code</label>
+                                <input type="number" id="referral_code" readonly="true"/>
+                            </div>
+
                             <!-- <div class="group">
                                 <label>City</label>
                                 <input type="text" id="city"/>
@@ -1535,6 +1570,7 @@
                         document.getElementById("profession").value = emp.profession || "";
                         document.getElementById("experience").value = emp.experience || "";
                         document.getElementById("wage").value = emp.wage || "";
+                        document.getElementById("referral_code").value = emp.referral_code || "";
                         document.getElementById("previewImage").src = emp.profile_image || "";
                         document.getElementById("description").value =
                             stripHtml(emp.profession_info?.description || "");
@@ -1656,5 +1692,300 @@
 
             </div>
         </t>
+    </template>
+
+    <template id="auric_initiator_referrals_template" name="Auric Initiator Referrals">
+    <t t-call="website.layout">
+        <div id="wrap" class="oe_structure oe_empty"><section class="s_embed_code text-center pt16 pb16 o_colored_level" data-snippet="s_embed_code" data-name="Embed Code">
+        <template class="s_embed_code_saved"><div id="referral-page">
+
+            <style>
+
+                #referral-page {
+                    font-family: Arial, sans-serif;
+                    background: #f8f8f8;
+                    padding: 20px;
+                }
+
+                /* HEADER */
+
+                .referral-header {
+                    background: #C1812B;
+                    color: white;
+                    padding: 20px;
+                    border-radius: 8px;
+                    margin-bottom: 20px;
+                }
+
+                .referral-header h2 {
+                    margin: 0;
+                }
+
+                .referral-count {
+                    font-size: 28px;
+                    font-weight: bold;
+                    margin-top: 5px;
+                }
+
+                /* CARD LIST */
+
+                .referral-container {
+                    max-height: 500px;
+                    overflow-y: auto;
+                }
+
+                /* CARD */
+
+                .referral-card {
+                    background: white;
+                    border-radius: 8px;
+                    padding: 15px;
+                    margin-bottom: 12px;
+                    border-left: 5px solid #C1812B;
+                    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+                }
+
+                .referral-name {
+                    font-size: 18px;
+                    font-weight: bold;
+                    color: #333;
+                }
+
+                .referral-info {
+                    font-size: 14px;
+                    margin-top: 5px;
+                    color: #555;
+                }
+
+                /* MOBILE */
+
+                @media (max-width: 768px) {
+
+                    #referral-page {
+                        padding: 10px;
+                    }
+
+                    .referral-header {
+                        text-align: center;
+                    }
+
+                    .referral-count {
+                        font-size: 24px;
+                    }
+
+                }
+
+            </style>
+
+
+<div class="referral-header">
+    <h2>Your Referrals</h2>
+    <div class="referral-count" id="totalReferrals">0</div>
+</div>
+
+<div class="referral-container" id="referralList">
+
+</div>
+
+
+<script>
+
+async function loadReferrals() {
+
+    try {
+
+        const response = await fetch("/api/initiator/get-referrals", {
+            method: "GET",
+            credentials: "same-origin"
+        });
+
+        const result = await response.json();
+
+        if (result.status !== 200) {
+            console.error("Failed to load referrals");
+            return;
+        }
+
+        document.getElementById("totalReferrals").textContent = result.total_referrals;
+
+        const container = document.getElementById("referralList");
+        container.innerHTML = "";
+
+        result.final_referrals.forEach(ref =&gt; {
+
+            const card = document.createElement("div");
+            card.className = "referral-card";
+
+            const joinDate = new Date(ref.join_date).toLocaleDateString();
+
+            card.innerHTML = `
+                &lt;div class="referral-name"&gt;${ref.name || "-"}&lt;/div&gt;
+                &lt;div class="referral-info"&gt;Email: ${ref.email || "-"}&lt;/div&gt;
+                &lt;div class="referral-info"&gt;Phone: ${ref.mobile || "-"}&lt;/div&gt;
+                &lt;div class="referral-info"&gt;Joined: ${joinDate}&lt;/div&gt;
+            `;
+
+            container.appendChild(card);
+
+        });
+
+    } catch (error) {
+        console.error("Error loading referrals", error);
+    }
+
+}
+
+document.addEventListener("DOMContentLoaded", loadReferrals);
+
+</script>
+
+</div></template>
+        <div class="s_embed_code_embedded container o_not_editable"><div id="referral-page">
+
+<style>
+
+#referral-page {
+    font-family: Arial, sans-serif;
+    background: #f8f8f8;
+    padding: 20px;
+}
+
+/* HEADER */
+
+.referral-header {
+    background: #C1812B;
+    color: white;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.referral-header h2 {
+    margin: 0;
+}
+
+.referral-count {
+    font-size: 28px;
+    font-weight: bold;
+    margin-top: 5px;
+}
+
+/* CARD LIST */
+
+.referral-container {
+    max-height: 500px;
+    overflow-y: auto;
+}
+
+/* CARD */
+
+.referral-card {
+    background: white;
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 12px;
+    border-left: 5px solid #C1812B;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.referral-name {
+    font-size: 18px;
+    font-weight: bold;
+    color: #333;
+}
+
+.referral-info {
+    font-size: 14px;
+    margin-top: 5px;
+    color: #555;
+}
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+
+    #referral-page {
+        padding: 10px;
+    }
+
+    .referral-header {
+        text-align: center;
+    }
+
+    .referral-count {
+        font-size: 24px;
+    }
+
+}
+
+</style>
+
+
+<div class="referral-header">
+    <h2>Your Referrals</h2>
+    <div class="referral-count" id="totalReferrals">0</div>
+</div>
+
+<div class="referral-container" id="referralList">
+
+</div>
+
+
+<script>
+
+async function loadReferrals() {
+
+    try {
+
+        const response = await fetch("/api/initiator/get-referrals", {
+            method: "GET",
+            credentials: "same-origin"
+        });
+
+        const result = await response.json();
+
+        if (result.status !== 200) {
+            console.error("Failed to load referrals");
+            return;
+        }
+
+        document.getElementById("totalReferrals").textContent = result.total_referrals;
+
+        const container = document.getElementById("referralList");
+        container.innerHTML = "";
+
+        result.final_referrals.forEach(ref =&gt; {
+
+            const card = document.createElement("div");
+            card.className = "referral-card";
+
+            const joinDate = new Date(ref.join_date).toLocaleDateString();
+
+            card.innerHTML = `
+                &lt;div class="referral-name"&gt;${ref.name || "-"}&lt;/div&gt;
+                &lt;div class="referral-info"&gt;Email: ${ref.email || "-"}&lt;/div&gt;
+                &lt;div class="referral-info"&gt;Phone: ${ref.mobile || "-"}&lt;/div&gt;
+                &lt;div class="referral-info"&gt;Joined: ${joinDate}&lt;/div&gt;
+            `;
+
+            container.appendChild(card);
+
+        });
+
+    } catch (error) {
+        console.error("Error loading referrals", error);
+    }
+
+}
+
+document.addEventListener("DOMContentLoaded", loadReferrals);
+
+</script>
+
+</div></div>
+    </section>
+    
+</div>
+    </t>
     </template>
 </odoo>

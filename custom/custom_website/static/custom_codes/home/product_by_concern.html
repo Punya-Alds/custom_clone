@@ -1,14 +1,18 @@
 <style>
+  /* ================= BASE (MOBILE FIRST) ================= */
+
   .cp-wrapper {
-    padding: 6px 0;
+    padding: 8px 0;
     font-family: system-ui, sans-serif;
-    position: relative; /* required for arrows */
+    position: relative;
   }
+
+  /* ---------- Tabs ---------- */
   .cp-tabs {
     display: flex;
-    gap: 12px;
+    gap: 10px;
     overflow-x: auto;
-    margin-bottom: 16px;
+    margin-bottom: 14px;
     scrollbar-width: none;
     -webkit-overflow-scrolling: touch;
   }
@@ -18,23 +22,24 @@
   }
 
   .cp-tab {
-    padding: 5px 10px;
-    border-radius: 5px;
+    padding: 6px 12px;
+    border-radius: 6px;
     background: #daa345;
     color: #fff;
-    font-weight: bolder;
+    font-weight: 700;
     cursor: pointer;
-    min-width: 100px;
-    font-size: 10px;
+    min-width: 90px;
+    font-size: 11px;
     text-align: center;
-    align-content: center;
+    white-space: nowrap;
   }
 
   .cp-tab.cp-active {
     background: #a86f24;
-    box-shadow: 3.16px 6px 6px #0000002e;
+    box-shadow: 0 3px 6px #0000002e;
   }
 
+  /* ---------- Product Strip ---------- */
   .cp-products {
     display: flex;
     gap: 14px;
@@ -48,8 +53,10 @@
     display: none;
   }
 
+  /* ---------- Card ---------- */
   .cp-card {
-    flex: 0 0 70%;
+    flex: 0 0 75%;
+    max-width: 75%;
     background: #fff;
     border-radius: 10px;
     box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
@@ -67,13 +74,12 @@
     padding: 10px;
   }
 
+  /* ---------- Title + Price ---------- */
   .cp-row {
     display: flex;
-    align-items: flex-start;
-    padding-right: 0px !important
     justify-content: space-between;
     gap: 8px;
-    min-height: 35px
+    min-height: 38px;
   }
 
   .cp-title {
@@ -94,28 +100,26 @@
     font-weight: 700;
     color: #a86f24;
     white-space: nowrap;
-    flex-shrink: 0;
-    width: 40%;
-    text-align: end;
   }
 
+  /* ---------- Description ---------- */
   .cp-desc {
     font-size: 12px;
     color: #5f6f5f;
     margin: 6px 0;
-    display: -webkit-box;
     -webkit-line-clamp: 2;
+    display: -webkit-box;
     -webkit-box-orient: vertical;
     overflow: hidden;
-    text-align: left;
   }
 
+  /* ---------- Rating ---------- */
   .cp-rating {
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 4px;
     font-size: 12px;
-    margin-bottom: 35px
+    margin-bottom: 28px;
   }
 
   .cp-star {
@@ -126,16 +130,7 @@
     color: #f4b400;
   }
 
-  .cp-variant {
-    width: 100%;
-    margin: 8px 0;
-    padding: 6px;
-  }
-
-  .cp-cart {
-    margin-top: 8px;
-  }
-
+  /* ---------- Cart ---------- */
   .cp-add {
     width: 100%;
     padding: 8px;
@@ -147,72 +142,76 @@
     cursor: pointer;
   }
 
-  .cp-qty {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-
-  .cp-qty-btn {
-    width: 32px;
-    height: 32px;
-    border-radius: 50%;
-    background: #d19a45;
-    color: #fff;
-    border: none;
-    cursor: pointer;
-  }
-
-  .cp-hidden {
-    display: none;
-  }
-
-  @media (min-width: 768px) {
-    .cp-card {
-      flex: 0 0 220px;
-    }
-  }
-
+  /* ---------- Nav Arrows ---------- */
   .cpstrip-nav {
     position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  z-index: 10;
-
-  width: 36px;
-  height: 36px;
-
-  background: #e6e6e6;          /* light grey */
-  color: #333;
-
-  border-radius: 50%;
-
-  display: flex;
-  align-items: center;          /* vertical centering */
-  justify-content: center;      /* horizontal centering */
-
-  font-size: 22px;
-  font-weight: 600;
-  line-height: 1;               /* 🔴 CRITICAL for centering */
-
-  cursor: pointer;
-  user-select: none;
-
-  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 10;
+    width: 34px;
+    height: 34px;
+    background: #e6e6e6;
+    color: #333;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
   }
 
   .cpstrip-nav.left {
     left: 6px;
   }
-
   .cpstrip-nav.right {
     right: 6px;
+  }
+
+  /* ================= TABLET ================= */
+  @media (min-width: 768px) {
+    .cp-card {
+      flex: 0 0 32%;
+      max-width: 32%;
+    }
+
+    .cp-tab {
+      font-size: 12px;
+      padding: 7px 14px;
+    }
+  }
+
+  /* ================= DESKTOP ================= */
+  @media (min-width: 1024px) {
+    .cp-wrapper {
+      padding: 12px 0;
+    }
+
+    .cp-card {
+      flex: 0 0 22%;
+      max-width: 22%;
+    }
+
+    .cp-title {
+      font-size: 15px;
+    }
+
+    .cp-price {
+      font-size: 15px;
+    }
+
+    .cpstrip-nav {
+      width: 40px;
+      height: 40px;
+      font-size: 24px;
+    }
   }
 </style>
 
 <img
+  src="/custom_website/static/src/img/shop_by_concern2.jpg"
   style="width: 100%; padding-top: 8px"
-  src="/custom_website/static/src/img/shop_by_concern.png"
   loading="lazy"
 />
 
@@ -232,117 +231,127 @@
   const cpTabsEl = document.getElementById("cpTabs");
   const cpProductsEl = document.getElementById("cpProducts");
 
-  /* ---------- CATEGORY ---------- */
+  /* ===== CATEGORY ===== */
   fetch(CP_API.categories)
-    .then((res) => res.json())
-    .then((data) => renderCpCategories(data.concerns || []));
+    .then((r) => r.json())
+    .then((d) => renderCpCategories(d.concerns || []));
 
-  function renderCpCategories(categoryList) {
+  function renderCpCategories(list) {
     cpTabsEl.innerHTML = "";
-
-    categoryList.forEach((category, index) => {
-      const cpTabEl = document.createElement("div");
-      cpTabEl.className = "cp-tab" + (index === 0 ? " cp-active" : "");
-      cpTabEl.textContent = category.name;
-      cpTabEl.onclick = () => selectCpCategory(category.id, cpTabEl);
-      cpTabsEl.appendChild(cpTabEl);
+    list.forEach((c, i) => {
+      const tab = document.createElement("div");
+      tab.className = "cp-tab" + (i === 0 ? " cp-active" : "");
+      tab.textContent = c.name;
+      tab.onclick = () => selectCpCategory(c.id, tab);
+      cpTabsEl.appendChild(tab);
     });
-
-    if (categoryList.length) {
-      selectCpCategory(categoryList[0].id, cpTabsEl.firstChild);
-    }
+    if (list.length) selectCpCategory(list[0].id, cpTabsEl.firstChild);
   }
 
-  function selectCpCategory(categoryId, activeTabEl) {
+  function selectCpCategory(id, el) {
     document
       .querySelectorAll(".cp-tab")
-      .forEach((tab) => tab.classList.remove("cp-active"));
-
-    activeTabEl.classList.add("cp-active");
-    fetchCpProducts(categoryId);
+      .forEach((t) => t.classList.remove("cp-active"));
+    el.classList.add("cp-active");
+    fetch(CP_API.products + id)
+      .then((r) => r.json())
+      .then((d) => renderCpProducts(d.products || []));
   }
 
-  /* ---------- PRODUCTS ---------- */
-  function fetchCpProducts(categoryId) {
-    fetch(CP_API.products + categoryId)
-      .then((res) => res.json())
-      .then((data) => renderCpProducts(data.products || []));
-  }
-
-  function renderCpProducts(productList) {
+  /* ===== PRODUCTS ===== */
+  function renderCpProducts(products) {
     cpProductsEl.innerHTML = "";
 
-    productList.forEach((product) => {
-      const variantOptionsHtml = product.variants
-        .map(
-          (variant) =>
-            `<option value="${variant.product_id}" data-price="${variant.final_price}">
-              ${variant.name}
-            </option>`,
-        )
-        .join("");
-
+    products.forEach((p) => {
       cpProductsEl.innerHTML += `
-        <div class="cp-card" data-product-template-id="${product.id}">
-        <a href="/shop/${product.slug_value}">
-          <img src="${product.image}">
-          </a>
-          <div class="cp-info">
-            <div class="cp-row">
-              <div class="cp-title"><a href="/shop/${product.slug_value}">
-              ${product.title}</a></div>
-              <div class="cp-price">₹<span class="price">${
-                product.price
-              }</span></div>
+      <div class="cp-card" data-product-template-id="${p.id}">
+            <a href="/shop/${p.slug_value}">
+        <img src="${p.image}"></a>
+        <div class="cp-info">
+          <div class="cp-row">
+            <a href="/shop/${p.slug_value}" class="cp-title">${p.title}</a>
+            <div class="cp-price">₹<span class="price">${p.variants[0].final_price.toFixed(2)}</span></div>
+          </div>
+
+          <div class="cp-desc">${p.short_description || ""}</div>
+
+          <div class="cp-rating">
+            ${renderCpStars(p.rating || 0)}
+            <span>(${p.rating_count || 0})</span>
+          </div>
+
+          <div class="cp-variant">
+            <div class="cp-variant-cpVariantSelectEl"
+                 data-product-id="${p.variants[0].product_id}"
+                 data-price="${p.variants[0].final_price}">
+              ${p.variants[0].name}
             </div>
 
-            <div class="cp-desc">${product.short_description || ""}</div>
-
-            <div class="cp-rating">
-              ${renderCpStars(product.rating || 0)}
-              <span>(${product.rating_count || 0})</span>
-            </div>
-
-            <select class="cp-variant">
-              ${variantOptionsHtml}
-            </select>
-
-            <div class="cp-cart">
-              <button class="cp-add">ADD</button>
-              <div class="cp-qty cp-hidden">
-                <button class="cp-qty-btn minus">−</button>
-                <span class="qty">1</span>
-                <button class="cp-qty-btn plus">+</button>
-              </div>
+            <div class="cp-variant-options">
+              ${p.variants
+                .map(
+                  (v) => `
+                <div class="cp-variant-option"
+                     data-product-id="${v.product_id}"
+                     data-price="${v.final_price}">
+                  ${v.name}
+                </div>
+              `,
+                )
+                .join("")}
             </div>
           </div>
+
+          <button class="cp-add">ADD</button>
         </div>
-      `;
+      </div>
+    `;
     });
 
     bindCpProductEvents();
   }
 
-  /* ---------- EVENTS ---------- */
-  const cpCartState = {}; // product_id => qty
+  const cpCartState = {};
 
+  /* ===== EVENTS (LOGIC UNCHANGED) ===== */
   function bindCpProductEvents() {
     document.querySelectorAll(".cp-card").forEach((cpCardEl) => {
       const cpPriceEl = cpCardEl.querySelector(".price");
-      const cpVariantSelectEl = cpCardEl.querySelector(".cp-variant");
-      const cpAddBtnEl = cpCardEl.querySelector(".cp-add");
-      const cpQtyBoxEl = cpCardEl.querySelector(".cp-qty");
-      const cpQtyValueEl = cpCardEl.querySelector(".qty");
-
-      let currentQty = 1;
-      let unitPrice = Number(
-        cpVariantSelectEl.selectedOptions[0].dataset.price,
+      const cpVariantSelectEl = cpCardEl.querySelector(
+        ".cp-variant-cpVariantSelectEl",
       );
-      let currentProductId = Number(cpVariantSelectEl.value);
+      const options = cpCardEl.querySelector(".cp-variant-options");
+      const cpAddBtnEl = cpCardEl.querySelector(".cp-add");
+
+      let qty = 1;
+      let unitPrice = Number(cpVariantSelectEl.dataset.price);
+      let currentProductId = Number(cpVariantSelectEl.dataset.productId);
+
+      cpVariantSelectEl.onclick = () => {
+        options.style.display =
+          options.style.display === "block" ? "none" : "block";
+      };
 
       function updateCpPrice() {
-        cpPriceEl.textContent = (unitPrice * currentQty).toFixed(2);
+        cpPriceEl.textContent = (unitPrice * qty).toFixed(2);
       }
+
+      options.querySelectorAll(".cp-variant-option").forEach((opt) => {
+        opt.onclick = () => {
+          unitPrice = Number(opt.dataset.price);
+          currentProductId = Number(opt.dataset.productId);
+          cpVariantSelectEl.textContent = opt.textContent;
+          cpVariantSelectEl.dataset.price = unitPrice;
+          cpVariantSelectEl.dataset.productId = currentProductId;
+          qty = 1;
+          cpPriceEl.textContent = unitPrice.toFixed(2);
+          options.style.display = "none";
+        };
+      });
+
+      document.addEventListener("click", (e) => {
+        if (!cpCardEl.contains(e.target)) options.style.display = "none";
+      });
 
       function updateCpCartIcon(cartQty) {
         window.sessionStorage.setItem("website_sale_cart_quantity", cartQty);
@@ -367,18 +376,6 @@
           }, 300);
         });
       }
-
-      cpVariantSelectEl.onchange = (e) => {
-        unitPrice = Number(e.target.selectedOptions[0].dataset.price);
-        currentProductId = Number(e.target.value);
-
-        currentQty = 1;
-        cpQtyValueEl.textContent = currentQty;
-        cpQtyBoxEl.classList.add("cp-hidden");
-        cpAddBtnEl.classList.remove("cp-hidden");
-
-        updateCpPrice();
-      };
 
       cpAddBtnEl.onclick = async () => {
         try {
@@ -415,44 +412,18 @@
           alert("Failed to add product");
         }
       };
-
-      cpCardEl.querySelector(".plus").onclick = () => {
-        currentQty++;
-        cpQtyValueEl.textContent = currentQty;
-        cpCartState[currentProductId] = currentQty;
-        updateCpPrice();
-      };
-
-      cpCardEl.querySelector(".minus").onclick = () => {
-        currentQty--;
-
-        if (currentQty <= 0) {
-          currentQty = 1;
-          cpQtyBoxEl.classList.add("cp-hidden");
-          cpAddBtnEl.classList.remove("cp-hidden");
-          delete cpCartState[currentProductId];
-        } else {
-          cpCartState[currentProductId] = currentQty;
-        }
-
-        cpQtyValueEl.textContent = currentQty;
-        updateCpPrice();
-      };
     });
   }
 
-  /* ---------- STARS ---------- */
-  function renderCpStars(ratingValue) {
-    let starsHtml = "";
+  /* ===== STARS ===== */
+  function renderCpStars(r) {
+    let out = "";
     for (let i = 1; i <= 5; i++) {
-      starsHtml += `
-        <span class="cp-star ${
-          i <= Math.round(ratingValue) ? "cp-filled" : ""
-        }">
-          ★
-        </span>`;
+      out += `<span class="cp-star ${
+        i <= Math.round(r) ? "cp-filled" : ""
+      }">★</span>`;
     }
-    return starsHtml;
+    return out;
   }
 
   const cpstrip = document.getElementById("cpProducts");

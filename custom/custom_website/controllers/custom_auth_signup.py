@@ -80,7 +80,56 @@ class CustomAuthHandler(Home):
         login, password = request.env['res.users'].sudo().signup(values, token)
         credential = {'login': login, 'password': password, 'type': 'password'}
         if do_login:
-            request.session.authenticate(request.env, credential)  
+            request.session.authenticate(request.env, credential) 
+
+
+    def check_and_assign_referral(self, referral_code, customer_user_obj):
+        print("In check_and_assign_referral")
+
+        print(f"Referral code: {referral_code}")
+
+        if not referral_code:
+            print(f"Referral code not found")
+            return
+
+        user_obj = self.validate_and_get_user(referral_code)
+
+        if user_obj:
+
+            customer_user_obj.partner_id.user_id = user_obj.id
+
+            # create a subscription order and make it auric member.
+            self.make_subscription_and_mark_it_auric_member(customer_user_obj)
+
+
+
+    def validate_and_get_user(self, referral_code):
+        # checking referral code for initiator in employee obj
+        ini_obj = request.env['hr.employee'].sudo().search(
+            [
+                ("barcode",'=',referral_code)
+            ], limit=1
+        )
+
+        if ini_obj and ini_obj.user_id:
+            user_obj = request.env['res.users'].sudo().browse(int(ini_obj.user_id.id))
+            return user_obj
+
+        return None
+
+
+    def make_subscription_and_mark_it_auric_member(self, customer_user_obj):
+
+        # create a subscription order for this
+
+        level_obj = request.env['res.partner.grade'].sudo().search(
+            [
+                ("name",'=','Gold')
+            ], limit=1
+        )
+
+        if level_obj:
+            customer_user_obj.partner_id.grade_id = level_obj.id
 
     @http.route('/web/otp/verify', type='http', auth='public', website=True, sitemap=False, captcha='signup', list_as_website_content=_lt("OTP Verification"))
     def web_otp_verify(self, *args, **kw):
@@ -139,6 +188,7 @@ class CustomAuthHandler(Home):
                     }
 
                     self.generate_coupon_for_special_member(signup_data.get('mobile'))
+                    # self.check_and_assign_referral(signup_data.get("kw").get("referral_code"), user_sudo)
 
                     request.session.authenticate(
                         request.env,
@@ -201,7 +251,8 @@ class CustomAuthHandler(Home):
             import random
 
             otp = random.randint(111111,999999)
-            self.send_otp_on_phone(mobile,otp)
+            print(f"OTP: {otp}")
+            # self.send_otp_on_phone(mobile,otp)
             self.send_otp_on_mail(email, otp)
             otp_hash = self.generate_otp_hash(otp, self.SECRET, expires_in=300)
             return otp_hash

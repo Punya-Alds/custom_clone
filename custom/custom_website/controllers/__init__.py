@@ -9,5 +9,7 @@ from . import custom_website_shop_all_wizard_stop
 # from . import custom_auric_initiator
 # from . import custom_initiator_handling
 # from . import custom_initiator_advisor
+from . import template_render_handler
+from . import custom_whatsapp_integration
 # from . import initiator_dashboard
 # from . import custom_shop_payment

@@ -3,8 +3,8 @@ import base64
 from odoo import http
 from odoo.http import request
 from .utils import get_image_url_doc, get_auric_initiator_data, get_inititator_working_hours
-from datetime import datetime
-import requests
+from datetime import datetime, timedelta
+import razorpay
 
 
 class InitiatorAdvisorController(http.Controller):
@@ -52,17 +52,26 @@ class InitiatorAdvisorController(http.Controller):
         employee_id = int(kwargs.get("employee_id"))
 
         employee_obj = request.env['hr.employee'].sudo().browse(employee_id)
+        current_user_emp_obj = request.env['hr.employee'].sudo().search(
+            [
+                ("user_id",'=',user_obj.id)
+            ],
+            limit=1
+        )
 
         final_data = {
             "user_name": user_obj.partner_id.name,
             "user_email": user_obj.partner_id.email,
             "user_phone": user_obj.partner_id.phone,
+            "user_emp_id": current_user_emp_obj.id,
             "customer_user_id": user_obj.id,
             "wage": employee_obj.wage,
             "advisor_name": employee_obj.name,
             "advisor_emp_id": employee_obj.id,
             "working_hours": json.dumps(get_inititator_working_hours(employee_obj))
         }
+
+        print(f"Final data: {final_data}")
 
         return {
             "status": 200,
@@ -177,106 +186,159 @@ class InitiatorAdvisorController(http.Controller):
             )
 
 
-    @http.route('/api/create-razorpay-order', type='json', auth='user', csrf=False)
-    def create_order(self, **kwargs):
+    @http.route('/api/create-razorpay-order', type='jsonrpc', auth='user', methods=['POST'], csrf=False)
+    def create_razorpay_order(self, **kwargs):
+        amount = kwargs.get("amount")
+        client = razorpay.Client(auth=("rzp_test_SNtblbW7klZc73", "mbDL1DOdFHVUZtnQQ0xO1Y2T"))
 
-        data = json.loads(request.httprequest.data)
-
-        amount = int(float(data.get("amount")) * 100)
-
-        key_id = "RAZORPAY_KEY"
-        key_secret = "RAZORPAY_SECRET"
-
-        url = "https://api.razorpay.com/v1/orders"
-
-        payload = {
-            "amount": amount,
+        order = client.order.create({
+            "amount": int(amount) * 100,
             "currency": "INR",
             "payment_capture": 1
-        }
-
-        auth = base64.b64encode(
-            f"{key_id}:{key_secret}".encode()
-        ).decode()
-
-        headers = {
-            "Content-Type": "application/json",
-            "Authorization": f"Basic {auth}"
-        }
-
-        response = requests.post(
-            url,
-            headers=headers,
-            data=json.dumps(payload)
-        )
-
-        result = response.json()
+        })
 
         return {
-            "success": 200,
-            "order_id": result.get("id"),
-            "amount": amount,
-            "key": key_id
+            "status": 200,
+            "order_id": order["id"],
+            "amount": order["amount"]
         }
 
 
-    @http.route('/api/create-appointment', type='jsonrpc', auth='user', csrf=False)
+    @http.route('/api/create-appointment', type='jsonrpc', auth='user', methods=['POST'], csrf=False)
     def create_appointment(self, **kwargs):
-        try:
 
-            print(F"Kwargs: {kwargs}")
+        payment_id = kwargs.get("payment_id")
+        order_id = kwargs.get("order_id")
+        signature = kwargs.get("signature")
 
-            user = request.env.user
+        if payment_id:
 
-            payload = {
-                "name": f"Advice for {user.partner_id.name}",
-                "schedule_based_on": "users",
-                "x_studio_customer": user.partner_id.id,
-                "event_videocall_source": "discuss",
-                "appointment_duration": 00.50,
-                "staff_user_ids": [(6, 0, [int(kwargs.get("advisor_user_id"))])],
-                "x_studio_consult_charge": kwargs.get("fee")
+            client = razorpay.Client(auth=("rzp_test_SNtblbW7klZc73", "mbDL1DOdFHVUZtnQQ0xO1Y2T"))
+
+            params = {
+                'razorpay_order_id': order_id,
+                'razorpay_payment_id': payment_id,
+                'razorpay_signature': signature
             }
 
-            appointment_obj = request.env['appointment.type'].sudo().create(payload)
+            try:
+                client.utility.verify_payment_signature(params)
+            except:
+                return {"status": 400, "message": "Payment verification failed"}
 
-            new_name_for_appointment = f"Advice for {user.partner_id.name} #{appointment_obj.id}"
-            appointment_obj.write(
+        user = request.env.user
+
+        advisor_emp_obj = request.env['hr.employee'].sudo().browse(int(kwargs.get("advisor_user_id")))
+        advisor_user_obj = request.env['res.users'].sudo().browse(advisor_emp_obj.user_id.id)
+
+        payload = {
+            "name": f"Advice for {user.partner_id.name}",
+            "schedule_based_on": "users",
+            "customer": user.partner_id.id,
+            "event_videocall_source": "discuss",
+            "appointment_duration": 00.50,
+            "staff_user_ids": [(6, 0, [advisor_user_obj.id])],
+            "consult_charge": kwargs.get("fee")
+        }
+
+        print(f"Payloda: {payload}")
+
+        appointment_obj = request.env['appointment.type'].sudo().create(payload)
+
+        new_name_for_appointment = f"Advice for {user.partner_id.name} #{appointment_obj.id}"
+        appointment_obj.write(
+            {
+                "name": new_name_for_appointment
+            }
+        )
+
+        date_str = kwargs.get("date")
+        time_str = kwargs.get("time")
+
+        start_datetime = datetime.strptime(f"{date_str} {time_str}","%Y-%m-%d %H:%M")
+        stop_datetime = start_datetime + timedelta(minutes=30)
+
+        print(f"start_datetime: {start_datetime}")
+        print(f"stop_datetime: {stop_datetime}")
+
+
+        calendar_payload = {
+            "user_id": advisor_user_obj.id,
+            "name": f"Booking - {new_name_for_appointment}",
+            "location": "Online Meeting",
+            "start": start_datetime,
+            "stop": stop_datetime,
+            "allday": False,
+            "active": True,
+            "appointment_type_id": appointment_obj.id,
+            "partner_ids": [(6, 0, [
+                user.partner_id.id,
+                advisor_user_obj.partner_id.id
+            ])],
+            "show_as": 'free'
+        }
+
+        request.env['calendar.event'].sudo().create(calendar_payload)
+
+        return {
+            "status": 200,
+            "appointment": appointment_obj.id
+        }
+        
+
+
+    @http.route('/my-expert-meetings', type='http', auth='user', website=True)
+    def render_expert_meetings(self):
+        
+        return request.render('custom_website.my_meetings_template')
+
+
+    @http.route('/get-my-expert-meetings', type='http', auth='user', website=True)
+    def get_expert_meetings(self):
+        
+        user_obj = request.env.user
+        partner_obj = user_obj.partner_id
+
+        event_objs = request.env['calendar.event'].sudo().search(
+            [
+                ('partner_ids', 'in', partner_obj.id)
+            ]
+        )
+
+        final_event = []
+
+        for event in event_objs:
+
+            partner_names = [p.name for p in event.partner_ids]
+
+            final_event.append(
                 {
-                    "name": new_name_for_appointment
+                    "name": event.name,
+                    "start": event.start.isoformat() if event.start else None,
+                    "stop": event.stop.isoformat() if event.stop else None,
+                    "type": event.location,
+                    "duration": event.duration,
+                    "show_as": event.show_as,
+                    # "description": event.description,
+                    "meeting_link": event.videocall_location,
+                    "status": event.appointment_status,
+                    "partners": partner_names
                 }
             )
 
-            date_str = kwargs.get("date")
-            time_str = kwargs.get("time")
-
-            start_datetime = datetime.strptime(f"{date_str} {time_str}","%Y-%m-%d %H:%M")
-            stop_datetime = start_datetime + timedelta(minutes=30)
+        print(f"Final Events: {final_event}")
 
 
-            calendar_payload = {
-                "user_id": int(kwargs.get("advisor_user_id")),
-                "name": f"Booking - {new_name_for_appointment}",
-                "location": "Online Meeting",
-                "start_date": kwargs.get("date"),
-                "stop_date": kwargs.get("date"),
-                "active": True,
-                "allday": False,
-                "start": start_datetime,
-                "stop": stop_datetime,
-                "duration": 0.5,
-                "appointment_type_id": appointment_obj.id,
-            }
+        return http.Response(
+                json.dumps(
+                    {
+                        "success": 200,
+                        "events": final_event
+                    }
+                ),
+                content_type='application/json',
+                status=200
+            )
 
-            request.env['calendar.event'].sudo().create(calendar_payload)
 
-            return {
-                "status": 200,
-                "appointment": appointment_obj.id
-            }
 
-        except Exception as e:
-            return {
-                "status": 400,
-                "error": f"Error in create appointment: {e}"
-            }

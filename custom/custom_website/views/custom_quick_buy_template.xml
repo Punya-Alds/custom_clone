@@ -1,0 +1,376 @@
+<odoo>
+    <template id="custom_website.website_quick_buy" name="Quick Buy">
+        <t t-call="website.layout">
+            <div id="wrap" class="oe_structure oe_empty">
+
+                <div class="quick-buy-wrapper">
+                    <div class="quick-buy-title">Quick Buy</div>
+                    <div id="categoryBar" class="category-bar"/>
+                    <div id="productList"/>
+                </div>
+
+                <style>
+                * {
+                    box-sizing: border-box;
+                    font-family:
+                    Inter,
+                    system-ui,
+                    -apple-system,
+                    sans-serif;
+                }
+
+                .quick-buy-wrapper {
+                    max-width: 1200px;
+                    margin: auto;
+                    padding: 16px;
+                }
+
+                .quick-buy-title {
+                    font-size: 1.5rem;
+                    line-height: 1.2;
+                    margin-bottom: 16px;
+                    color: #c1812b;
+                }
+
+                /* Categories */
+                .category-bar {
+                    display: flex;
+                    gap: 10px;
+                    overflow-x: auto;
+                    margin-bottom: 20px;
+                }
+
+                .category-btn {
+                    padding: 8px 14px;
+                    border-radius: 20px;
+                    border: 1px solid #ddd;
+                    background: #fff;
+                    cursor: pointer;
+                    white-space: nowrap;
+                }
+
+                .category-btn.active {
+                    background: #c1812b;
+                    color: #fff;
+                }
+
+                /* Product Card */
+                .product-card {
+                    display: flex;
+                    gap: 16px;
+                    padding: 14px;
+                    border: 1px solid #eee;
+                    border-radius: 12px;
+                    margin-bottom: 14px;
+                    align-items: center;
+                }
+
+                .product-image img {
+                    width: 90px;
+                    height: 90px;
+                    border-radius: 10px;
+                    object-fit: cover;
+                }
+
+                .product-info {
+                    flex: 1;
+                    display: flex;
+                    flex-direction: column;
+                    justify-content: center;
+                    align-items: flex-start; 
+                    text-align:left;
+                }
+
+                .product-name {
+                    font-size: 16px;
+                    font-weight: 600;
+                    color: #c1812b;
+                    margin: 0;
+                    padding: 0;
+                    width: 100%;
+                    text-align: left;
+                }
+
+                .product-desc {
+                    font-size: 13px;
+                    color: #666;
+                    margin: 4px 0 0 0;
+                    padding: 0;
+                    line-height: 1.4;
+                    text-align:left; 
+                    width: 100%;
+                }
+
+                /* Variants */
+                .variant-section {
+                    display: flex;
+                    gap: 8px;
+                    flex-wrap: wrap;
+                }
+
+                .variant-btn{
+                    padding:6px 8px;
+                    border-radius:6px;
+                    border:1px solid #ccc;
+                    background:#fff;
+                    cursor:pointer;
+                    font-size:12px;
+                    
+                    display:flex;
+                    justify-content:center;
+                    align-items:center;
+
+                    white-space:nowrap;
+                    overflow:hidden;
+                    text-overflow:ellipsis;
+                    }
+
+                .variant-btn.active {
+                    border-color: #c1812b;
+                    font-weight: 500;
+                }
+
+                .add-cart-btn {
+                    padding: 8px 14px;
+                    border-radius: 8px;
+                    border: none;
+                    background: #c1812b;
+                    color: #fff;
+                    cursor: pointer;
+                    font-size: 13px;
+                }
+
+                /* Responsive */
+                @media(max-width:768px){
+
+                        .product-card{
+                        flex-wrap:wrap;
+                        align-items:flex-start;
+                        }
+                        
+                        .product-name{
+                        font-size:12px;
+                        }
+                        
+                        /* container */
+                        .variant-section{
+                        width:100%;
+                        display:flex;
+                        flex-wrap:wrap;
+                        gap:8px;
+                        margin-top:10px;
+                        }
+                        
+                        /* buttons 50-50 */
+                        .variant-btn{
+                        width:calc(50% - 4px);
+                        font-size:11px;
+                        }
+                        
+                        .add-cart-btn{
+                        width:100%;
+                        margin-top:8px;
+                        }
+                
+                    }
+                </style>
+
+                <script>
+                /* ================= API ================= */
+                const API = {
+                    categories: "/api/categories",
+                    allProducts: "/api/all-products",
+                    productsByCategory: "/api/products-by-id",
+                };
+
+                /* ================= INIT ================= */
+                document.addEventListener("DOMContentLoaded", async () =&gt; {
+                    await loadCategories();
+                    await loadAllProducts();
+                });
+
+                /* ================= CATEGORIES ================= */
+                async function loadCategories() {
+                    const res = await fetch(API.categories);
+                    const json = await res.json();
+                    const categories = json.categories || [];
+
+                    const bar = document.getElementById("categoryBar");
+                    bar.innerHTML = "";
+
+                    bar.appendChild(createCategoryButton("All", "all"));
+
+                    categories.forEach((cat) =&gt; {
+                    bar.appendChild(createCategoryButton(cat.name, cat.id));
+                    });
+                }
+
+                function createCategoryButton(name, id) {
+                    const btn = document.createElement("button");
+                    btn.className = "category-btn" + (id === "all" ? " active" : "");
+                    btn.textContent = name;
+
+                    btn.onclick = async () =&gt; {
+                    document
+                        .querySelectorAll(".category-btn")
+                        .forEach((b) =&gt; b.classList.remove("active"));
+                    btn.classList.add("active");
+
+                    if (id === "all") {
+                        await loadAllProducts();
+                    } else {
+                        await loadProductsByCategory(id);
+                    }
+                    };
+
+                    return btn;
+                }
+
+                /* ================= PRODUCTS ================= */
+                async function loadAllProducts() {
+                    const res = await fetch(API.allProducts);
+                    const json = await res.json();
+                    renderProducts(json.products || []);
+                }
+
+                async function loadProductsByCategory(categoryId) {
+                    const res = await fetch(
+                    `${API.productsByCategory}?category_id=${categoryId}`,
+                    );
+                    const json = await res.json();
+                    renderProducts(json.products || []);
+                }
+
+                function renderProducts(products) {
+                    const list = document.getElementById("productList");
+                    list.innerHTML = "";
+                    products.forEach((product) =&gt;
+                    list.appendChild(renderProductCard(product)),
+                    );
+                }
+
+                function renderProductCard(product) {
+                    const card = document.createElement("div");
+                    card.className = "product-card";
+                    card.dataset.productTemplateId = product.id;
+
+                    card.innerHTML = `
+                        &lt;div class="product-image"&gt;
+                        &lt;img src="${product.image}" /&gt;
+                        &lt;/div&gt;
+                        &lt;div class="product-info"&gt;
+                        &lt;div class="product-name"&gt;${product.title}&lt;/div&gt;
+                        &lt;div class="product-desc"&gt;${product.short_description || ""}&lt;/div&gt;
+                        &lt;/div&gt;
+                        &lt;div class="variant-section"&gt;&lt;/div&gt;
+                    `;
+
+                    const variantSection = card.querySelector(".variant-section");
+                    let selectedProductId = null;
+
+                    product.variants.forEach((v) =&gt; {
+                    const btn = document.createElement("button");
+                    btn.className = "variant-btn";
+                    btn.textContent = `${v.name} – ₹${v.final_price} - ₹${v.per_gm_price}/gm`;
+                    
+                    if (v.on_hand &lt;= 0) {
+                            btn.style.cssText = "cursor: not-allowed; color: #808080"
+                            btn.textContent = `${v.name} – Out of Stock`;
+                        }
+                        btn.onclick = () =&gt; {
+                            variantSection
+                            .querySelectorAll(".variant-btn")
+                            .forEach((b) =&gt; b.classList.remove("active"));
+                            btn.classList.add("active");
+                            selectedProductId = v.product_id;
+                        };
+                
+                        variantSection.appendChild(btn);
+                        
+                    });
+
+                    const addBtn = document.createElement("button");
+                    addBtn.className = "add-cart-btn";
+                    addBtn.textContent = "Add to Cart";
+
+                    function updateCartIcon(cartQuantity) {
+                    console.log("entered into _updateCartIcon: ", cartQuantity);
+                    window.sessionStorage.setItem(
+                        "website_sale_cart_quantity",
+                        cartQuantity,
+                    );
+                    console.log("done");
+                    // Mobile and Desktop elements have to be updated.
+                    const cartQuantityElements =
+                        document.querySelectorAll(".my_cart_quantity");
+                    console.log("cartQuantityElements ", cartQuantityElements);
+                    for (const cartQuantityElement of cartQuantityElements) {
+                        console.log("cartQuantityElement ", cartQuantityElement);
+                        if (cartQuantity === 0) {
+                        console.log("going into if");
+                        cartQuantityElement.classList.add("d-none");
+                        } else {
+                        console.log("going into else");
+                        const cartIconElement =
+                            document.querySelector("li.o_wsale_my_cart");
+                        console.log("cartIconElement ", cartIconElement);
+                        cartIconElement.classList.remove("d-none");
+                        cartQuantityElement.classList.remove("d-none");
+                        cartQuantityElement.classList.add("o_mycart_zoom_animation");
+                        setTimeout(() =&gt; {
+                            cartQuantityElement.textContent = cartQuantity;
+                            cartQuantityElement.classList.remove("o_mycart_zoom_animation");
+                        }, 300);
+                        }
+                    }
+                    }
+
+                    addBtn.onclick = async () =&gt; {
+                    if (!selectedProductId) {
+                        alert("Please select a variant");
+                        return;
+                    }
+
+                    try {
+                        const response = await fetch("/shop/cart/add", {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        credentials: "same-origin",
+                        body: JSON.stringify({
+                            params: {
+                            product_template_id: Number(card.dataset.productTemplateId),
+                            product_id: selectedProductId,
+                            add_qty: 1,
+                            },
+                        }),
+                        });
+
+                        if (!response.ok) throw new Error("API failed");
+
+                        await response.json();
+
+                        // Update cart quantity badge
+                        const el = document.querySelector(".my_cart_quantity");
+                        if (el) {
+                        const qty = Number(el.innerHTML || 0);
+                        el.innerHTML = qty + 1;
+                        const value = el.innerHTML;
+                        console.log("valuessss: ", value);
+                        const qtyy = Number(value);
+                        updateCartIcon(qtyy);
+                        }
+                    } catch (err) {
+                        console.error(err);
+                        alert("Failed to add product");
+                    }
+                    };
+
+                    variantSection.appendChild(addBtn);
+                    return card;
+                }
+                </script>
+        
+            </div>
+        </t>
+    </template>
+</odoo>

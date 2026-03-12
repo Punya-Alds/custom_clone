@@ -7,6 +7,105 @@ from .utils import get_image_url_doc, get_auric_initiator_data, get_inititator_w
 
 class InitiatorController(http.Controller):
 
+
+    @http.route('/api/initiator/dashboard', type='http', auth='user', csrf=False)
+    def get_initiator_dashboard_data(self):
+
+        user_obj = request.env.user
+
+        applicant_obj = request.env['hr.applicant'].sudo().search(
+            [
+                ("partner_id",'=',user_obj.partner_id.id)
+            ]
+            , limit=1
+        )
+
+        if not applicant_obj:
+            return request.redirect("/auric-initiators")
+
+
+
+        event_objs = request.env['calendar.event'].sudo().search(
+            [
+                ("partner_ids", 'in', user_obj.partner_id.id)
+            ]
+        )
+
+        total_amount = 0
+
+        for event in event_objs:
+            if event.user_id.id == user_obj.id:
+                total_amount = total_amount + event.appointment_type_id.consult_charge
+
+
+        ref_partner_objs = request.env['res.partner'].sudo().search(
+            [
+                ("user_id", '=', user_obj.id)
+            ]
+        )
+
+        
+
+        return http.Response(
+            json.dumps({
+                "status": 200,
+                "total_bookings": len(event_objs),
+                "total_payouts": total_amount,
+                "total_referrals": len(ref_partner_objs),
+                "active": applicant_obj.active,
+                "employee_id": applicant_obj.employee_id.id
+
+            }),
+            content_type="application/json",
+            status=200
+        )
+
+
+    @http.route('/initiator/bookings', type='http', auth='user', website=True)
+    def redirect_to_initiator_bookings(self):
+        return request.render('custom_website.my_meetings_template')
+
+    @http.route('/initiator/referrals', type='http', auth='user', website=True)
+    def redirect_to_initiator_referrals(self):
+        return request.render('custom_website.auric_initiator_referrals_template')
+
+    @http.route('/api/initiator/get-referrals', type='http', auth='user', csrf=False)
+    def get_initiator_referrals(self):
+
+        user = request.env.user
+
+        ref_partner_objs = request.env['res.partner'].sudo().search(
+            [
+                ("user_id", '=', user.id)
+            ]
+        )
+
+        final_referrals = []
+
+        for ref in ref_partner_objs:
+
+            ref_obj = {
+                "name": ref.name,
+                "mobile": ref.phone,
+                "email": ref.email,
+                "join_date": str(ref.create_date),
+            }
+
+            final_referrals.append(ref_obj)
+
+
+        return http.Response(
+            json.dumps({
+                "status": 200,
+                "final_referrals": final_referrals,
+                "total_referrals": len(ref_partner_objs)
+            }),
+            content_type="application/json",
+            status=200
+        )
+    
+
+
     # Checking whethere the current user is applied for initiator or not.
     @http.route('/redirect-to-initiator', type='http', auth='user', csrf=False)
     def redirect_to_initiator_page(self):

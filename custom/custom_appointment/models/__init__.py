@@ -1,1 +1,1 @@
-from . import custom_appointment_type
+# from . import custom_appointment_type

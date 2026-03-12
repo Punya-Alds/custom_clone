@@ -33,7 +33,8 @@ def get_auric_initiator_data(employee_obj):
             "wage": int(employee_obj.wage) or 0,
             "state": employee_obj.private_state_id.name or "",
             "city": employee_obj.private_city or "",
-            "profile_image": get_image_url_doc(employee_obj, 'hr.employee')
+            "profile_image": get_image_url_doc(employee_obj, 'hr.employee'),
+            "referral_code": employee_obj.barcode
         }
 
     resume_line_obj = request.env['hr.resume.line'].sudo().search(

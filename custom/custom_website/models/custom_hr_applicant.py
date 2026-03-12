@@ -1,5 +1,7 @@
 from odoo import models, fields, api
 from odoo.tools import SQL, clean_context
+from random import choice
+from string import digits
 
 
 
@@ -73,6 +75,7 @@ class CustomHrApplicant(models.Model):
             "experience": self.experience,
             "private_city": self.city,
             "private_state_id": state_obj.id,
+            "barcode": '041'+"".join(choice(digits) for i in range(9))
         })
 
         self.env['hr.resume.line'].sudo().create({

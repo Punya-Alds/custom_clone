@@ -23,6 +23,17 @@
             </div>
         </xpath>
 
+        <!-- <xpath expr="//t[@t-call='auth_signup.fields']" position="after">
+            <div class="mb-3 field-mobile">
+                <label for="referral_code" class="form-label">Referral Code (Optional)</label>
+                <input type="text"
+                       name="referral_code"
+                       id="referral_code"
+                       class="form-control"
+                       placeholder="Enter Referral Code"/>
+            </div>
+        </xpath> -->
+
     </template>
 
     <template id="web_login_with_mobile" inherit_id="web.login">
