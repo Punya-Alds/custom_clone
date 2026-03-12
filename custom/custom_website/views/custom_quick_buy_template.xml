@@ -259,7 +259,9 @@
                         &lt;img src="${product.image}" /&gt;
                         &lt;/div&gt;
                         &lt;div class="product-info"&gt;
-                        &lt;div class="product-name"&gt;${product.title}&lt;/div&gt;
+                        &lt;a href="/shop/${product.slug_value}"&gt;
+                            &lt;div class="product-name"&gt;${product.title}&lt;/div&gt;
+                        &lt;/a&gt;
                         &lt;div class="product-desc"&gt;${product.short_description || ""}&lt;/div&gt;
                         &lt;/div&gt;
                         &lt;div class="variant-section"&gt;&lt;/div&gt;
