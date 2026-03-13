@@ -252,7 +252,7 @@ class CustomAuthHandler(Home):
 
             otp = random.randint(111111,999999)
             print(f"OTP: {otp}")
-            # self.send_otp_on_phone(mobile,otp)
+            self.send_otp_on_phone(mobile,otp)
             self.send_otp_on_mail(email, otp)
             otp_hash = self.generate_otp_hash(otp, self.SECRET, expires_in=300)
             return otp_hash
