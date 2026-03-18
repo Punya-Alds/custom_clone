@@ -33,6 +33,12 @@ class CustomMobileAuthHandler(Home):
     @http.route('/web/mobile/verify', type='http', auth='public', website=True, sitemap=False, captcha='login', list_as_website_content=_lt("Mobile Verification"))
     def web_mobile_verification(self, *args, **kw):
         print(F"KW: {kw}")
+        country_obj = request.env['res.country'].sudo().browse(int(kw['country_id']))
+        if not country_obj:
+            raise UserError(_(f"Invalid Country"))
+
+        kw['mobile'] = f"+{country_obj.phone_code}{kw['mobile']}"
+        print(F"KW2222: {kw}")
         mobile = kw.get('mobile')
 
         partner_obj = request.env['res.partner'].sudo().search(
@@ -81,6 +87,7 @@ class CustomMobileAuthHandler(Home):
 
     @http.route('/web/mobile/confirm', type='http', auth='public', website=True, sitemap=False, captcha='login', list_as_website_content=_lt("Mobile Login"))
     def web_mobile_confirm(self, *args, **kw):
+        print(f"WEB MOBILE CONFIRM: {kw}")
         partner = request.env['res.partner'].sudo().search(
             [('phone', '=', kw['mobile'])],
             limit=1

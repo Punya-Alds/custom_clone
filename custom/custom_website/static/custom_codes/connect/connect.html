@@ -1,8 +1,11 @@
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Connect with Auric Mills</title>
 
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link
+  rel="stylesheet"
+  href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+/>
 
 <style>
   body {
@@ -74,7 +77,7 @@
   /* Cards */
   .cards {
     display: none;
-    margin: 32px 0;
+    margin: 24px 0;
     display: flex;
     flex-direction: column;
     gap: 16px;
@@ -130,26 +133,37 @@
       font-size: 24px;
     }
     .input-row {
-      flex-direction: column;
+      flex-direction: row;
+      padding-left: 10px;
+      padding-right: 10px;
     }
     #map {
       height: 320px;
+    }
+
+    .navbar {
+      height: 5.5rem;
     }
   }
 </style>
 
 <div class="container">
-  <div class="title">Let's Connect with Auric Mills</div>
+  <div class="title">Connect with Auric Mills</div>
 
   <div class="brand-text">
-    Connect with Auric Mills to discover verified milling locations near you.<br>
-    Get direct access to operational units and upcoming facilities.<br>
-    Transparency, accessibility, and trust—right at your fingertips.
+    Connect with Auric Mills to discover verified milling locations near you.Get
+    direct access to operational units and upcoming facilities.Transparency,
+    accessibility, and trust—right at your fingertips.
   </div>
 
   <div class="connect-box">
     <div class="input-row">
-      <input type="text" id="pincode" placeholder="Enter pincode" maxlength="6">
+      <input
+        type="text"
+        id="pincode"
+        placeholder="Enter pincode"
+        maxlength="6"
+      />
       <button onclick="connect()">Connect</button>
     </div>
     <div class="validation" id="validationMsg"></div>
@@ -200,7 +214,7 @@
   /* ================= STATE FALLBACK COORDS ================= */
 
   const stateFallbackCoords = {
-    Delhi: [28.6139, 77.2090],
+    Delhi: [28.6139, 77.209],
     Maharashtra: [19.7515, 75.7139],
     Karnataka: [15.3173, 75.7139],
     "Tamil Nadu": [11.1271, 78.6569],
@@ -208,14 +222,14 @@
     Gujarat: [22.2587, 71.1924],
     Rajasthan: [27.0238, 74.2179],
     "Uttar Pradesh": [26.8467, 80.9462],
-    "West Bengal": [22.9868, 87.8550],
+    "West Bengal": [22.9868, 87.855],
     Kerala: [10.8505, 76.2711],
     Punjab: [31.1471, 75.3412],
     Haryana: [29.0588, 76.0856],
     "Madhya Pradesh": [22.9734, 78.6569],
     Bihar: [25.0961, 85.3131],
     Odisha: [20.9517, 85.0985],
-    "Andhra Pradesh": [15.9129, 79.7400],
+    "Andhra Pradesh": [15.9129, 79.74],
   };
 
   /* ================= API ================= */
@@ -254,9 +268,7 @@
       const status = l.tags[0];
       const icon = icons[status];
 
-      const marker = L.marker([lat, lng], { icon })
-        .addTo(map)
-        .bindPopup(`
+      const marker = L.marker([lat, lng], { icon }).addTo(map).bindPopup(`
           <b>${l.name}</b><br/>
           ${status}<br/>
           ${l.city || l.state}
@@ -285,8 +297,8 @@
         status === "Operational"
           ? "operational"
           : status === "Under Development"
-          ? "progress"
-          : "planning";
+            ? "progress"
+            : "planning";
 
       cards.innerHTML += `
         <div class="card">

@@ -15,7 +15,7 @@
 
     </template>
 
-    <template id="custom_portal_initiator_board"
+    <!-- <template id="custom_portal_initiator_board"
           inherit_id="portal.portal_my_home">
 
         <xpath expr="//div[@id='portal_common_category']" position="inside">
@@ -42,6 +42,6 @@
 
         </xpath>
 
-    </template>
+    </template> -->
 
 </odoo>
