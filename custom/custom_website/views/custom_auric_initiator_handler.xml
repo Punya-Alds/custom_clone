@@ -1988,4 +1988,468 @@ document.addEventListener("DOMContentLoaded", loadReferrals);
 </div>
     </t>
     </template>
+
+
+    <template id="my_initiator_meetings_template" name="My Meetings">
+        <t t-call="website.layout">
+            <div id="wrap" class="oe_structure oe_empty"><section class="s_embed_code pt16 pb16 o_colored_level text-center" data-snippet="s_embed_code" data-name="Embed Code">
+            <template class="s_embed_code_saved"><div id="expert-meetings-app">
+
+            <style>
+
+            :root{
+            --primary:#A86F24;
+            --secondary:#DAA345;
+            }
+
+            #expert-meetings-app{
+            font-family:Arial, sans-serif;
+            }
+
+            .meeting-wrapper{
+            max-width:1000px;
+            margin:auto;
+            padding:20px;
+            }
+
+            .header-bar{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            margin-bottom:20px;
+            flex-wrap:wrap;
+            gap:10px;
+            }
+
+            .header-title{
+            font-size:26px;
+            font-weight:600;
+            color:var(--primary);
+            }
+
+            .connect-btn{
+            background:var(--primary);
+            color:white;
+            padding:10px 18px;
+            border:none;
+            border-radius:6px;
+            cursor:pointer;
+            font-weight:500;
+            }
+
+            .connect-btn:hover{
+            background:var(--secondary);
+            }
+
+            /* vertical stack */
+            .meetings-container{
+            display:flex;
+            flex-direction:column;
+            gap:16px;
+            }
+
+            /* full width card */
+            .meeting-card{
+            width:100%;
+            background:white;
+            border-radius:10px;
+            padding:20px;
+            box-shadow:0 4px 10px rgba(0,0,0,0.08);
+            border-left:6px solid var(--secondary);
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            flex-wrap:wrap;
+            gap:10px;
+            }
+
+            .meeting-details{
+            flex:1;
+            min-width:220px;
+            }
+
+            .meeting-title{
+            font-size:18px;
+            font-weight:600;
+            color:var(--primary);
+            margin-bottom:8px;
+            }
+
+            .meeting-info{
+            font-size:14px;
+            color:#444;
+            margin-bottom:4px;
+            }
+
+            .meeting-btn{
+            background:var(--secondary);
+            color:white;
+            border:none;
+            padding:10px 16px;
+            border-radius:6px;
+            cursor:pointer;
+            font-size:14px;
+            white-space:nowrap;
+            }
+
+            .meeting-btn:hover{
+            background:var(--primary);
+            }
+
+            .empty-state{
+            padding:30px;
+            text-align:center;
+            color:#666;
+            }
+
+            /* mobile responsive */
+
+            @media (max-width:768px){
+
+            .header-title{
+            font-size:20px;
+            }
+
+            .meeting-card{
+            flex-direction:column;
+            align-items:flex-start;
+            }
+
+            .meeting-btn{
+            width:100%;
+            text-align:center;
+            }
+
+            }
+
+            </style>
+
+            <div class="meeting-wrapper">
+
+            <div class="header-bar">
+
+            <div class="header-title">My Expert Meetings</div>
+
+            <button class="connect-btn" onclick="window.location.href='/initiator'">
+            Connect with Expert
+            </button>
+
+            </div>
+
+            <div id="meetingsContainer" class="meetings-container"/>
+
+            <div id="emptyState" class="empty-state" style="display:none;">
+            No meetings available.
+            </div>
+
+            </div>
+
+            <script>
+
+            async function loadMeetings(){
+
+            const container=document.getElementById("meetingsContainer")
+            const emptyState=document.getElementById("emptyState")
+
+            try{
+
+            const res=await fetch("/get-my-initiator-meetings")
+            const data=await res.json()
+
+            const events=data.events || []
+
+            if(events.length===0){
+            emptyState.style.display="block"
+            return
+            }
+
+            events.forEach(event=&gt;{
+
+            const card=document.createElement("div")
+            card.className="meeting-card"
+
+            const partners=(event.partners || []).join(", ")
+
+            card.innerHTML=`
+
+            &lt;div class="meeting-details"&gt;
+
+            &lt;div class="meeting-title"&gt;${event.name}&lt;/div&gt;
+
+            &lt;div class="meeting-info"&gt;&lt;strong&gt;Date:&lt;/strong&gt; ${new Date(event.start).toLocaleDateString()}&lt;/div&gt;
+
+            &lt;div class="meeting-info"&gt;&lt;strong&gt;Time:&lt;/strong&gt; ${new Date(event.start).toLocaleTimeString()}&lt;/div&gt;
+
+            &lt;div class="meeting-info"&gt;&lt;strong&gt;Participants:&lt;/strong&gt; ${partners}&lt;/div&gt;
+
+            &lt;div class="meeting-info"&gt;&lt;strong&gt;Status:&lt;/strong&gt; ${event.status || "-"}&lt;/div&gt;
+
+            &lt;/div&gt;
+
+            &lt;button class="meeting-btn" onclick="joinMeeting('${event.meeting_link}')"&gt;
+            Join Meeting
+            &lt;/button&gt;
+
+            `
+
+            container.appendChild(card)
+
+            })
+
+            }catch(e){
+            console.error("Error loading meetings",e)
+            }
+
+            }
+
+            function joinMeeting(link){
+
+            if(!link){
+            alert("Meeting link not available yet")
+            return
+            }
+
+            window.open(link,"_blank")
+
+            }
+
+            loadMeetings()
+
+            </script>
+
+            </div></template>
+                    <div class="s_embed_code_embedded o_not_editable container-fluid"><div id="expert-meetings-app">
+
+            <style>
+
+            :root{
+            --primary:#A86F24;
+            --secondary:#DAA345;
+            }
+
+            #expert-meetings-app{
+            font-family:Arial, sans-serif;
+            }
+
+            .meeting-wrapper{
+            max-width:1000px;
+            margin:auto;
+            padding:20px;
+            }
+
+            .header-bar{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            margin-bottom:20px;
+            flex-wrap:wrap;
+            gap:10px;
+            }
+
+            .header-title{
+            font-size:26px;
+            font-weight:600;
+            color:var(--primary);
+            }
+
+            .connect-btn{
+            background:var(--primary);
+            color:white;
+            padding:10px 18px;
+            border:none;
+            border-radius:6px;
+            cursor:pointer;
+            font-weight:500;
+            }
+
+            .connect-btn:hover{
+            background:var(--secondary);
+            }
+
+            /* vertical stack */
+            .meetings-container{
+            display:flex;
+            flex-direction:column;
+            gap:16px;
+            }
+
+            /* full width card */
+            .meeting-card{
+            width:100%;
+            background:white;
+            border-radius:10px;
+            padding:20px;
+            box-shadow:0 4px 10px rgba(0,0,0,0.08);
+            border-left:6px solid var(--secondary);
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            flex-wrap:wrap;
+            gap:10px;
+            }
+
+            .meeting-details{
+            flex:1;
+            min-width:220px;
+            }
+
+            .meeting-title{
+            font-size:18px;
+            font-weight:600;
+            color:var(--primary);
+            margin-bottom:8px;
+            }
+
+            .meeting-info{
+            font-size:14px;
+            color:#444;
+            margin-bottom:4px;
+            }
+
+            .meeting-btn{
+            background:var(--secondary);
+            color:white;
+            border:none;
+            padding:10px 16px;
+            border-radius:6px;
+            cursor:pointer;
+            font-size:14px;
+            white-space:nowrap;
+            }
+
+            .meeting-btn:hover{
+            background:var(--primary);
+            }
+
+            .empty-state{
+            padding:30px;
+            text-align:center;
+            color:#666;
+            }
+
+            /* mobile responsive */
+
+            @media (max-width:768px){
+
+            .header-title{
+            font-size:20px;
+            }
+
+            .meeting-card{
+            flex-direction:column;
+            align-items:flex-start;
+            }
+
+            .meeting-btn{
+            width:100%;
+            text-align:center;
+            }
+
+            }
+
+            </style>
+
+            <div class="meeting-wrapper">
+
+            <div class="header-bar">
+
+            <div class="header-title">My Expert Meetings</div>
+
+            <button class="connect-btn" onclick="window.location.href='/initiator'">
+            Connect with Expert
+            </button>
+
+            </div>
+
+            <div id="meetingsContainer" class="meetings-container"/>
+
+            <div id="emptyState" class="empty-state" style="display:none;">
+            No meetings available.
+            </div>
+
+            </div>
+
+            <script>
+
+            async function loadMeetings(){
+
+            const container=document.getElementById("meetingsContainer")
+            const emptyState=document.getElementById("emptyState")
+
+            try{
+
+            const res=await fetch("/get-my-initiator-meetings")
+            const data=await res.json()
+
+            const events=data.events || []
+
+            if(events.length===0){
+            emptyState.style.display="block"
+            return
+            }
+
+            events.forEach(event=&gt;{
+
+            const card=document.createElement("div")
+            card.className="meeting-card"
+
+            const partners=(event.partners || []).join(", ")
+
+            card.innerHTML=`
+
+            &lt;div class="meeting-details"&gt;
+
+            &lt;div class="meeting-title"&gt;${event.name}&lt;/div&gt;
+
+            &lt;div class="meeting-info"&gt;&lt;strong&gt;Date:&lt;/strong&gt; ${new Date(event.start).toLocaleDateString()}&lt;/div&gt;
+
+            &lt;div class="meeting-info"&gt;&lt;strong&gt;Time:&lt;/strong&gt; ${new Date(event.start).toLocaleTimeString()}&lt;/div&gt;
+
+            &lt;div class="meeting-info"&gt;&lt;strong&gt;Participants:&lt;/strong&gt; ${partners}&lt;/div&gt;
+
+            &lt;div class="meeting-info"&gt;&lt;strong&gt;Status:&lt;/strong&gt; ${event.status || "-"}&lt;/div&gt;
+
+            &lt;/div&gt;
+
+            &lt;button class="meeting-btn" onclick="joinMeeting('${event.meeting_link}')"&gt;
+            Join Meeting
+            &lt;/button&gt;
+
+            `
+
+            container.appendChild(card)
+
+            })
+
+            }catch(e){
+            console.error("Error loading meetings",e)
+            }
+
+            }
+
+            function joinMeeting(link){
+
+            if(!link){
+            alert("Meeting link not available yet")
+            return
+            }
+
+            window.open(link,"_blank")
+
+            }
+
+            loadMeetings()
+
+            </script>
+
+            </div></div>
+                </section>
+                
+                
+                
+                
+                        </div>
+                    </t>
+
+    </template>
 </odoo>

@@ -12,6 +12,17 @@
         <template id="auth_signup_signup_inherit_mobile" inherit_id="auth_signup.signup" name="Signup: Add Mobile Field">
 
         <xpath expr="//div[contains(@class, 'field-name')]" position="after">
+            <div class="mb-3 field-country-code">
+                <label for="country_code" class="form-label">Country Code</label>
+
+                <select name="country_code" id="country_code" class="form-select">
+                    <option value="+91">+91 (India)</option>
+                    <option value="+1">+1 (USA)</option>
+                    <option value="+44">+44 (UK)</option>
+                    <option value="+61">+61 (Australia)</option>
+                </select>
+
+            </div>
             <div class="mb-3 field-mobile">
                 <label for="mobile" class="form-label">Mobile</label>
                 <input type="text"
@@ -23,7 +34,7 @@
             </div>
         </xpath>
 
-        <!-- <xpath expr="//t[@t-call='auth_signup.fields']" position="after">
+        <xpath expr="//t[@t-call='auth_signup.fields']" position="after">
             <div class="mb-3 field-mobile">
                 <label for="referral_code" class="form-label">Referral Code (Optional)</label>
                 <input type="text"
@@ -32,7 +43,7 @@
                        class="form-control"
                        placeholder="Enter Referral Code"/>
             </div>
-        </xpath> -->
+        </xpath>
 
     </template>
 

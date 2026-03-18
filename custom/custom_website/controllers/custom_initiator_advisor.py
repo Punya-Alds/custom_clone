@@ -207,6 +207,8 @@ class InitiatorAdvisorController(http.Controller):
     @http.route('/api/create-appointment', type='jsonrpc', auth='user', methods=['POST'], csrf=False)
     def create_appointment(self, **kwargs):
 
+        print(f"Kwargs: {kwargs}")
+
         payment_id = kwargs.get("payment_id")
         order_id = kwargs.get("order_id")
         signature = kwargs.get("signature")
@@ -245,6 +247,8 @@ class InitiatorAdvisorController(http.Controller):
 
         appointment_obj = request.env['appointment.type'].sudo().create(payload)
 
+        print(f"Appointment obj: {appointment_obj}")
+
         new_name_for_appointment = f"Advice for {user.partner_id.name} #{appointment_obj.id}"
         appointment_obj.write(
             {
@@ -278,7 +282,8 @@ class InitiatorAdvisorController(http.Controller):
             "show_as": 'free'
         }
 
-        request.env['calendar.event'].sudo().create(calendar_payload)
+        calendar_obj = request.env['calendar.event'].sudo().create(calendar_payload)
+        print(f"Calendar obj: {calendar_obj}")
 
         return {
             "status": 200,

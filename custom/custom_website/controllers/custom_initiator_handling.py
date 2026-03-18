@@ -27,7 +27,7 @@ class InitiatorController(http.Controller):
 
         event_objs = request.env['calendar.event'].sudo().search(
             [
-                ("partner_ids", 'in', user_obj.partner_id.id)
+                ("user_id", '=', user_obj.id)
             ]
         )
 
@@ -63,7 +63,58 @@ class InitiatorController(http.Controller):
 
     @http.route('/initiator/bookings', type='http', auth='user', website=True)
     def redirect_to_initiator_bookings(self):
-        return request.render('custom_website.my_meetings_template')
+        return request.render('custom_website.my_initiator_meetings_template')
+
+
+    @http.route('/get-my-initiator-meetings', type='http', auth='user', website=True)
+    def get_initiator_meetings(self):
+        
+        user_obj = request.env.user
+        partner_obj = user_obj.partner_id
+
+        event_objs = request.env['calendar.event'].sudo().search(
+            [
+                ('user_id', '=', user_obj.id)
+            ]
+        )
+
+        final_event = []
+
+        for event in event_objs:
+
+            partner_names = [p.name for p in event.partner_ids]
+
+            final_event.append(
+                {
+                    "name": event.name,
+                    "start": event.start.isoformat() if event.start else None,
+                    "stop": event.stop.isoformat() if event.stop else None,
+                    "type": event.location,
+                    "duration": event.duration,
+                    "show_as": event.show_as,
+                    # "description": event.description,
+                    "meeting_link": event.videocall_location,
+                    "status": event.appointment_status,
+                    "partners": partner_names
+                }
+            )
+
+        print(f"Final Events: {final_event}")
+
+
+        return http.Response(
+                json.dumps(
+                    {
+                        "success": 200,
+                        "events": final_event
+                    }
+                ),
+                content_type='application/json',
+                status=200
+            )
+
+
+    
 
     @http.route('/initiator/referrals', type='http', auth='user', website=True)
     def redirect_to_initiator_referrals(self):
