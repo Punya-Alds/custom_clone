@@ -32,11 +32,19 @@ class CustomAuthHandler(Home):
     @http.route('/web/signup', type='http', auth='public', website=True, sitemap=False, captcha='signup', list_as_website_content=_lt("Sign Up"))
     def web_auth_signup(self, *args, **kw):
         qcontext = self.get_auth_signup_qcontext()
+        print(F"Qcontext: {qcontext}")
+        print(F"kw: {kw}")
 
         if not qcontext.get('token') and not qcontext.get('signup_enabled'):
             raise werkzeug.exceptions.NotFound()
 
         if 'error' not in qcontext and request.httprequest.method == 'POST':
+            country_obj = request.env['res.country'].sudo().browse(int(kw['country_id']))
+            if not country_obj:
+                raise UserError(_(f"Invalid Country"))
+
+            kw['mobile'] = f"+{country_obj.phone_code}{kw['mobile']}"
+            print(f"KWWWW: {kw}")
             self.validate_mobile_in_partner(kw['mobile'])
             otp = self.send_otp_on_mail_phone(kw.get("mobile"), kw.get('login'))
             request.session['signup_otp_data'] = {
@@ -217,11 +225,14 @@ class CustomAuthHandler(Home):
     @http.route('/web/otp/resend', type='http', auth='public', website=True, sitemap=False, captcha='signup', list_as_website_content=_lt("OTP Resend"))
     def web_otp_resend(self, *args, **kw):
         signup_data = request.session.get('signup_otp_data')
+        print(f"Sign up data in kw: {signup_data}")
+        print(f"KWWW in resend: {kw}")
         otp_hash = self.send_otp_on_mail_phone(signup_data.get("mobile"), signup_data.get('login'))
         request.session.pop('signup_otp_data', None)
         request.session['signup_otp_data'] = {
                 'login': signup_data.get('login'),
                 'mobile': signup_data.get('mobile'),
+                'id': signup_data.get('id'),
                 'otp': otp_hash,
                 'qcontext': signup_data.get('qcontext'),
                 'args': signup_data.get('args'),
@@ -332,7 +343,7 @@ class CustomAuthHandler(Home):
                     raise UserError(_(f"Keys not found to send otp"))
                 
             
-            url = f"https://2factor.in/API/V1/{keys['2factor_api_key']}/SMS/+91{mobile}/{otp}/{keys['2factor_otp_verification_template']}"
+            url = f"https://2factor.in/API/V1/{keys['2factor_api_key']}/SMS/{mobile}/{otp}/{keys['2factor_otp_verification_template']}"
             response = requests.get(url)
         except Exception as e:
             raise UserError(_(f"Otp send failed to mobile: {e}"))
@@ -435,3 +446,24 @@ class CustomAuthHandler(Home):
         return coupon
 
         
+    @http.route('/api/countries', type='http', auth='public', methods=['GET'], csrf=False)
+    def get_countries(self):
+        countries = request.env['res.country'].sudo().search([])
+
+        result = []
+        for c in countries:
+            if c.phone_code:
+                result.append({
+                    'id': c.id,
+                    'name': c.name,
+                    'code': f"+{c.phone_code}"
+                })
+
+        return http.Response(
+            json.dumps({
+                "status": 200,
+                "result": result
+            }),
+            content_type='application/json',
+            status=200
+        )
