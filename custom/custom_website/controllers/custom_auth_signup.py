@@ -32,8 +32,6 @@ class CustomAuthHandler(Home):
     @http.route('/web/signup', type='http', auth='public', website=True, sitemap=False, captcha='signup', list_as_website_content=_lt("Sign Up"))
     def web_auth_signup(self, *args, **kw):
         qcontext = self.get_auth_signup_qcontext()
-        print(F"Qcontext: {qcontext}")
-        print(F"kw: {kw}")
 
         if not qcontext.get('token') and not qcontext.get('signup_enabled'):
             raise werkzeug.exceptions.NotFound()
@@ -44,7 +42,6 @@ class CustomAuthHandler(Home):
                 raise UserError(_(f"Invalid Country"))
 
             kw['mobile'] = f"+{country_obj.phone_code}{kw['mobile']}"
-            print(f"KWWWW: {kw}")
             self.validate_mobile_in_partner(kw['mobile'])
             otp = self.send_otp_on_mail_phone(kw.get("mobile"), kw.get('login'))
             request.session['signup_otp_data'] = {
@@ -66,7 +63,6 @@ class CustomAuthHandler(Home):
 
 
     def _prepare_signup_values(self, qcontext):
-        print(f"Qcontext**********: {qcontext}")
         values = { key: qcontext.get(key) for key in ('login', 'name', 'password') }
         if not values:
             raise UserError(_("The form was not properly filled in."))
@@ -92,12 +88,8 @@ class CustomAuthHandler(Home):
 
 
     def check_and_assign_referral(self, referral_code, customer_user_obj):
-        print("In check_and_assign_referral")
-
-        print(f"Referral code: {referral_code}")
 
         if not referral_code:
-            print(f"Referral code not found")
             return
 
         user_obj = self.validate_and_get_user(referral_code)
@@ -142,7 +134,6 @@ class CustomAuthHandler(Home):
     @http.route('/web/otp/verify', type='http', auth='public', website=True, sitemap=False, captcha='signup', list_as_website_content=_lt("OTP Verification"))
     def web_otp_verify(self, *args, **kw):
         signup_data = request.session.get('signup_otp_data')
-        print(f"Sign up data: {signup_data}")
         otp_verification_result = self.verify_otp_hash(kw.get('otp'), self.SECRET, signup_data['otp']['hash'], signup_data['otp']['expiry'])
         if not otp_verification_result:
             raise UserError(_("Invalid OTP!"))
@@ -162,7 +153,7 @@ class CustomAuthHandler(Home):
             request.session.uid = user_obj.id
             request.session.session_token = user_obj._compute_session_token(request.session.sid)
 
-            return request.redirect('/my/home')
+            return request.redirect('/quick-buy')
 
         elif signup_data['type'] == 'register':
             qcontext = signup_data['qcontext']
@@ -225,8 +216,6 @@ class CustomAuthHandler(Home):
     @http.route('/web/otp/resend', type='http', auth='public', website=True, sitemap=False, captcha='signup', list_as_website_content=_lt("OTP Resend"))
     def web_otp_resend(self, *args, **kw):
         signup_data = request.session.get('signup_otp_data')
-        print(f"Sign up data in kw: {signup_data}")
-        print(f"KWWW in resend: {kw}")
         otp_hash = self.send_otp_on_mail_phone(signup_data.get("mobile"), signup_data.get('login'))
         request.session.pop('signup_otp_data', None)
         request.session['signup_otp_data'] = {
@@ -262,7 +251,6 @@ class CustomAuthHandler(Home):
             import random
 
             otp = random.randint(111111,999999)
-            print(f"OTP: {otp}")
             self.send_otp_on_phone(mobile,otp)
             self.send_otp_on_mail(email, otp)
             otp_hash = self.generate_otp_hash(otp, self.SECRET, expires_in=300)
@@ -376,7 +364,6 @@ class CustomAuthHandler(Home):
 
 
     def generate_coupon_for_special_member(self,mobile):
-        print(f"I am generating coupon for mobile: {mobile}")
 
         member_obj = request.env['coupon.handler'].sudo().search(
             [
@@ -385,10 +372,8 @@ class CustomAuthHandler(Home):
             ,limit=1
         )
 
-        print(f"Member obj: {member_obj}")
 
         if not member_obj:
-            print("No object found, returning")
             return
 
         partner_obj = request.env['res.partner'].sudo().search(
@@ -398,10 +383,8 @@ class CustomAuthHandler(Home):
             ,limit=1
         )
 
-        print(f"Partner obj: {partner_obj}")
 
         if not partner_obj:
-            print("No Partner found, returning")
             return
 
 
@@ -409,7 +392,6 @@ class CustomAuthHandler(Home):
 
         coupon = self.generate_coupon(partner_obj)
 
-        print(f"Coupon id: {coupon}")
 
         if not coupon:
             return
@@ -430,7 +412,6 @@ class CustomAuthHandler(Home):
         )
 
         if not program:
-            print("Program not found")
             return False
 
         # coupon = request.env['loyalty.card'].sudo().create({

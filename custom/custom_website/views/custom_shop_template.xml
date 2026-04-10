@@ -1,0 +1,176 @@
+<odoo>
+    <template id="custom_website.custom_product_price_template">
+        <span style="color:#d0021b; font-size:16px; font-weight:400;">
+            -<t t-esc="int(combination_info['combination']['fake_discount_percentage'])"/>%
+        </span>
+        <div name="product_price" t-attf-class="product_price {{'d-none' if combination_info['prevent_zero_price_sale'] else 'd-inline-block'}}">
+            
+            <div name="product_price_container" class="css_editable_mode_hidden d-flex align-items-baseline justify-content-end gap-2 flex-wrap h5 mb-0 text-wrap">
+                <span class="oe_price" style="white-space: nowrap;" t-out="combination_info['price']" t-options="{'widget': 'monetary', 'display_currency': website.currency_id}"/>
+                <span t-attf-class="text-muted oe_default_price mb-0 h6 {{'' if combination_info['has_discounted_price'] else 'd-none'}}" style="text-decoration: line-through; white-space: nowrap;" t-out="combination_info['list_price']" t-options="{'widget': 'monetary', 'display_currency': website.currency_id}" name="product_list_price"/>
+                <t t-if="is_view_active('website_sale.tax_indication')" t-call="website_sale.tax_indication"/>
+                <del name="product_price_strikethrough" t-if="combination_info.get('compare_list_price') and (combination_info['compare_list_price'] &gt; combination_info['price'])" class="text-muted ms-1 h6 oe_compare_list_price">
+                    <bdi dir="inherit">
+                    <span t-out="combination_info['compare_list_price']" t-options="{'widget': 'monetary', 'display_currency': website.currency_id}"/>
+                    </bdi>
+                </del>
+            </div>
+            <div t-if="editable" name="product_list_price_container" class="css_non_editable_mode_hidden decimal_precision h5" t-att-data-precision="str(website.currency_id.decimal_places)">
+                <span t-field="product.list_price" t-options="{'widget': 'monetary', 'display_currency': product.currency_id}"/>
+                <t t-if="is_view_active('website_sale.tax_indication')" t-call="website_sale.tax_indication"/>
+                <del t-if="combination_info.get('compare_list_price') and (combination_info['compare_list_price'] &gt; combination_info['price'])">
+                    <bdi dir="inherit">
+                    <span t-field="product.compare_list_price" t-options="{'widget': 'monetary', 'display_currency': product.currency_id}"/>
+                    </bdi>
+                </del>
+            </div>
+            <small t-if="combination_info.get('tax_disclaimer')" class="text-muted">
+                <t t-out="combination_info['tax_disclaimer']"/>
+            </small>
+        </div>
+        <div id="product_unavailable" t-attf-class="{{'d-flex' if combination_info['prevent_zero_price_sale'] else 'd-none'}}">
+            <br/>
+        </div>
+        <br/>
+        <span style="color:#666; font-size:14px;">M.R.P: </span>
+        <span style="color:#666; font-size:14px; text-decoration:line-through; font-weight:600;">
+            <t t-out="combination_info['combination']['fake_original_price']"
+                t-options="{'widget':'monetary','display_currency':website.currency_id}"/>
+        </span>
+    </template>
+
+
+    <template id="custom_website.product_meter_icons" name="Product Meter Icons">
+        <div id="wrap" class="oe_structure oe_empty">
+
+            <style>
+            
+                .meter-row {
+                    display: flex;
+                    gap: 40px;
+                    align-items: left;
+                    justify-content: left;
+                    flex-wrap: wrap;
+                }
+                
+                .meter {
+                    text-align: center;
+                    color: #C1812B;
+                    font-weight: 600;
+                    font-size: 14px;
+                }
+                
+                /* Desktop */
+                .meter img {
+                    width: 90px;
+                    height: 90px;
+                    border-radius: 50%;
+                    border: 3px solid #C1812B;
+                    object-fit: cover;
+                    margin-bottom: 8px;
+                }
+                
+                /* Tablet */
+                @media (max-width: 768px) {
+                    .meter-row {
+                        gap: 25px;
+                    }
+                
+                    .meter img {
+                        width: 70px;
+                        height: 70px;
+                        border: 2px solid #C1812B;
+                    }
+                
+                    .meter {
+                        font-size: 13px;
+                    }
+                }
+                
+                /* Mobile */
+                @media (max-width: 480px) {
+                    .meter-row {
+                        justify-content: space-between;
+                        gap: 5px;
+                    }
+                
+                    .meter {
+                        width: 22%; /* 4 items in one row */
+                        font-size: 12px;
+                    }
+                
+                    .meter img {
+                        width: 55px;
+                        height: 55px;
+                        border: 2px solid #C1812B;
+                    }
+                }
+                
+            </style>
+
+            <div class="meter-row" id="meterRow"></div>
+            <script>
+
+                function getProductIdFromURL() {
+                    const url = window.location.pathname; // /shop/.../auric-mills-whole-wheat-flour-34
+                    const parts = url.split('/');
+                    const last = parts[parts.length - 1];
+                    const id = last.split('-').pop();
+                    return parseInt(id);
+                }
+                async function loadMeters() {
+                    console.log("Loading meter icons...");
+                    try {
+                        const productId = getProductIdFromURL();
+                        console.log("Fetching meter images for product ID:", productId);
+
+                        const response = await fetch(`/get_product_meter_images/${productId}`, {
+                            credentials: "include"
+                        });
+
+                        const json = await response.json();
+                        if (json.status !== "success") return;
+
+                        const data = json.data;
+
+                        const labels = {
+                            protein_meter_image: "Protein",
+                            gi_impact_meter_image: "GI Impact",
+                            gut_health_meter_image: "Gut Health",
+                            fibre_meter_image: "Fibre"
+                        };
+
+                        const container = document.getElementById("meterRow");
+
+                        Object.keys(labels).forEach(key => {
+                            if (!data[key]) return;
+
+                            const item = document.createElement("div");
+                            item.classList.add("meter");
+
+                            item.innerHTML = `
+                                <img src="${data[key]}" alt="${key}"/>
+                                <div>${labels[key]}</div>
+                            `;
+
+                            container.appendChild(item);
+                        });
+
+                    } catch (err) {
+                        console.error("Error:", err);
+                    }
+                }
+
+                loadMeters();
+            </script>
+
+        </div>
+    </template>
+
+    <template id="custom_website.product" inherit_id="website_sale.product">
+        <xpath expr="//t[@name='variant_info']" position="before">
+            <t t-call="custom_website.product_meter_icons"/>
+        </xpath>
+    </template>
+
+</odoo>

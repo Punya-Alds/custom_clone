@@ -1,95 +1,128 @@
 <odoo>
-    <template id="custom_website.website_homepage" name="Homepage">
+<template name="Homepage" id="custom_website.website_homepage">
     <t t-call="website.layout" pageName.f="homepage">
-        <div id="wrap" class="oe_structure oe_empty"><section class="s_embed_code o_colored_level pt0 pb0 text-center" data-snippet="s_embed_code" data-name="Embed Code">
+        <div id="wrap" class="oe_structure oe_empty"><section class="s_embed_code o_colored_level pt0 pb0 text-center" data-snippet="s_embed_code" data-name="Embed Code" style="background-color: rgb(255, 255, 255);">
         <template class="s_embed_code_saved"><style>
-  /* Full-width breakout for Odoo container */
+  /* Base Style (Mobile First approach is more reliable) */
   .odoo-video-fullwidth {
-    width: 100vw;
-    margin-left: calc(-50vw + 50%);
-    margin-right: calc(-50vw + 50%);
-    padding: 0;
+    position: relative;
+    width: 100%;
     overflow: hidden;
-    line-height: 0;
+    padding: 0 !important;
+    margin: 0!important;
   }
 
-  .odoo-video-fullwidth video {
-    width: 100vw;
-    height: auto;
-    display: block;
-    margin: 0;
-    padding: 0;
-  }
-
-  /* Mobile: hero-style video */
-  @media (max-width: 768px) {
-    .odoo-video-fullwidth video {
-      height: auto;
-      object-fit: cover;
+  /* Mobile: 0px to 767px */
+  @media (max-width: 767px) {
+    .odoo-video-fullwidth {
+      height: 50vh;
     }
+  }
+
+  /* Tablet: 768px to 991px */
+  @media (min-width: 768px) and (max-width: 991px) {
+    .odoo-video-fullwidth {
+      height: 70vh;
+    }
+  }
+
+  /* Desktop: 992px and up */
+  @media (min-width: 992px) {
+    .odoo-video-fullwidth {
+      height: 100vh;
+    }
+  }
+
+  /* --- Video Logic --- */
+  .bg-video {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: translate(-50%, -50%);
+    z-index: 1;
+    pointer-events: none; /* Prevents users from clicking/pausing video */
+  }
+
+  /* Dark Overlay */
+  .odoo-video-fullwidth::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
   }
 </style>
 
 <div class="odoo-video-fullwidth">
-  <video autoplay="" muted="" loop="" playsinline="" preload="auto">
-    <source src="/custom_website/static/src/video/sample.mp4" type="video/mp4">
-    Your browser does not support the video tag.
+  <video autoplay="autoplay" loop="loop" muted="muted" playsinline="playsinline" class="bg-video">
+    <source src="https://auricmills.com/custom_website/static/src/video/sample.mp4" type="video/mp4">
   </source></video>
-</div>
-
-<script>
-  // Safety: force autoplay on iOS / aggressive browsers
-  document.addEventListener("DOMContentLoaded", function () {
-    const video = document.querySelector(".odoo-video-fullwidth video");
-    if (video) {
-      video.muted = true;
-      video.play().catch(() =&gt; {});
-    }
-  });
-</script>
-</template>
-        <div class="s_embed_code_embedded container o_not_editable"><style>
-  /* Full-width breakout for Odoo container */
+</div></template>
+        <div class="s_embed_code_embedded o_not_editable container-fluid"><style>
+  /* Base Style (Mobile First approach is more reliable) */
   .odoo-video-fullwidth {
-    width: 100vw;
-    margin-left: calc(-50vw + 50%);
-    margin-right: calc(-50vw + 50%);
-    padding: 0;
+    position: relative;
+    width: 100%;
     overflow: hidden;
-    line-height: 0;
+    padding: 0 !important;
+    margin: 0!important;
   }
 
-  .odoo-video-fullwidth video {
-    width: 100vw;
-    height: auto;
-    display: block;
-    margin: 0;
-    padding: 0;
-  }
-
-  /* Mobile: hero-style video */
-  @media (max-width: 768px) {
-    .odoo-video-fullwidth video {
-      height: auto;
-      object-fit: cover;
+  /* Mobile: 0px to 767px */
+  @media (max-width: 767px) {
+    .odoo-video-fullwidth {
+      height: 50vh;
     }
+  }
+
+  /* Tablet: 768px to 991px */
+  @media (min-width: 768px) and (max-width: 991px) {
+    .odoo-video-fullwidth {
+      height: 70vh;
+    }
+  }
+
+  /* Desktop: 992px and up */
+  @media (min-width: 992px) {
+    .odoo-video-fullwidth {
+      height: 100vh;
+    }
+  }
+
+  /* --- Video Logic --- */
+  .bg-video {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: translate(-50%, -50%);
+    z-index: 1;
+    pointer-events: none; /* Prevents users from clicking/pausing video */
+  }
+
+  /* Dark Overlay */
+  .odoo-video-fullwidth::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
   }
 </style><div class="odoo-video-fullwidth">
-  <video autoplay="" muted="" loop="" playsinline="" preload="auto">
-    <source src="/custom_website/static/src/video/sample.mp4" type="video/mp4">
-    Your browser does not support the video tag.
+  <video autoplay="autoplay" loop="loop" muted="muted" playsinline="playsinline" class="bg-video">
+    <source src="https://auricmills.com/custom_website/static/src/video/sample.mp4" type="video/mp4">
   </source></video>
-</div><script>
-  // Safety: force autoplay on iOS / aggressive browsers
-  document.addEventListener("DOMContentLoaded", function () {
-    const video = document.querySelector(".odoo-video-fullwidth video");
-    if (video) {
-      video.muted = true;
-      video.play().catch(() =&gt; {});
-    }
-  });
-</script></div>
-    </section><section class="s_embed_code o_colored_level pt0 pb0 text-center" data-snippet="s_embed_code" data-name="Embed Code">
+</div></div>
+    </section><section class="s_embed_code o_colored_level pt0 pb0 text-center" data-snippet="s_embed_code" data-name="Embed Code" style="background-color: rgb(249, 250, 251);">
         <template class="s_embed_code_saved"><style>
   /* Parent container */
   .category-strip {
@@ -340,81 +373,28 @@
   // - swipe analytics
   // - dynamic categories
 </script></div>
-    </section><section class="s_carousel_intro_wrapper p-0 d-none o_snippet_mobile_invisible d-lg-block" data-snippet="s_carousel_intro" data-name="Carousel Intro" data-invisible="1">
-        <div class="s_carousel_intro carousel carousel-dark o_colored_level slide s_carousel_arrows_hidden" data-bs-interval="6000" id="myCarousel1770615916257" data-bs-ride="carousel">
-            
-            <div class="carousel-inner">
-                
-                <div class="s_carousel_intro_item carousel-item o_cc o_cc1 px-0 o_colored_level pt0 pb0 active" data-name="Slide" style="min-height: 746px;">
-                    <div class="container-fluid">
-                        <div class="row o_grid_mode" data-row-count="12">
-                            
-                            
-                            <div class="o_grid_item o_grid_item_image o_colored_level g-col-lg-12 rounded g-height-12 col-lg-12" style="z-index: 3; grid-area: 1 / 1 / 13 / 13; --box-border-bottom-left-radius: 8px; --box-border-bottom-right-radius: 8px; --box-border-top-right-radius: 8px; --box-border-top-left-radius: 8px;" data-name="Block">
-                                <img src="/web/image/3938-cf3d7178/image%20%282%29.webp" alt="" data-attachment-id="3673" class="img img-fluid o_we_custom_image" data-format-mimetype="image/webp" data-original-id="3673" data-original-src="/web/image/3673-69f74a32/image%20%282%29.png" data-mimetype-before-conversion="image/png" data-resize-width="1090" data-mimetype="image/webp"/>
-                            </div>
-                        </div>
-                    </div>
-                </div><div class="s_carousel_intro_item carousel-item o_cc o_cc1 px-0 pt0 pb0 o_colored_level" data-name="Slide" style="min-height: 746px;">
-                    <div class="container-fluid">
-                        <div class="row o_grid_mode" data-row-count="12">
-                            
-                            
-                            <div class="o_grid_item o_grid_item_image g-col-lg-12 o_colored_level rounded g-height-12 col-lg-12" style="z-index: 3; grid-area: 1 / 1 / 13 / 13; --box-border-bottom-left-radius: 8px; --box-border-bottom-right-radius: 8px; --box-border-top-right-radius: 8px; --box-border-top-left-radius: 8px;" data-name="Block">
-                                <img src="/web/image/3939-72d93f58/2.webp" alt="" data-attachment-id="2579" class="img img-fluid o_we_custom_image" data-format-mimetype="image/webp" data-original-id="2579" data-original-src="/web/image/2579-66db2833/2.jpeg" data-mimetype-before-conversion="image/jpeg" data-resize-width="1125" data-mimetype="image/webp"/>
-                            </div>
-                        </div>
-                    </div>
-                </div><div class="s_carousel_intro_item carousel-item o_cc o_cc1 px-0 pt0 pb0 o_colored_level" data-name="Slide" style="min-height: 746px;">
-                    <div class="container-fluid">
-                        <div class="row o_grid_mode" data-row-count="12">
-                            
-                            
-                            <div class="o_grid_item o_grid_item_image g-col-lg-12 o_colored_level rounded col-lg-12 g-height-12" style="z-index: 3; grid-area: 1 / 1 / 13 / 13; --box-border-bottom-left-radius: 8px; --box-border-bottom-right-radius: 8px; --box-border-top-right-radius: 8px; --box-border-top-left-radius: 8px;" data-name="Block">
-                                <img src="/web/image/3940-1537a2ae/3.webp" alt="" data-attachment-id="2604" class="img img-fluid o_we_custom_image" data-format-mimetype="image/webp" data-original-id="2604" data-original-src="/web/image/2604-a81b3d1c/3.jpeg" data-mimetype-before-conversion="image/jpeg" data-resize-width="1125" data-mimetype="image/webp"/>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                
-                
-                
-                
-            </div>
-            <div class="o_horizontal_controllers container position-absolute start-50 bottom-0 translate-middle-x w-100 mb-md-4 o_not_editable">
-                <div class="o_horizontal_controllers_row row gap-3 gap-lg-5 justify-content-between flex-nowrap flex-row-reverse mx-0">
-                    
-                    <div class="o_arrows_wrapper gap-2 w-auto p-0 o_colored_level">
-                        <button class="carousel-control-prev o_not_editable o_we_no_overlay" aria-label="Previous" title="Previous" data-bs-target="#myCarousel1770615916257">
-                            <span class="carousel-control-prev-icon" aria-hidden="true"/>
-                            <span class="visually-hidden">Previous</span>
-                        </button>
-                        <button class="carousel-control-next o_not_editable o_we_no_overlay" aria-label="Next" title="Next" data-bs-target="#myCarousel1770615916257">
-                            <span class="carousel-control-next-icon" aria-hidden="true"/>
-                            <span class="visually-hidden">Next</span>
-                        </button>
-                    </div>
-                    
-                    <div class="carousel-indicators align-items-center flex-shrink-1 w-auto o_colored_level s_carousel_indicators_dots o_we_no_overlay">
-                        <button type="button" aria-label="Carousel indicator" data-bs-target="#myCarousel1770615916257" class="active" data-bs-slide-to="0" aria-current="true"/>
-                        
-                        
-                    <button data-bs-target="#myCarousel1770615916257" aria-label="Carousel indicator" data-bs-slide-to="1"/><button data-bs-target="#myCarousel1770615916257" aria-label="Carousel indicator" data-bs-slide-to="2"/></div>
-                </div>
-            </div>
-        </div>
     </section><section class="s_carousel_intro_wrapper p-0 d-lg-none o_snippet_desktop_invisible" data-snippet="s_carousel_intro" data-name="Carousel Intro" data-invisible="1">
-        <div class="s_carousel_intro carousel slide carousel-dark o_colored_level s_carousel_arrows_hidden pointer-event" data-bs-interval="6000" id="myCarousel1768214162955" data-bs-ride="carousel">
+        <div class="s_carousel_intro carousel slide o_colored_level s_carousel_arrows_hidden pointer-event carousel-dark" data-bs-interval="6000" id="myCarousel1768214162955" data-bs-ride="carousel" style="background-color: rgb(249, 250, 251);">
             
             <div class="carousel-inner">
                 
-                <div class="s_carousel_intro_item carousel-item o_cc o_cc1 px-0 o_colored_level pt0 pb0 active" data-name="Slide">
+                <div class="s_carousel_intro_item carousel-item o_cc o_cc1 px-0 o_colored_level pb0 pt24 active" data-name="Slide">
                     <div class="container">
                         <div class="row o_grid_mode" data-row-count="8">
                             
                             
                             <div class="o_grid_item o_grid_item_image g-height-4 g-col-lg-6 col-lg-6 o_colored_level" style="z-index: 3; grid-area: 5 / 7 / 9 / 13;" data-name="Block">
-                                <a href="/shop/khapli-emmer-whole-wheat-flour-36"><img src="/web/image/3674-aa343ea0/image%20%282%29.webp" alt="" data-attachment-id="3673" class="img img-fluid o_we_custom_image" style="width: 100% !important;" data-format-mimetype="image/webp" data-original-id="3673" data-original-src="/web/image/3673-69f74a32/image%20%282%29.png" data-mimetype-before-conversion="image/png" data-resize-width="690" data-mimetype="image/webp" loading="lazy"/></a>
+                                <a href="/shop/khapli-emmer-whole-wheat-flour-36"><img src="/web/image/3674-aa343ea0/image%20%282%29.webp" alt="" data-attachment-id="3673" class="img img-fluid o_we_custom_image" style="width: 100% !important;" data-format-mimetype="image/webp" data-original-id="3673" data-original-src="/web/image/3673-69f74a32/image%20%282%29.png" data-mimetype-before-conversion="image/png" data-resize-width="690" data-mimetype="image/webp"/></a>
+                            </div>
+                        </div>
+                    </div>
+                </div><div class="s_carousel_intro_item carousel-item o_cc o_cc1 px-0 pt0 pb0 o_colored_level" data-name="Slide">
+                    <div class="container-fluid">
+                        <div class="row o_grid_mode" data-row-count="8">
+                            
+                            
+                            <div class="o_grid_item o_grid_item_image g-height-4 g-col-lg-6 col-lg-6 o_colored_level" style="z-index: 3; grid-area: 5 / 7 / 9 / 13;" data-name="Block">
+                                <a href="/our-story"><img src="/web/image/2581-5a24f583/2.webp" alt="" data-attachment-id="2579" class="img img-fluid o_we_custom_image" style="width: 100% !important;" data-format-mimetype="image/webp" data-original-id="2579" data-original-src="/web/image/2579-66db2833/2.jpeg" data-mimetype-before-conversion="image/jpeg" data-resize-width="690" data-mimetype="image/webp"/></a>
                             </div>
                         </div>
                     </div>
@@ -424,17 +404,7 @@
                             
                             
                             <div class="o_grid_item o_grid_item_image g-height-4 g-col-lg-6 col-lg-6 o_colored_level" style="z-index: 3; grid-area: 5 / 7 / 9 / 13;" data-name="Block">
-                                <a href="/our-story"><img src="/web/image/2581-5a24f583/2.webp" alt="" data-attachment-id="2579" class="img img-fluid o_we_custom_image" style="width: 100% !important;" data-format-mimetype="image/webp" data-original-id="2579" data-original-src="/web/image/2579-66db2833/2.jpeg" data-mimetype-before-conversion="image/jpeg" data-resize-width="690" data-mimetype="image/webp" loading="lazy"/></a>
-                            </div>
-                        </div>
-                    </div>
-                </div><div class="s_carousel_intro_item carousel-item o_cc o_cc1 px-0 pt0 pb0 o_colored_level" data-name="Slide">
-                    <div class="container">
-                        <div class="row o_grid_mode" data-row-count="8">
-                            
-                            
-                            <div class="o_grid_item o_grid_item_image g-height-4 g-col-lg-6 col-lg-6 o_colored_level" style="z-index: 3; grid-area: 5 / 7 / 9 / 13;" data-name="Block">
-                                <img src="/web/image/2605-30d30ec1/3.webp" alt="" data-attachment-id="2604" class="img img-fluid o_we_custom_image" style="width: 100% !important;" data-format-mimetype="image/webp" data-original-id="2604" data-original-src="/web/image/2604-a81b3d1c/3.jpeg" data-mimetype-before-conversion="image/jpeg" data-resize-width="690" data-mimetype="image/webp" loading="lazy"/>
+                                <img src="/web/image/2605-30d30ec1/3.webp" alt="" data-attachment-id="2604" class="img img-fluid o_we_custom_image" style="width: 100% !important;" data-format-mimetype="image/webp" data-original-id="2604" data-original-src="/web/image/2604-a81b3d1c/3.jpeg" data-mimetype-before-conversion="image/jpeg" data-resize-width="690" data-mimetype="image/webp"/>
                             </div>
                         </div>
                     </div>
@@ -466,60 +436,354 @@
                 </div>
             </div>
         </div>
-    </section><section class="s_embed_code o_colored_level pt0 pb0 text-center" data-snippet="s_embed_code" data-name="Embed Code">
+    </section>
+    
+    
+    
+<section class="s_embed_code o_colored_level pt0 pb0 text-center" data-snippet="s_embed_code" data-name="Embed Code" style="background-color: rgb(249, 250, 251);">
         <template class="s_embed_code_saved"><style>
-.floating-story-btn {
-  position: fixed;
-  bottom: 24px;
-  right: 24px;
-  background-color: #C1812b;      /* adjust to your theme */
-  color: #fff;
-  padding: 14px 22px;
-  border-radius: 999px;        /* fully rounded */
-  font-size: 14px;
-  font-weight: 600;
-  text-decoration: none;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s;
-  z-index: 9999;
+  .floating-story-btn {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: linear-gradient(135deg, #C1812b 0%, #a46e25 100%);
+    color: #ffffff !important;
+    padding: 12px 28px;
+    border-radius: 50px;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none !important;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 10px 20px rgba(193, 129, 43, 0.3);
+    transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+    z-index: 9999;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  /* Subtle Shimmer Effect to catch the eye */
+  .floating-story-btn::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+      120deg,
+      transparent,
+      rgba(255, 255, 255, 0.3),
+      transparent
+    );
+    transition: all 0.6s;
+  }
+
+  .floating-story-btn:hover::before {
+    left: 100%;
+  }
+
+  .floating-story-btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(193, 129, 43, 0.4);
+    color: #ffffff !important;
+  }
+
+  .floating-story-btn:active {
+    transform: translateY(-2px);
+  }
+
+  /* Icon Animation */
+  .floating-story-btn i {
+    font-size: 18px;
+    transition: transform 0.3s ease;
+  }
+
+  .floating-story-btn:hover i {
+    transform: translateY(2px);
+  }
+
+  /* Responsive adjustment for mobile */
+  @media (max-width: 768px) {
+    .floating-story-btn {
+      bottom: 20px;
+      right: 20px;
+      padding: 10px 20px;
+      font-size: 13px;
+    }
+  }
+</style>
+
+<a href="https://auricmills.com/auric-granth" class="floating-story-btn">
+  <i class="fa fa-download"/>
+  <span>Download Our Story</span>
+</a></template>
+        <div class="s_embed_code_embedded o_not_editable container"><style>
+  .floating-story-btn {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: linear-gradient(135deg, #C1812b 0%, #a46e25 100%);
+    color: #ffffff !important;
+    padding: 12px 28px;
+    border-radius: 50px;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none !important;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 10px 20px rgba(193, 129, 43, 0.3);
+    transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+    z-index: 9999;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  /* Subtle Shimmer Effect to catch the eye */
+  .floating-story-btn::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+      120deg,
+      transparent,
+      rgba(255, 255, 255, 0.3),
+      transparent
+    );
+    transition: all 0.6s;
+  }
+
+  .floating-story-btn:hover::before {
+    left: 100%;
+  }
+
+  .floating-story-btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(193, 129, 43, 0.4);
+    color: #ffffff !important;
+  }
+
+  .floating-story-btn:active {
+    transform: translateY(-2px);
+  }
+
+  /* Icon Animation */
+  .floating-story-btn i {
+    font-size: 18px;
+    transition: transform 0.3s ease;
+  }
+
+  .floating-story-btn:hover i {
+    transform: translateY(2px);
+  }
+
+  /* Responsive adjustment for mobile */
+  @media (max-width: 768px) {
+    .floating-story-btn {
+      bottom: 20px;
+      right: 20px;
+      padding: 10px 20px;
+      font-size: 13px;
+    }
+  }
+</style><a href="https://auricmills.com/auric-granth" class="floating-story-btn">
+  <i class="fa fa-download"/>
+  <span>Download Our Story</span>
+</a></div>
+    </section>
+    
+    
+    
+    
+    <section class="s_embed_code pt16 pb16 o_colored_level o_cc o_cc1 text-center d-lg-block d-none o_snippet_mobile_invisible" data-snippet="s_embed_code" data-name="Embed Code" data-invisible="1">
+        <template class="s_embed_code_saved"><style>
+
+/* Remove extra padding from embed section */
+.s_embed_code_embedded.o_not_editable.container-fluid{
+    padding:0 !important;
 }
 
-.floating-story-btn:hover {
-  transform: translateY(-3px);
-  background-color: #a46e25;
-  box-shadow: 0 6px 16px rgba(0,0,0,0.25);
+/* Carousel wrapper */
+.custom-carousel{
+    width:100%;
 }
 
+/* Aspect ratio container */
+.carousel-item{
+    aspect-ratio:15/8;
+    width:100%;
+}
+
+/* Image styling */
+.carousel-img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+}
+
+/* Indicators bottom-right */
+.carousel-indicators{
+    justify-content:flex-end;
+    margin-right:20px;
+    margin-left:auto;
+    bottom:10px;
+}
+
+.carousel-indicators [data-bs-target]{
+    width:10px;
+    height:10px;
+    border-radius:50%;
+    background-color: black;
+}
 
 </style>
+
+
+<div id="shopCarousel" class="carousel slide custom-carousel" data-bs-interval="8000" data-bs-ride="carousel">
+
     
- <a href="https://auricmills.com/auric-granth" class="floating-story-btn">Download Our Story</a></template>
+    <div class="carousel-indicators" id="carouselDots"/>
+
+    
+    <div class="carousel-inner" id="carouselSlides"/>
+
+    <button class="carousel-control-prev" type="button" data-bs-target="#shopCarousel" data-bs-slide="prev">
+      
+    </button>
+
+    <button class="carousel-control-next" type="button" data-bs-target="#shopCarousel" data-bs-slide="next">
+       
+    </button>
+
+</div>
+
+
+<script>
+
+const images = [
+"https://auricmills.com/web/image/5037-c988d53f/image%20%282%29.webp",
+"https://auricmills.com/web/image/5036-72d93f58/2.webp",
+"https://auricmills.com/web/image/5038-1537a2ae/3.webp"
+];
+
+const slidesContainer = document.getElementById("carouselSlides");
+const dotsContainer = document.getElementById("carouselDots");
+
+images.forEach((url, index) =&gt; {
+
+    // create slide
+    const slide = document.createElement("div");
+    slide.className = "carousel-item" + (index === 0 ? " active" : "");
+    slide.innerHTML = `&lt;img src="${url}" class="carousel-img" loading="lazy"&gt;`;
+    slidesContainer.appendChild(slide);
+
+    // create dot
+    const dot = document.createElement("button");
+    dot.setAttribute("type","button");
+    dot.setAttribute("data-bs-target","#shopCarousel");
+    dot.setAttribute("data-bs-slide-to",index);
+    if(index === 0) dot.classList.add("active");
+
+    dotsContainer.appendChild(dot);
+
+});
+
+</script></template>
         <div class="s_embed_code_embedded o_not_editable container"><style>
-.floating-story-btn {
-  position: fixed;
-  bottom: 24px;
-  right: 24px;
-  background-color: #C1812b;      /* adjust to your theme */
-  color: #fff;
-  padding: 14px 22px;
-  border-radius: 999px;        /* fully rounded */
-  font-size: 14px;
-  font-weight: 600;
-  text-decoration: none;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s;
-  z-index: 9999;
+
+/* Remove extra padding from embed section */
+.s_embed_code_embedded.o_not_editable.container-fluid{
+    padding:0 !important;
 }
 
-.floating-story-btn:hover {
-  transform: translateY(-3px);
-  background-color: #a46e25;
-  box-shadow: 0 6px 16px rgba(0,0,0,0.25);
+/* Carousel wrapper */
+.custom-carousel{
+    width:100%;
 }
 
+/* Aspect ratio container */
+.carousel-item{
+    aspect-ratio:15/8;
+    width:100%;
+}
 
-</style><a href="https://auricmills.com/auric-granth" class="floating-story-btn">Download Our Story</a></div>
-    </section><section class="s_embed_code o_colored_level pb0 pt32 text-center" data-snippet="s_embed_code" data-name="Embed Code" style="background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial; background-color: white;">
+/* Image styling */
+.carousel-img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+}
+
+/* Indicators bottom-right */
+.carousel-indicators{
+    justify-content:flex-end;
+    margin-right:20px;
+    margin-left:auto;
+    bottom:10px;
+}
+
+.carousel-indicators [data-bs-target]{
+    width:10px;
+    height:10px;
+    border-radius:50%;
+    background-color: black;
+}
+
+</style><div id="shopCarousel" class="carousel slide custom-carousel" data-bs-interval="8000" data-bs-ride="carousel">
+
+    
+    <div class="carousel-indicators" id="carouselDots"/>
+
+    
+    <div class="carousel-inner" id="carouselSlides"/>
+
+    <button class="carousel-control-prev" type="button" data-bs-target="#shopCarousel" data-bs-slide="prev">
+      
+    </button>
+
+    <button class="carousel-control-next" type="button" data-bs-target="#shopCarousel" data-bs-slide="next">
+       
+    </button>
+
+</div><script>
+
+const images = [
+"https://auricmills.com/web/image/5037-c988d53f/image%20%282%29.webp",
+"https://auricmills.com/web/image/5036-72d93f58/2.webp",
+"https://auricmills.com/web/image/5038-1537a2ae/3.webp"
+];
+
+const slidesContainer = document.getElementById("carouselSlides");
+const dotsContainer = document.getElementById("carouselDots");
+
+images.forEach((url, index) =&gt; {
+
+    // create slide
+    const slide = document.createElement("div");
+    slide.className = "carousel-item" + (index === 0 ? " active" : "");
+    slide.innerHTML = `&lt;img src="${url}" class="carousel-img" loading="lazy"&gt;`;
+    slidesContainer.appendChild(slide);
+
+    // create dot
+    const dot = document.createElement("button");
+    dot.setAttribute("type","button");
+    dot.setAttribute("data-bs-target","#shopCarousel");
+    dot.setAttribute("data-bs-slide-to",index);
+    if(index === 0) dot.classList.add("active");
+
+    dotsContainer.appendChild(dot);
+
+});
+
+</script></div>
+    </section><section class="s_embed_code o_colored_level pb0 pt32 text-center" data-snippet="s_embed_code" data-name="Embed Code" style="background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial; background-color: rgb(249, 250, 251);">
         <template class="s_embed_code_saved"><meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>Shop by Category</title>
@@ -554,23 +818,29 @@
   .category-tabs::-webkit-scrollbar {
     display: none;
   }
-  
+
   @media (min-width: 768px) {
-  .category-tabs {
-    gap: 20px;          /* more space between tabs */
-    margin-bottom: 30px; /* more spacing below */
-  }
+    .category-tabs {
+      gap: 20px;
+      /* more space between tabs */
+      margin-bottom: 30px;
+      /* more spacing below */
+    }
 
-  .category-tab {
-    padding: 10px 16px;  /* larger clickable area */
-    font-size: 14px;     /* bigger text for desktop */
-    min-width: 120px;    /* wider tabs */
-  }
+    .category-tab {
+      padding: 10px 16px;
+      /* larger clickable area */
+      font-size: 14px;
+      /* bigger text for desktop */
+      min-width: 120px;
+      /* wider tabs */
+    }
 
-  .category-tab.active {
-    box-shadow: 4px 8px 8px #0000002e; /* slightly bigger shadow for active tab */
+    .category-tab.active {
+      box-shadow: 4px 8px 8px #0000002e;
+      /* slightly bigger shadow for active tab */
+    }
   }
-}
 
   .category-tab {
     border-radius: 5px;
@@ -793,6 +1063,7 @@
   .strip-nav.left {
     left: 6px;
   }
+
   .strip-nav.right {
     right: 6px;
   }
@@ -846,7 +1117,10 @@
     productEl.innerHTML = "";
 
     products.forEach((p) =&gt; {
-      productEl.innerHTML += `
+        // Check if multiple variants exist
+        const hasMultipleVariants = p.variants &amp;&amp; p.variants.length &gt; 1;
+
+        productEl.innerHTML += `
         &lt;div class="product-card" data-product-template-id="${p.id}"&gt;
           &lt;a href="/shop/${p.slug_value}"&gt;
             &lt;img src="${p.image}"&gt;
@@ -856,9 +1130,7 @@
               &lt;div class="product-title"&gt;
                 &lt;a href="/shop/${p.slug_value}"&gt;${p.title}&lt;/a&gt;
               &lt;/div&gt;
-              &lt;div class="product-price"&gt;₹&lt;span class="price"&gt;${
-                p.variants[0].final_price.toFixed(2)
-              }&lt;/span&gt;&lt;/div&gt;
+              &lt;div class="product-price"&gt;₹&lt;span class="price"&gt;${Math.round(p.variants[0].final_price)}&lt;/span&gt;&lt;/div&gt;
             &lt;/div&gt;
             &lt;div class="product-desc"&gt;${p.short_description || ""}&lt;/div&gt;
             &lt;div class="rating-row"&gt;
@@ -866,24 +1138,17 @@
               &lt;span&gt;(${p.rating_count || 0})&lt;/span&gt;
             &lt;/div&gt;
 
-            &lt;div class="variant-dropdown"&gt;
-              &lt;div class="variant-selected"
+            &lt;div class="variant-dropdown" style="${!hasMultipleVariants ? 'pointer-events: none;' : ''}"&gt;
+              &lt;div class="variant-selected ${!hasMultipleVariants ? 'no-arrow' : ''}"
                    data-product-id="${p.variants[0].product_id}"
                    data-price="${p.variants[0].final_price}"&gt;
                 ${p.variants[0].name}
               &lt;/div&gt;
               &lt;div class="variant-options"&gt;
-                ${p.variants
-                  .map(
-                    (v) =&gt; `
-                  &lt;div class="variant-option"
-                       data-product-id="${v.product_id}"
-                       data-price="${v.final_price}"&gt;
+                ${p.variants.map((v) =&gt; `
+                  &lt;div class="variant-option" data-product-id="${v.product_id}" data-price="${v.final_price}"&gt;
                     ${v.name}
-                  &lt;/div&gt;
-                `
-                  )
-                  .join("")}
+                  &lt;/div&gt;`).join("")}
               &lt;/div&gt;
             &lt;/div&gt;
 
@@ -900,8 +1165,16 @@
       `;
     });
 
+    // Arrow hide karne ke liye dynamic CSS
+    if (!document.getElementById('variant-fix-style')) {
+        const style = document.createElement('style');
+        style.id = 'variant-fix-style';
+        style.innerHTML = '.variant-selected.no-arrow::after { content: "" !important; }';
+        document.head.appendChild(style);
+    }
+
     bindProductEvents();
-  }
+}
 
   const cartState = {};
 
@@ -920,7 +1193,8 @@
       let productId = Number(variantSelected.dataset.productId);
 
       function updatePrice() {
-        priceEl.textContent = (unitPrice * qty).toFixed(2);
+        // priceEl.textContent = (unitPrice * qty).toFixed(2);
+        priceEl.textContent = Math.round(unitPrice * qty);
       }
 
       function updateCartIcon(cartQuantity) {
@@ -976,43 +1250,58 @@
         };
       });
 
-      addBtn.onclick = async () =&gt; {
-        try {
-          const response = await fetch("/shop/cart/add", {
+      // bindProductEvents ke andar sirf addBtn.onclick wala part replace karein:
+addBtn.onclick = async () =&gt; {
+    const originalText = "ADD";
+    const darkBg = "#a86f24"; // Same theme but darker
+    const originalBg = "#d19a45";
+
+    // 1. Disable &amp; Change UI
+    addBtn.disabled = true;
+    addBtn.textContent = "Added!";
+    addBtn.style.backgroundColor = darkBg;
+    addBtn.style.cursor = "not-allowed";
+
+    try {
+        const response = await fetch("/shop/cart/add", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             credentials: "same-origin",
             body: JSON.stringify({
-              params: {
-                product_template_id: Number(card.dataset.productTemplateId),
-                product_id: productId,
-                add_qty: 1,
-              },
+                params: {
+                    product_template_id: Number(card.dataset.productTemplateId),
+                    product_id: productId,
+                    add_qty: 1,
+                },
             }),
-          });
-          if (!response.ok) throw new Error("API failed");
+        });
 
-          await response.json();
+        if (!response.ok) throw new Error("API failed");
+        await response.json();
 
-          // ✅ Update cart state
-          cartState[productId] = 1;
-          //addBtn.classList.add("hidden");
-          //qtyBox.classList.remove("hidden");
-          updatePrice();
-
-          const el = document.querySelector(".my_cart_quantity");
-
-          if (el) {
-            const value = el.innerHTML;
-            console.log("valuessss: ", value);
-            const qty = Number(value);
-            updateCartIcon(qty + 1);
-          }
-        } catch (err) {
-          console.error(err);
-          alert("Failed to add product");
+        // Update cart badge
+        const el = document.querySelector(".my_cart_quantity");
+        if (el) {
+            const currentQty = Number(el.textContent || 0);
+            updateCartIcon(currentQty + 1);
         }
-      };
+
+        // 2. 2 seconds baad reset karna
+        setTimeout(() =&gt; {
+            addBtn.disabled = false;
+            addBtn.textContent = originalText;
+            addBtn.style.backgroundColor = originalBg;
+            addBtn.style.cursor = "pointer";
+        }, 2000);
+
+    } catch (err) {
+        console.error(err);
+        alert("Failed to add product");
+        addBtn.disabled = false;
+        addBtn.textContent = originalText;
+        addBtn.style.backgroundColor = originalBg;
+    }
+};
 
       document.addEventListener("click", (e) =&gt; {
         if (!card.contains(e.target)) variantOptions.style.display = "none";
@@ -1023,9 +1312,8 @@
   function renderStars(r) {
     let out = "";
     for (let i = 1; i &lt;= 5; i++) {
-      out += `&lt;span class="star ${
-        i &lt;= Math.round(r) ? "filled" : ""
-      }"&gt;★&lt;/span&gt;`;
+      out += `&lt;span class="star ${i &lt;= Math.round(r) ? "filled" : ""
+        }"&gt;★&lt;/span&gt;`;
     }
     return out;
   }
@@ -1068,23 +1356,29 @@
   .category-tabs::-webkit-scrollbar {
     display: none;
   }
-  
+
   @media (min-width: 768px) {
-  .category-tabs {
-    gap: 20px;          /* more space between tabs */
-    margin-bottom: 30px; /* more spacing below */
-  }
+    .category-tabs {
+      gap: 20px;
+      /* more space between tabs */
+      margin-bottom: 30px;
+      /* more spacing below */
+    }
 
-  .category-tab {
-    padding: 10px 16px;  /* larger clickable area */
-    font-size: 14px;     /* bigger text for desktop */
-    min-width: 120px;    /* wider tabs */
-  }
+    .category-tab {
+      padding: 10px 16px;
+      /* larger clickable area */
+      font-size: 14px;
+      /* bigger text for desktop */
+      min-width: 120px;
+      /* wider tabs */
+    }
 
-  .category-tab.active {
-    box-shadow: 4px 8px 8px #0000002e; /* slightly bigger shadow for active tab */
+    .category-tab.active {
+      box-shadow: 4px 8px 8px #0000002e;
+      /* slightly bigger shadow for active tab */
+    }
   }
-}
 
   .category-tab {
     border-radius: 5px;
@@ -1307,6 +1601,7 @@
   .strip-nav.left {
     left: 6px;
   }
+
   .strip-nav.right {
     right: 6px;
   }
@@ -1355,7 +1650,10 @@
     productEl.innerHTML = "";
 
     products.forEach((p) =&gt; {
-      productEl.innerHTML += `
+        // Check if multiple variants exist
+        const hasMultipleVariants = p.variants &amp;&amp; p.variants.length &gt; 1;
+
+        productEl.innerHTML += `
         &lt;div class="product-card" data-product-template-id="${p.id}"&gt;
           &lt;a href="/shop/${p.slug_value}"&gt;
             &lt;img src="${p.image}"&gt;
@@ -1365,9 +1663,7 @@
               &lt;div class="product-title"&gt;
                 &lt;a href="/shop/${p.slug_value}"&gt;${p.title}&lt;/a&gt;
               &lt;/div&gt;
-              &lt;div class="product-price"&gt;₹&lt;span class="price"&gt;${
-                p.variants[0].final_price.toFixed(2)
-              }&lt;/span&gt;&lt;/div&gt;
+              &lt;div class="product-price"&gt;₹&lt;span class="price"&gt;${Math.round(p.variants[0].final_price)}&lt;/span&gt;&lt;/div&gt;
             &lt;/div&gt;
             &lt;div class="product-desc"&gt;${p.short_description || ""}&lt;/div&gt;
             &lt;div class="rating-row"&gt;
@@ -1375,24 +1671,17 @@
               &lt;span&gt;(${p.rating_count || 0})&lt;/span&gt;
             &lt;/div&gt;
 
-            &lt;div class="variant-dropdown"&gt;
-              &lt;div class="variant-selected"
+            &lt;div class="variant-dropdown" style="${!hasMultipleVariants ? 'pointer-events: none;' : ''}"&gt;
+              &lt;div class="variant-selected ${!hasMultipleVariants ? 'no-arrow' : ''}"
                    data-product-id="${p.variants[0].product_id}"
                    data-price="${p.variants[0].final_price}"&gt;
                 ${p.variants[0].name}
               &lt;/div&gt;
               &lt;div class="variant-options"&gt;
-                ${p.variants
-                  .map(
-                    (v) =&gt; `
-                  &lt;div class="variant-option"
-                       data-product-id="${v.product_id}"
-                       data-price="${v.final_price}"&gt;
+                ${p.variants.map((v) =&gt; `
+                  &lt;div class="variant-option" data-product-id="${v.product_id}" data-price="${v.final_price}"&gt;
                     ${v.name}
-                  &lt;/div&gt;
-                `
-                  )
-                  .join("")}
+                  &lt;/div&gt;`).join("")}
               &lt;/div&gt;
             &lt;/div&gt;
 
@@ -1409,8 +1698,16 @@
       `;
     });
 
+    // Arrow hide karne ke liye dynamic CSS
+    if (!document.getElementById('variant-fix-style')) {
+        const style = document.createElement('style');
+        style.id = 'variant-fix-style';
+        style.innerHTML = '.variant-selected.no-arrow::after { content: "" !important; }';
+        document.head.appendChild(style);
+    }
+
     bindProductEvents();
-  }
+}
 
   const cartState = {};
 
@@ -1429,7 +1726,8 @@
       let productId = Number(variantSelected.dataset.productId);
 
       function updatePrice() {
-        priceEl.textContent = (unitPrice * qty).toFixed(2);
+        // priceEl.textContent = (unitPrice * qty).toFixed(2);
+        priceEl.textContent = Math.round(unitPrice * qty);
       }
 
       function updateCartIcon(cartQuantity) {
@@ -1485,43 +1783,58 @@
         };
       });
 
-      addBtn.onclick = async () =&gt; {
-        try {
-          const response = await fetch("/shop/cart/add", {
+      // bindProductEvents ke andar sirf addBtn.onclick wala part replace karein:
+addBtn.onclick = async () =&gt; {
+    const originalText = "ADD";
+    const darkBg = "#a86f24"; // Same theme but darker
+    const originalBg = "#d19a45";
+
+    // 1. Disable &amp; Change UI
+    addBtn.disabled = true;
+    addBtn.textContent = "Added!";
+    addBtn.style.backgroundColor = darkBg;
+    addBtn.style.cursor = "not-allowed";
+
+    try {
+        const response = await fetch("/shop/cart/add", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             credentials: "same-origin",
             body: JSON.stringify({
-              params: {
-                product_template_id: Number(card.dataset.productTemplateId),
-                product_id: productId,
-                add_qty: 1,
-              },
+                params: {
+                    product_template_id: Number(card.dataset.productTemplateId),
+                    product_id: productId,
+                    add_qty: 1,
+                },
             }),
-          });
-          if (!response.ok) throw new Error("API failed");
+        });
 
-          await response.json();
+        if (!response.ok) throw new Error("API failed");
+        await response.json();
 
-          // ✅ Update cart state
-          cartState[productId] = 1;
-          //addBtn.classList.add("hidden");
-          //qtyBox.classList.remove("hidden");
-          updatePrice();
-
-          const el = document.querySelector(".my_cart_quantity");
-
-          if (el) {
-            const value = el.innerHTML;
-            console.log("valuessss: ", value);
-            const qty = Number(value);
-            updateCartIcon(qty + 1);
-          }
-        } catch (err) {
-          console.error(err);
-          alert("Failed to add product");
+        // Update cart badge
+        const el = document.querySelector(".my_cart_quantity");
+        if (el) {
+            const currentQty = Number(el.textContent || 0);
+            updateCartIcon(currentQty + 1);
         }
-      };
+
+        // 2. 2 seconds baad reset karna
+        setTimeout(() =&gt; {
+            addBtn.disabled = false;
+            addBtn.textContent = originalText;
+            addBtn.style.backgroundColor = originalBg;
+            addBtn.style.cursor = "pointer";
+        }, 2000);
+
+    } catch (err) {
+        console.error(err);
+        alert("Failed to add product");
+        addBtn.disabled = false;
+        addBtn.textContent = originalText;
+        addBtn.style.backgroundColor = originalBg;
+    }
+};
 
       document.addEventListener("click", (e) =&gt; {
         if (!card.contains(e.target)) variantOptions.style.display = "none";
@@ -1532,9 +1845,8 @@
   function renderStars(r) {
     let out = "";
     for (let i = 1; i &lt;= 5; i++) {
-      out += `&lt;span class="star ${
-        i &lt;= Math.round(r) ? "filled" : ""
-      }"&gt;★&lt;/span&gt;`;
+      out += `&lt;span class="star ${i &lt;= Math.round(r) ? "filled" : ""
+        }"&gt;★&lt;/span&gt;`;
     }
     return out;
   }
@@ -1547,7 +1859,7 @@
     strip.scrollBy({ left: -strip.offsetWidth * 0.7, behavior: "smooth" });
   };
 </script></div>
-    </section><section class="s_embed_code o_colored_level pt0 pb0 text-center" data-snippet="s_embed_code" data-name="Embed Code">
+    </section><section class="s_embed_code o_colored_level pt0 pb0 text-center" data-snippet="s_embed_code" data-name="Embed Code" style="background-color: rgb(249, 250, 251);">
         <template class="s_embed_code_saved"><style>
   /* ===== EXISTING STYLES (UNCHANGED) ===== */
   .cp-wrapper {
@@ -1839,14 +2151,19 @@
     cpProductsEl.innerHTML = "";
 
     products.forEach((p) =&gt; {
-      cpProductsEl.innerHTML += `
+        // Check if multiple variants exist
+        const hasMultipleVariants = p.variants &amp;&amp; p.variants.length &gt; 1;
+
+        cpProductsEl.innerHTML += `
       &lt;div class="cp-card" data-product-template-id="${p.id}"&gt;
-            &lt;a href="/shop/${p.slug_value}"&gt;
+          &lt;a href="/shop/${p.slug_value}"&gt;
         &lt;img src="${p.image}"&gt;&lt;/a&gt;
         &lt;div class="cp-info"&gt;
           &lt;div class="cp-row"&gt;
             &lt;a href="/shop/${p.slug_value}" class="cp-title"&gt;${p.title}&lt;/a&gt;
-            &lt;div class="cp-price"&gt;₹&lt;span class="price"&gt;${p.variants[0].final_price.toFixed(2)}&lt;/span&gt;&lt;/div&gt;
+            &lt;div class="cp-price"&gt;₹&lt;span class="price"&gt;
+                ${Math.round(p.variants[0].final_price)}
+            &lt;/span&gt;&lt;/div&gt;
           &lt;/div&gt;
 
           &lt;div class="cp-desc"&gt;${p.short_description || ""}&lt;/div&gt;
@@ -1856,25 +2173,20 @@
             &lt;span&gt;(${p.rating_count || 0})&lt;/span&gt;
           &lt;/div&gt;
 
-          &lt;div class="cp-variant"&gt;
-            &lt;div class="cp-variant-cpVariantSelectEl"
+          &lt;div class="cp-variant" style="${!hasMultipleVariants ? 'pointer-events: none;' : ''}"&gt;
+            &lt;div class="cp-variant-cpVariantSelectEl ${!hasMultipleVariants ? 'no-arrow' : ''}"
                  data-product-id="${p.variants[0].product_id}"
                  data-price="${p.variants[0].final_price}"&gt;
               ${p.variants[0].name}
             &lt;/div&gt;
 
             &lt;div class="cp-variant-options"&gt;
-              ${p.variants
-                .map(
-                  (v) =&gt; `
+              ${p.variants.map((v) =&gt; `
                 &lt;div class="cp-variant-option"
                      data-product-id="${v.product_id}"
                      data-price="${v.final_price}"&gt;
                   ${v.name}
-                &lt;/div&gt;
-              `
-                )
-                .join("")}
+                &lt;/div&gt;`).join("")}
             &lt;/div&gt;
           &lt;/div&gt;
 
@@ -1884,8 +2196,16 @@
     `;
     });
 
+    // Arrow hide karne ke liye CSS
+    if (!document.getElementById('cp-variant-style')) {
+        const style = document.createElement('style');
+        style.id = 'cp-variant-style';
+        style.innerHTML = '.cp-variant-cpVariantSelectEl.no-arrow::after { content: "" !important; }';
+        document.head.appendChild(style);
+    }
+
     bindCpProductEvents();
-  }
+}
 
   const cpCartState = {};
 
@@ -1907,7 +2227,7 @@
       };
 
       function updateCpPrice() {
-        cpPriceEl.textContent = (unitPrice * qty).toFixed(2);
+        cpPriceEl.textContent = Math.round(unitPrice * qty);
       }
 
       options.querySelectorAll(".cp-variant-option").forEach((opt) =&gt; {
@@ -1918,7 +2238,7 @@
           cpVariantSelectEl.dataset.price = unitPrice;
           cpVariantSelectEl.dataset.productId = currentProductId;
           qty = 1;
-          cpPriceEl.textContent = unitPrice.toFixed(2);
+          cpPriceEl.textContent = Math.round(unitPrice);
           options.style.display = "none";
         };
       });
@@ -1951,41 +2271,57 @@
         });
       }
 
-      cpAddBtnEl.onclick = async () =&gt; {
-        try {
-          const response = await fetch("/shop/cart/add", {
+      // bindCpProductEvents ke andar is function ko replace karein:
+cpAddBtnEl.onclick = async () =&gt; {
+    const originalText = "ADD";
+    const darkBg = "#a86f24"; // Theme ka darker version
+    const originalBg = "#d19a45";
+
+    // Start Animation &amp; Disable
+    cpAddBtnEl.disabled = true;
+    cpAddBtnEl.textContent = "Added!";
+    cpAddBtnEl.style.backgroundColor = darkBg;
+    cpAddBtnEl.style.cursor = "not-allowed";
+
+    try {
+        const response = await fetch("/shop/cart/add", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             credentials: "same-origin",
             body: JSON.stringify({
-              params: {
-                product_template_id: Number(cpCardEl.dataset.productTemplateId),
-                product_id: currentProductId,
-                add_qty: 1,
-              },
+                params: {
+                    product_template_id: Number(cpCardEl.dataset.productTemplateId),
+                    product_id: currentProductId,
+                    add_qty: 1,
+                },
             }),
-          });
+        });
 
-          if (!response.ok) throw new Error("Add to cart failed");
+        if (!response.ok) throw new Error("Add to cart failed");
+        await response.json();
 
-          await response.json();
+        // Cart Icon update
+        const cartQtyEl = document.querySelector(".my_cart_quantity");
+        const currentCartQty = cartQtyEl ? Number(cartQtyEl.textContent || 0) : 0;
+        updateCpCartIcon(currentCartQty + 1);
 
-          cpCartState[currentProductId] = 1;
-          //cpAddBtnEl.classList.add("cp-hidden");
-          //cpQtyBoxEl.classList.remove("cp-hidden");
+        // 2 seconds baad UI reset karna
+        setTimeout(() =&gt; {
+            cpAddBtnEl.disabled = false;
+            cpAddBtnEl.textContent = originalText;
+            cpAddBtnEl.style.backgroundColor = originalBg;
+            cpAddBtnEl.style.cursor = "pointer";
+        }, 2000);
 
-          updateCpPrice();
-
-          const cartQtyEl = document.querySelector(".my_cart_quantity");
-          const currentCartQty = cartQtyEl
-            ? Number(cartQtyEl.textContent || 0)
-            : 0;
-          updateCpCartIcon(currentCartQty + 1);
-        } catch (err) {
-          console.error(err);
-          alert("Failed to add product");
-        }
-      };
+    } catch (err) {
+        console.error(err);
+        alert("Failed to add product");
+        // Reset immediately on error
+        cpAddBtnEl.disabled = false;
+        cpAddBtnEl.textContent = originalText;
+        cpAddBtnEl.style.backgroundColor = originalBg;
+    }
+};
     });
   }
 
@@ -2293,14 +2629,19 @@
     cpProductsEl.innerHTML = "";
 
     products.forEach((p) =&gt; {
-      cpProductsEl.innerHTML += `
+        // Check if multiple variants exist
+        const hasMultipleVariants = p.variants &amp;&amp; p.variants.length &gt; 1;
+
+        cpProductsEl.innerHTML += `
       &lt;div class="cp-card" data-product-template-id="${p.id}"&gt;
-            &lt;a href="/shop/${p.slug_value}"&gt;
+          &lt;a href="/shop/${p.slug_value}"&gt;
         &lt;img src="${p.image}"&gt;&lt;/a&gt;
         &lt;div class="cp-info"&gt;
           &lt;div class="cp-row"&gt;
             &lt;a href="/shop/${p.slug_value}" class="cp-title"&gt;${p.title}&lt;/a&gt;
-            &lt;div class="cp-price"&gt;₹&lt;span class="price"&gt;${p.variants[0].final_price.toFixed(2)}&lt;/span&gt;&lt;/div&gt;
+            &lt;div class="cp-price"&gt;₹&lt;span class="price"&gt;
+                ${Math.round(p.variants[0].final_price)}
+            &lt;/span&gt;&lt;/div&gt;
           &lt;/div&gt;
 
           &lt;div class="cp-desc"&gt;${p.short_description || ""}&lt;/div&gt;
@@ -2310,25 +2651,20 @@
             &lt;span&gt;(${p.rating_count || 0})&lt;/span&gt;
           &lt;/div&gt;
 
-          &lt;div class="cp-variant"&gt;
-            &lt;div class="cp-variant-cpVariantSelectEl"
+          &lt;div class="cp-variant" style="${!hasMultipleVariants ? 'pointer-events: none;' : ''}"&gt;
+            &lt;div class="cp-variant-cpVariantSelectEl ${!hasMultipleVariants ? 'no-arrow' : ''}"
                  data-product-id="${p.variants[0].product_id}"
                  data-price="${p.variants[0].final_price}"&gt;
               ${p.variants[0].name}
             &lt;/div&gt;
 
             &lt;div class="cp-variant-options"&gt;
-              ${p.variants
-                .map(
-                  (v) =&gt; `
+              ${p.variants.map((v) =&gt; `
                 &lt;div class="cp-variant-option"
                      data-product-id="${v.product_id}"
                      data-price="${v.final_price}"&gt;
                   ${v.name}
-                &lt;/div&gt;
-              `
-                )
-                .join("")}
+                &lt;/div&gt;`).join("")}
             &lt;/div&gt;
           &lt;/div&gt;
 
@@ -2338,8 +2674,16 @@
     `;
     });
 
+    // Arrow hide karne ke liye CSS
+    if (!document.getElementById('cp-variant-style')) {
+        const style = document.createElement('style');
+        style.id = 'cp-variant-style';
+        style.innerHTML = '.cp-variant-cpVariantSelectEl.no-arrow::after { content: "" !important; }';
+        document.head.appendChild(style);
+    }
+
     bindCpProductEvents();
-  }
+}
 
   const cpCartState = {};
 
@@ -2361,7 +2705,7 @@
       };
 
       function updateCpPrice() {
-        cpPriceEl.textContent = (unitPrice * qty).toFixed(2);
+        cpPriceEl.textContent = Math.round(unitPrice * qty);
       }
 
       options.querySelectorAll(".cp-variant-option").forEach((opt) =&gt; {
@@ -2372,7 +2716,7 @@
           cpVariantSelectEl.dataset.price = unitPrice;
           cpVariantSelectEl.dataset.productId = currentProductId;
           qty = 1;
-          cpPriceEl.textContent = unitPrice.toFixed(2);
+          cpPriceEl.textContent = Math.round(unitPrice);
           options.style.display = "none";
         };
       });
@@ -2405,41 +2749,57 @@
         });
       }
 
-      cpAddBtnEl.onclick = async () =&gt; {
-        try {
-          const response = await fetch("/shop/cart/add", {
+      // bindCpProductEvents ke andar is function ko replace karein:
+cpAddBtnEl.onclick = async () =&gt; {
+    const originalText = "ADD";
+    const darkBg = "#a86f24"; // Theme ka darker version
+    const originalBg = "#d19a45";
+
+    // Start Animation &amp; Disable
+    cpAddBtnEl.disabled = true;
+    cpAddBtnEl.textContent = "Added!";
+    cpAddBtnEl.style.backgroundColor = darkBg;
+    cpAddBtnEl.style.cursor = "not-allowed";
+
+    try {
+        const response = await fetch("/shop/cart/add", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             credentials: "same-origin",
             body: JSON.stringify({
-              params: {
-                product_template_id: Number(cpCardEl.dataset.productTemplateId),
-                product_id: currentProductId,
-                add_qty: 1,
-              },
+                params: {
+                    product_template_id: Number(cpCardEl.dataset.productTemplateId),
+                    product_id: currentProductId,
+                    add_qty: 1,
+                },
             }),
-          });
+        });
 
-          if (!response.ok) throw new Error("Add to cart failed");
+        if (!response.ok) throw new Error("Add to cart failed");
+        await response.json();
 
-          await response.json();
+        // Cart Icon update
+        const cartQtyEl = document.querySelector(".my_cart_quantity");
+        const currentCartQty = cartQtyEl ? Number(cartQtyEl.textContent || 0) : 0;
+        updateCpCartIcon(currentCartQty + 1);
 
-          cpCartState[currentProductId] = 1;
-          //cpAddBtnEl.classList.add("cp-hidden");
-          //cpQtyBoxEl.classList.remove("cp-hidden");
+        // 2 seconds baad UI reset karna
+        setTimeout(() =&gt; {
+            cpAddBtnEl.disabled = false;
+            cpAddBtnEl.textContent = originalText;
+            cpAddBtnEl.style.backgroundColor = originalBg;
+            cpAddBtnEl.style.cursor = "pointer";
+        }, 2000);
 
-          updateCpPrice();
-
-          const cartQtyEl = document.querySelector(".my_cart_quantity");
-          const currentCartQty = cartQtyEl
-            ? Number(cartQtyEl.textContent || 0)
-            : 0;
-          updateCpCartIcon(currentCartQty + 1);
-        } catch (err) {
-          console.error(err);
-          alert("Failed to add product");
-        }
-      };
+    } catch (err) {
+        console.error(err);
+        alert("Failed to add product");
+        // Reset immediately on error
+        cpAddBtnEl.disabled = false;
+        cpAddBtnEl.textContent = originalText;
+        cpAddBtnEl.style.backgroundColor = originalBg;
+    }
+};
     });
   }
 
@@ -2462,8 +2822,828 @@
     cpstrip.scrollBy({ left: -strip.offsetWidth * 0.7, behavior: "smooth" });
   };
 </script></div>
+    </section><section class="s_embed_code pt16 pb16 o_colored_level text-center" data-snippet="s_embed_code" data-name="Embed Code" style="background-color: rgb(249, 250, 251);">
+        <template class="s_embed_code_saved"><style>
+  /* Wrapper for safety */
+  #cit-main-wrapper {
+    width: 100%;
+    overflow-x: hidden;
+  }
+   .container {
+    max-width: 1100px;
+    margin: auto;
+    box-sizing: border-box;
+  }
+ .title {
+    text-align: center;
+    font-size: 32px;
+    font-weight: bolder;
+    margin-top: 0;
+    margin-bottom: 12px;
+  }.brand-text {
+    text-align: center;
+    font-size: 16px;
+    color: #6b7280;
+    line-height: 1.6;
+  }
+
+  
+  
+   /* 1. TABLET FIX (Between 601px and 1024px) */
+  @media (min-width: 601px) and (max-width: 1024px) {
+    .container {
+      padding: 0 20px 15px !important; /* Force side gaps on Tablets */
+    }
+    
+    }
+    
+    @media (max-width: 600px) {
+    .container {
+      padding: 0 10px 10px !important; /* Side gap for small screens */
+    }.title {
+      font-size: 22px;
+      padding: 0 10px;
+    }.brand-text {
+      font-size: 14px;
+      padding: 0 15px;
+    }
+    }
+    
+    .title {
+    text-align: center;
+    font-size: 32px;
+    font-weight: bolder;
+    margin-top: 0;
+    margin-bottom: 12px;
+  }
+    
+    
+    </style>
+  <div id="cit-main-wrapper">
+  <div class="container">
+    <div class="title">Pranic Healing Session</div>
+
+    <div class="brand-text">
+     We hosted a Pranic Healing Session that created a calm and positive atmosphere for everyone. After the session, we introduced Auric Mills and invited guests for a high tea, where a variety of dishes made using our flour were served. Everyone really enjoyed the food and shared their feedback on the taste and quality.
+    </div>
+
+    
+
+    
+
+
+  </div>
+</div></template>
+        <div class="s_embed_code_embedded container o_not_editable"><style>
+  /* Wrapper for safety */
+  #cit-main-wrapper {
+    width: 100%;
+    overflow-x: hidden;
+  }
+   .container {
+    max-width: 1100px;
+    margin: auto;
+    box-sizing: border-box;
+  }
+ .title {
+    text-align: center;
+    font-size: 32px;
+    font-weight: bolder;
+    margin-top: 0;
+    margin-bottom: 12px;
+  }.brand-text {
+    text-align: center;
+    font-size: 16px;
+    color: #6b7280;
+    line-height: 1.6;
+  }
+
+  
+  
+   /* 1. TABLET FIX (Between 601px and 1024px) */
+  @media (min-width: 601px) and (max-width: 1024px) {
+    .container {
+      padding: 0 20px 15px !important; /* Force side gaps on Tablets */
+    }
+    
+    }
+    
+    @media (max-width: 600px) {
+    .container {
+      padding: 0 10px 10px !important; /* Side gap for small screens */
+    }.title {
+      font-size: 22px;
+      padding: 0 10px;
+    }.brand-text {
+      font-size: 14px;
+      padding: 0 15px;
+    }
+    }
+    
+    .title {
+    text-align: center;
+    font-size: 32px;
+    font-weight: bolder;
+    margin-top: 0;
+    margin-bottom: 12px;
+  }
+    
+    
+    </style><div id="cit-main-wrapper">
+  <div class="container">
+    <div class="title">Pranic Healing Session</div>
+
+    <div class="brand-text">
+     We hosted a Pranic Healing Session that created a calm and positive atmosphere for everyone. After the session, we introduced Auric Mills and invited guests for a high tea, where a variety of dishes made using our flour were served. Everyone really enjoyed the food and shared their feedback on the taste and quality.
+    </div>
+
+    
+
+    
+
+
+  </div>
+</div></div>
+    </section><section class="s_embed_code pt16 o_colored_level pb40 text-center" data-snippet="s_embed_code" data-name="Embed Code" style="background-color: rgb(249, 250, 251);">
+        <template class="s_embed_code_saved"><style>
+.video-gridd {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 260px));
+  justify-content: center;
+  gap: 20px;
+}
+
+@media (max-width: 767px) {
+  .video-gridd {
+    grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+    gap: 20px;
+    padding: 0 15px;
+  }
+}
+
+.video-cardd {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  overflow: hidden;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.video-cardd video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.video-cardd:hover video {
+  transform: scale(1.1);
+}
+
+.sound-labell {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  color: white;
+  font-size: 12px;
+  background: rgba(0, 0, 0, 0.6);
+  padding: 4px 8px;
+  border-radius: 4px;
+  pointer-events: none;
+  opacity: 0;
+  transition: 0.3s;
+}
+
+.video-cardd:hover .sound-labell {
+  opacity: 1;
+}
+</style>
+
+<div class="video-gridd" id="videoGridd"/>
+
+<script>
+(function () {
+  const videoUrlss = [
+    "custom_website/static/src/video/pranic_healing_1.mp4",
+    "custom_website/static/src/video/pranic_healing_2.mp4",
+    "custom_website/static/src/video/pranic_healing_3.mp4",
+  ];
+
+  const gridd = document.getElementById("videoGridd");
+
+  let currentPlaying = null;
+  let currentWithAudio = null;
+
+  videoUrlss.forEach((url) =&gt; {
+    const cardd = document.createElement("div");
+    cardd.className = "video-cardd";
+
+    const videoo = document.createElement("video");
+    videoo.src = url;
+    videoo.muted = true;
+    videoo.setAttribute("muted", "");      
+    videoo.setAttribute("playsinline", "");
+    videoo.setAttribute("autoplay", "");
+    videoo.loop = true;
+    videoo.preload = "auto";
+    
+    videoo.play().then(() =&gt; {
+        videoo.pause(); 
+    }).catch(err =&gt; {
+        console.log("Autoplay prevented, but frame should still show.");
+    });
+
+    const labell = document.createElement("div");
+    labell.className = "sound-labell";
+    labell.innerText = "Click for sound";
+
+    cardd.addEventListener("mouseenter", () =&gt; {
+      if (currentPlaying &amp;&amp; currentPlaying !== videoo) {
+        currentPlaying.pause();
+        currentPlaying.currentTime = 0;
+      }
+
+      videoo.muted = true;
+      videoo.play();
+      currentPlaying = videoo;
+    });
+
+    cardd.addEventListener("mouseleave", () =&gt; {
+      if (videoo !== currentWithAudio) {
+        videoo.pause();
+        videoo.currentTime = 0;
+      }
+    });
+
+    cardd.addEventListener("click", () =&gt; {
+      if (currentWithAudio &amp;&amp; currentWithAudio !== videoo) {
+        currentWithAudio.muted = true;
+        currentWithAudio.pause();
+        currentWithAudio.currentTime = 0;
+      }
+
+      if (currentWithAudio === videoo) {
+        videoo.muted = true;
+        currentWithAudio = null;
+        return;
+      }
+
+      videoo.muted = false;
+      videoo.play();
+      currentWithAudio = videoo;
+    });
+
+    cardd.appendChild(videoo);
+    cardd.appendChild(labell);
+    gridd.appendChild(cardd);
+  });
+})();
+</script></template>
+        <div class="s_embed_code_embedded o_not_editable container"><style>
+.video-gridd {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 260px));
+  justify-content: center;
+  gap: 20px;
+}
+
+@media (max-width: 767px) {
+  .video-gridd {
+    grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+    gap: 20px;
+    padding: 0 15px;
+  }
+}
+
+.video-cardd {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  overflow: hidden;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.video-cardd video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.video-cardd:hover video {
+  transform: scale(1.1);
+}
+
+.sound-labell {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  color: white;
+  font-size: 12px;
+  background: rgba(0, 0, 0, 0.6);
+  padding: 4px 8px;
+  border-radius: 4px;
+  pointer-events: none;
+  opacity: 0;
+  transition: 0.3s;
+}
+
+.video-cardd:hover .sound-labell {
+  opacity: 1;
+}
+</style><div class="video-gridd" id="videoGridd"/><script>
+(function () {
+  const videoUrlss = [
+    "custom_website/static/src/video/pranic_healing_1.mp4",
+    "custom_website/static/src/video/pranic_healing_2.mp4",
+    "custom_website/static/src/video/pranic_healing_3.mp4",
+  ];
+
+  const gridd = document.getElementById("videoGridd");
+
+  let currentPlaying = null;
+  let currentWithAudio = null;
+
+  videoUrlss.forEach((url) =&gt; {
+    const cardd = document.createElement("div");
+    cardd.className = "video-cardd";
+
+    const videoo = document.createElement("video");
+    videoo.src = url;
+    videoo.muted = true;
+    videoo.setAttribute("muted", "");      
+    videoo.setAttribute("playsinline", "");
+    videoo.setAttribute("autoplay", "");
+    videoo.loop = true;
+    videoo.preload = "auto";
+    
+    videoo.play().then(() =&gt; {
+        videoo.pause(); 
+    }).catch(err =&gt; {
+        console.log("Autoplay prevented, but frame should still show.");
+    });
+
+    const labell = document.createElement("div");
+    labell.className = "sound-labell";
+    labell.innerText = "Click for sound";
+
+    cardd.addEventListener("mouseenter", () =&gt; {
+      if (currentPlaying &amp;&amp; currentPlaying !== videoo) {
+        currentPlaying.pause();
+        currentPlaying.currentTime = 0;
+      }
+
+      videoo.muted = true;
+      videoo.play();
+      currentPlaying = videoo;
+    });
+
+    cardd.addEventListener("mouseleave", () =&gt; {
+      if (videoo !== currentWithAudio) {
+        videoo.pause();
+        videoo.currentTime = 0;
+      }
+    });
+
+    cardd.addEventListener("click", () =&gt; {
+      if (currentWithAudio &amp;&amp; currentWithAudio !== videoo) {
+        currentWithAudio.muted = true;
+        currentWithAudio.pause();
+        currentWithAudio.currentTime = 0;
+      }
+
+      if (currentWithAudio === videoo) {
+        videoo.muted = true;
+        currentWithAudio = null;
+        return;
+      }
+
+      videoo.muted = false;
+      videoo.play();
+      currentWithAudio = videoo;
+    });
+
+    cardd.appendChild(videoo);
+    cardd.appendChild(labell);
+    gridd.appendChild(cardd);
+  });
+})();
+</script></div>
+    </section><section class="s_embed_code pt16 pb16 o_colored_level text-center" data-snippet="s_embed_code" data-name="Embed Code" style="background-color: rgb(249, 250, 251);">
+        <template class="s_embed_code_saved"><style>
+  /* Wrapper for safety */
+  #cit-main-wrapper {
+    width: 100%;
+    overflow-x: hidden;
+  }
+   .container {
+    max-width: 1100px;
+    margin: auto;
+    box-sizing: border-box;
+  }
+ .title {
+    text-align: center;
+    font-size: 32px;
+    font-weight: bolder;
+    margin-top: 0;
+    margin-bottom: 12px;
+  }.brand-text {
+    text-align: center;
+    font-size: 16px;
+    color: #6b7280;
+    line-height: 1.6;
+  }
+
+  
+  
+   /* 1. TABLET FIX (Between 601px and 1024px) */
+  @media (min-width: 601px) and (max-width: 1024px) {
+    .container {
+      padding: 0 20px 15px !important; /* Force side gaps on Tablets */
+    }
+    
+    }
+    
+    @media (max-width: 600px) {
+    .container {
+      padding: 0 10px 10px !important; /* Side gap for small screens */
+    }.title {
+      font-size: 22px;
+      padding: 0 10px;
+    }.brand-text {
+      font-size: 14px;
+      padding: 0 15px;
+    }
+    }
+    
+    .title {
+    text-align: center;
+    font-size: 32px;
+    font-weight: bolder;
+    margin-top: 0;
+    margin-bottom: 12px;
+  }
+    
+    
+    </style>
+  <div id="cit-main-wrapper">
+  <div class="container">
+    <div class="title">JLF (Jaipur Literature Festival)</div>
+
+    <div class="brand-text">
+     At Jaipur Literature Festival 2026, many visitors stopped by our stall to see how our flour is made. They also tasted freshly prepared rotis made using Auric Mills flour and truly enjoyed the taste. It reminded many of how their dadi and nani used to prepare flour at home, making the experience both healthy and nostalgic.
+    </div>
+
+    
+
+    
+
+
+  </div>
+</div></template>
+        <div class="s_embed_code_embedded container o_not_editable"><style>
+  /* Wrapper for safety */
+  #cit-main-wrapper {
+    width: 100%;
+    overflow-x: hidden;
+  }
+   .container {
+    max-width: 1100px;
+    margin: auto;
+    box-sizing: border-box;
+  }
+ .title {
+    text-align: center;
+    font-size: 32px;
+    font-weight: bolder;
+    margin-top: 0;
+    margin-bottom: 12px;
+  }.brand-text {
+    text-align: center;
+    font-size: 16px;
+    color: #6b7280;
+    line-height: 1.6;
+  }
+
+  
+  
+   /* 1. TABLET FIX (Between 601px and 1024px) */
+  @media (min-width: 601px) and (max-width: 1024px) {
+    .container {
+      padding: 0 20px 15px !important; /* Force side gaps on Tablets */
+    }
+    
+    }
+    
+    @media (max-width: 600px) {
+    .container {
+      padding: 0 10px 10px !important; /* Side gap for small screens */
+    }.title {
+      font-size: 22px;
+      padding: 0 10px;
+    }.brand-text {
+      font-size: 14px;
+      padding: 0 15px;
+    }
+    }
+    
+    .title {
+    text-align: center;
+    font-size: 32px;
+    font-weight: bolder;
+    margin-top: 0;
+    margin-bottom: 12px;
+  }
+    
+    
+    </style><div id="cit-main-wrapper">
+  <div class="container">
+    <div class="title">JLF (Jaipur Literature Festival)</div>
+
+    <div class="brand-text">
+     At Jaipur Literature Festival 2026, many visitors stopped by our stall to see how our flour is made. They also tasted freshly prepared rotis made using Auric Mills flour and truly enjoyed the taste. It reminded many of how their dadi and nani used to prepare flour at home, making the experience both healthy and nostalgic.
+    </div>
+
+    
+
+    
+
+
+  </div>
+</div></div>
+    </section><section class="s_embed_code pt16 o_colored_level pb40 text-center" data-snippet="s_embed_code" data-name="Embed Code" style="background-color: rgb(249, 250, 251);">
+        <template class="s_embed_code_saved"><style>
+.video-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 260px));
+  justify-content: center;
+  gap: 20px;
+}
+
+@media (max-width: 767px) {
+  .video-grid {
+    grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+    gap: 20px;
+    padding: 0 15px; 
+  }
+}
+
+.video-card {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  overflow: hidden;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.video-card video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.video-card:hover video {
+  transform: scale(1.1);
+}
+
+.sound-label {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  color: white;
+  font-size: 12px;
+  background: rgba(0, 0, 0, 0.6);
+  padding: 4px 8px;
+  border-radius: 4px;
+  pointer-events: none;
+  opacity: 0;
+  transition: 0.3s;
+}
+
+.video-card:hover .sound-label {
+  opacity: 1;
+}
+</style>
+
+<div class="video-grid" id="videoGrid"/>
+
+<script>
+(function () {
+  const videoUrls = [
+    "custom_website/static/src/video/video1.mp4",
+    "custom_website/static/src/video/video2.mp4",
+    "custom_website/static/src/video/video3.mp4",
+    "custom_website/static/src/video/video4.mp4",
+  ];
+
+  const grid = document.getElementById("videoGrid");
+
+  let currentPlaying = null;
+  let currentWithAudio = null;
+
+  videoUrls.forEach((url) =&gt; {
+    const card = document.createElement("div");
+    card.className = "video-card";
+
+    const video = document.createElement("video");
+    video.src = url;
+    video.setAttribute("muted", "");      
+    video.setAttribute("playsinline", "");
+    video.setAttribute("autoplay", "");
+    video.muted = true;
+    video.loop = true;
+    video.preload = "auto";
+    
+     video.play().then(() =&gt; {
+        video.pause(); 
+    }).catch(err =&gt; {
+        console.log("Autoplay prevented, but frame should still show.");
+    });
+
+    const label = document.createElement("div");
+    label.className = "sound-label";
+    label.innerText = "Click for sound";
+
+    card.addEventListener("mouseenter", () =&gt; {
+      if (currentPlaying &amp;&amp; currentPlaying !== video) {
+        currentPlaying.pause();
+        currentPlaying.currentTime = 0;
+      }
+
+      video.muted = true;
+      video.play();
+      currentPlaying = video;
+    });
+
+    card.addEventListener("mouseleave", () =&gt; {
+      if (video !== currentWithAudio) {
+        video.pause();
+        video.currentTime = 0;
+      }
+    });
+
+    card.addEventListener("click", () =&gt; {
+      if (currentWithAudio &amp;&amp; currentWithAudio !== video) {
+        currentWithAudio.muted = true;
+        currentWithAudio.pause();
+        currentWithAudio.currentTime = 0;
+      }
+
+      if (currentWithAudio === video) {
+        video.muted = true;
+        currentWithAudio = null;
+        return;
+      }
+
+      video.muted = false;
+      video.play();
+      currentWithAudio = video;
+    });
+
+    card.appendChild(video);
+    card.appendChild(label);
+    grid.appendChild(card);
+  });
+})();
+</script></template>
+        <div class="s_embed_code_embedded o_not_editable container"><style>
+.video-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 260px));
+  justify-content: center;
+  gap: 20px;
+}
+
+@media (max-width: 767px) {
+  .video-grid {
+    grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+    gap: 20px;
+    padding: 0 15px; 
+  }
+}
+
+.video-card {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  overflow: hidden;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.video-card video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.video-card:hover video {
+  transform: scale(1.1);
+}
+
+.sound-label {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  color: white;
+  font-size: 12px;
+  background: rgba(0, 0, 0, 0.6);
+  padding: 4px 8px;
+  border-radius: 4px;
+  pointer-events: none;
+  opacity: 0;
+  transition: 0.3s;
+}
+
+.video-card:hover .sound-label {
+  opacity: 1;
+}
+</style><div class="video-grid" id="videoGrid"/><script>
+(function () {
+  const videoUrls = [
+    "custom_website/static/src/video/video1.mp4",
+    "custom_website/static/src/video/video2.mp4",
+    "custom_website/static/src/video/video3.mp4",
+    "custom_website/static/src/video/video4.mp4",
+  ];
+
+  const grid = document.getElementById("videoGrid");
+
+  let currentPlaying = null;
+  let currentWithAudio = null;
+
+  videoUrls.forEach((url) =&gt; {
+    const card = document.createElement("div");
+    card.className = "video-card";
+
+    const video = document.createElement("video");
+    video.src = url;
+    video.setAttribute("muted", "");      
+    video.setAttribute("playsinline", "");
+    video.setAttribute("autoplay", "");
+    video.muted = true;
+    video.loop = true;
+    video.preload = "auto";
+    
+     video.play().then(() =&gt; {
+        video.pause(); 
+    }).catch(err =&gt; {
+        console.log("Autoplay prevented, but frame should still show.");
+    });
+
+    const label = document.createElement("div");
+    label.className = "sound-label";
+    label.innerText = "Click for sound";
+
+    card.addEventListener("mouseenter", () =&gt; {
+      if (currentPlaying &amp;&amp; currentPlaying !== video) {
+        currentPlaying.pause();
+        currentPlaying.currentTime = 0;
+      }
+
+      video.muted = true;
+      video.play();
+      currentPlaying = video;
+    });
+
+    card.addEventListener("mouseleave", () =&gt; {
+      if (video !== currentWithAudio) {
+        video.pause();
+        video.currentTime = 0;
+      }
+    });
+
+    card.addEventListener("click", () =&gt; {
+      if (currentWithAudio &amp;&amp; currentWithAudio !== video) {
+        currentWithAudio.muted = true;
+        currentWithAudio.pause();
+        currentWithAudio.currentTime = 0;
+      }
+
+      if (currentWithAudio === video) {
+        video.muted = true;
+        currentWithAudio = null;
+        return;
+      }
+
+      video.muted = false;
+      video.play();
+      currentWithAudio = video;
+    });
+
+    card.appendChild(video);
+    card.appendChild(label);
+    grid.appendChild(card);
+  });
+})();
+</script></div>
     </section><section class="s_carousel_intro_wrapper p-0 d-lg-none o_snippet_desktop_invisible" data-snippet="s_carousel_intro" data-name="Carousel Intro" data-invisible="1">
-        <div class="s_carousel_intro s_carousel_default carousel slide carousel-dark o_colored_level pointer-event" data-bs-ride="true" data-bs-interval="10000" id="myCarousel1768214614630">
+        <div class="s_carousel_intro s_carousel_default carousel slide carousel-dark o_colored_level pointer-event" data-bs-ride="true" data-bs-interval="10000" id="myCarousel1768214614630" style="background-color: rgb(249, 250, 251);">
             
             <div class="carousel-inner">
                 
@@ -2473,7 +3653,7 @@
                             
                             
                             <div class="o_grid_item o_grid_item_image g-height-4 g-col-lg-6 col-lg-6 o_colored_level" style="z-index: 3; grid-area: 5 / 7 / 9 / 13;" data-name="Block">
-                                <img src="/web/image/2583-2d0432eb/1000141568.webp" alt="" data-attachment-id="2582" class="img img-fluid o_we_custom_image" style="width: 100% !important;" data-format-mimetype="image/webp" data-original-id="2582" data-original-src="/web/image/2582-caf99cb3/1000141568.jpeg" data-mimetype-before-conversion="image/jpeg" data-resize-width="690" data-mimetype="image/webp" loading="lazy"/>
+                                <img src="/web/image/2583-2d0432eb/1000141568.webp" alt="" data-attachment-id="2582" class="img img-fluid o_we_custom_image" style="width: 100% !important;" data-format-mimetype="image/webp" data-original-id="2582" data-original-src="/web/image/2582-caf99cb3/1000141568.jpeg" data-mimetype-before-conversion="image/jpeg" data-resize-width="690" data-mimetype="image/webp"/>
                             </div>
                         </div>
                     </div>
@@ -2505,530 +3685,12 @@
                 </div>
             </div>
         </div>
-    </section><section class="s_embed_code o_colored_level pt0 pb0 text-center" data-snippet="s_embed_code" data-name="Embed Code">
-        <template class="s_embed_code_saved"><style>
-  .auric-vc2 * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-  }
-
-  .auric-vc2-section {
-    text-align: center;
-    padding: 4px 16px;
-  }
-
-  .auric-vc2-title {
-    font-size: clamp(22px, 3vw, 36px);
-    margin-bottom: 8px;
-  }
-
-  .auric-vc2-desc {
-    max-width: 720px;
-    margin: 0 auto 24px;
-    font-size: clamp(14px, 2vw, 18px);
-    color: #555;
-  }
-
-  .auric-vc2-carousel {
-    position: relative;
-    width: 100%;
-    overflow: hidden;
-  }
-
-  .auric-vc2-slides {
-    display: flex;
-    transition: transform 0.6s ease;
-  }
-
-  .auric-vc2-slide {
-    min-width: 100%;
-    display: flex;
-    justify-content: center;
-  }
-
-  .auric-vc2-wrapper {
-    position: relative;
-    width: 100%;
-    max-width: 1200px;
-    height: 70vh;
-    overflow: hidden;
-    background: black;
-  }
-
-  .auric-vc2-bg {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    filter: blur(30px) brightness(0.6);
-    transform: scale(1.2);
-    z-index: 1;
-  }
-
-  .auric-vc2-main {
-    position: relative;
-    z-index: 2;
-    height: 100%;
-    width: auto;
-    max-width: 100%;
-    object-fit: contain;
-    margin: auto;
-    display: block;
-  }
-
-  .auric-vc2-controls {
-    display: flex;
-    justify-content: space-between;
-    max-width: 1200px;
-    margin: 12px auto 0;
-    padding: 0 12px;
-  }
-
-  .auric-vc2-btn {
-    background: rgba(0, 0, 0, 0.45);
-    color: white;
-    border: none;
-    border-radius: 999px;
-    padding: 10px 18px;
-    cursor: pointer;
-    font-size: 15px;
-    backdrop-filter: blur(6px);
-  }
-
-  .auric-vc2-btn:hover {
-    background: rgba(0, 0, 0, 0.7);
-  }
-
-  @media (max-width: 768px) {
-    .auric-vc2-wrapper {
-      aspect-ratio: 16 / 9;
-      height: auto;
-    }
-
-    .auric-vc2-main {
-      width: 100%;
-      height: 100%;
-    }
-  }
-</style>
-
-<div class="auric-vc2 auric-vc2-section">
-  <h2 class="auric-vc2-title">Real Experiences, Real Words</h2>
-  <p class="auric-vc2-desc">Honest thoughts and genuine reactions from real people.</p>
-
-  <div class="auric-vc2-carousel" id="auricVc2Carousel">
-    <div class="auric-vc2-slides" id="auricVc2Slides">
-
-      <div class="auric-vc2-slide">
-        <div class="auric-vc2-wrapper">
-          <video class="auric-vc2-bg" muted="" autoplay="" loop="" playsinline="">
-            <source src="/custom_website/static/src/video/video1.mp4" type="video/mp4">
-          </source></video>
-          <video class="auric-vc2-main" loop="" playsinline="" preload="metadata">
-            <source src="/custom_website/static/src/video/video1.mp4" type="video/mp4">
-          </source></video>
-        </div>
-      </div>
-
-      <div class="auric-vc2-slide">
-        <div class="auric-vc2-wrapper">
-          <video class="auric-vc2-bg" muted="" autoplay="" loop="" playsinline="">
-            <source src="/custom_website/static/src/video/video2.mp4" type="video/mp4">
-          </source></video>
-          <video class="auric-vc2-main" loop="" playsinline="" preload="metadata">
-            <source src="/custom_website/static/src/video/video2.mp4" type="video/mp4">
-          </source></video>
-        </div>
-      </div>
-
-      <div class="auric-vc2-slide">
-        <div class="auric-vc2-wrapper">
-          <video class="auric-vc2-bg" muted="" autoplay="" loop="" playsinline="">
-            <source src="/custom_website/static/src/video/video3.mp4" type="video/mp4">
-          </source></video>
-          <video class="auric-vc2-main" loop="" playsinline="" preload="metadata">
-            <source src="/custom_website/static/src/video/video3.mp4" type="video/mp4">
-          </source></video>
-        </div>
-      </div>
-
-      <div class="auric-vc2-slide">
-        <div class="auric-vc2-wrapper">
-          <video class="auric-vc2-bg" muted="" autoplay="" loop="" playsinline="">
-            <source src="/custom_website/static/src/video/video4.mp4" type="video/mp4">
-          </source></video>
-          <video class="auric-vc2-main" loop="" playsinline="" preload="metadata">
-            <source src="/custom_website/static/src/video/video4.mp4" type="video/mp4">
-          </source></video>
-        </div>
-      </div>
-
-    </div>
-  </div>
-
-  <div class="auric-vc2-controls">
-    <button class="auric-vc2-btn" id="auricVc2Prev">◀ Prev</button>
-    <button class="auric-vc2-btn" id="auricVc2Next">Next ▶</button>
-  </div>
-</div>
-
-<script>
-(function () {
-  const carousel = document.getElementById("auricVc2Carousel");
-  const slidesWrap = document.getElementById("auricVc2Slides");
-  const slides = slidesWrap.querySelectorAll(".auric-vc2-slide");
-  const nextBtn = document.getElementById("auricVc2Next");
-  const prevBtn = document.getElementById("auricVc2Prev");
-
-  let index = 0;
-  let timer = null;
-  let audioUnlocked = false;
-  const INTERVAL = 15000;
-
-  function show(i) {
-    slidesWrap.style.transform = `translateX(-${i * 100}%)`;
-  }
-
-  function play() {
-    const v = slides[index].querySelector(".auric-vc2-main");
-    if (!audioUnlocked) v.muted = true;
-    v.play().catch(() =&gt; {});
-  }
-
-  function pauseOthers() {
-    slides.forEach((s, i) =&gt; {
-      const v = s.querySelector(".auric-vc2-main");
-      if (i !== index) {
-        v.pause();
-        v.currentTime = 0;
-      }
-    });
-  }
-
-  function next() {
-    index = (index + 1) % slides.length;
-    show(index);
-    pauseOthers();
-    play();
-  }
-
-  function prev() {
-    index = (index - 1 + slides.length) % slides.length;
-    show(index);
-    pauseOthers();
-    play();
-  }
-
-  function start() {
-    if (!timer) timer = setInterval(next, INTERVAL);
-  }
-
-  function stop() {
-    clearInterval(timer);
-    timer = null;
-  }
-
-  function unlockAudio() {
-    if (audioUnlocked) return;
-    audioUnlocked = true;
-    slides.forEach(s =&gt; s.querySelector(".auric-vc2-main").muted = false);
-    play();
-  }
-
-  carousel.addEventListener("click", unlockAudio);
-  carousel.addEventListener("touchstart", unlockAudio);
-  carousel.addEventListener("mouseenter", () =&gt; { unlockAudio(); stop(); });
-  carousel.addEventListener("mouseleave", start);
-
-  nextBtn.addEventListener("click", () =&gt; { unlockAudio(); stop(); next(); start(); });
-  prevBtn.addEventListener("click", () =&gt; { unlockAudio(); stop(); prev(); start(); });
-
-  /* 🔒 STOP AUDIO WHEN OUT OF VIEW (MOBILE SAFE) */
-  const observer = new IntersectionObserver(entries =&gt; {
-    entries.forEach(entry =&gt; {
-      const v = slides[index].querySelector(".auric-vc2-main");
-      if (!entry.isIntersecting) {
-        v.pause();
-        v.muted = true;
-      } else if (audioUnlocked) {
-        v.muted = false;
-        v.play().catch(() =&gt; {});
-      }
-    });
-  }, { threshold: 0.3 });
-
-  observer.observe(carousel);
-
-  show(index);
-  play();
-  start();
-})();
-</script>
-</template>
-        <div class="s_embed_code_embedded o_not_editable container-fluid"><style>
-  .auric-vc2 * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-  }
-
-  .auric-vc2-section {
-    text-align: center;
-    padding: 4px 16px;
-  }
-
-  .auric-vc2-title {
-    font-size: clamp(22px, 3vw, 36px);
-    margin-bottom: 8px;
-  }
-
-  .auric-vc2-desc {
-    max-width: 720px;
-    margin: 0 auto 24px;
-    font-size: clamp(14px, 2vw, 18px);
-    color: #555;
-  }
-
-  .auric-vc2-carousel {
-    position: relative;
-    width: 100%;
-    overflow: hidden;
-  }
-
-  .auric-vc2-slides {
-    display: flex;
-    transition: transform 0.6s ease;
-  }
-
-  .auric-vc2-slide {
-    min-width: 100%;
-    display: flex;
-    justify-content: center;
-  }
-
-  .auric-vc2-wrapper {
-    position: relative;
-    width: 100%;
-    max-width: 1200px;
-    height: 70vh;
-    overflow: hidden;
-    background: black;
-  }
-
-  .auric-vc2-bg {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    filter: blur(30px) brightness(0.6);
-    transform: scale(1.2);
-    z-index: 1;
-  }
-
-  .auric-vc2-main {
-    position: relative;
-    z-index: 2;
-    height: 100%;
-    width: auto;
-    max-width: 100%;
-    object-fit: contain;
-    margin: auto;
-    display: block;
-  }
-
-  .auric-vc2-controls {
-    display: flex;
-    justify-content: space-between;
-    max-width: 1200px;
-    margin: 12px auto 0;
-    padding: 0 12px;
-  }
-
-  .auric-vc2-btn {
-    background: rgba(0, 0, 0, 0.45);
-    color: white;
-    border: none;
-    border-radius: 999px;
-    padding: 10px 18px;
-    cursor: pointer;
-    font-size: 15px;
-    backdrop-filter: blur(6px);
-  }
-
-  .auric-vc2-btn:hover {
-    background: rgba(0, 0, 0, 0.7);
-  }
-
-  @media (max-width: 768px) {
-    .auric-vc2-wrapper {
-      aspect-ratio: 16 / 9;
-      height: auto;
-    }
-
-    .auric-vc2-main {
-      width: 100%;
-      height: 100%;
-    }
-  }
-</style><div class="auric-vc2 auric-vc2-section">
-  <h2 class="auric-vc2-title">Real Experiences, Real Words</h2>
-  <p class="auric-vc2-desc">Honest thoughts and genuine reactions from real people.</p>
-
-  <div class="auric-vc2-carousel" id="auricVc2Carousel">
-    <div class="auric-vc2-slides" id="auricVc2Slides">
-
-      <div class="auric-vc2-slide">
-        <div class="auric-vc2-wrapper">
-          <video class="auric-vc2-bg" muted="" autoplay="" loop="" playsinline="">
-            <source src="/custom_website/static/src/video/video1.mp4" type="video/mp4">
-          </source></video>
-          <video class="auric-vc2-main" loop="" playsinline="" preload="metadata">
-            <source src="/custom_website/static/src/video/video1.mp4" type="video/mp4">
-          </source></video>
-        </div>
-      </div>
-
-      <div class="auric-vc2-slide">
-        <div class="auric-vc2-wrapper">
-          <video class="auric-vc2-bg" muted="" autoplay="" loop="" playsinline="">
-            <source src="/custom_website/static/src/video/video2.mp4" type="video/mp4">
-          </source></video>
-          <video class="auric-vc2-main" loop="" playsinline="" preload="metadata">
-            <source src="/custom_website/static/src/video/video2.mp4" type="video/mp4">
-          </source></video>
-        </div>
-      </div>
-
-      <div class="auric-vc2-slide">
-        <div class="auric-vc2-wrapper">
-          <video class="auric-vc2-bg" muted="" autoplay="" loop="" playsinline="">
-            <source src="/custom_website/static/src/video/video3.mp4" type="video/mp4">
-          </source></video>
-          <video class="auric-vc2-main" loop="" playsinline="" preload="metadata">
-            <source src="/custom_website/static/src/video/video3.mp4" type="video/mp4">
-          </source></video>
-        </div>
-      </div>
-
-      <div class="auric-vc2-slide">
-        <div class="auric-vc2-wrapper">
-          <video class="auric-vc2-bg" muted="" autoplay="" loop="" playsinline="">
-            <source src="/custom_website/static/src/video/video4.mp4" type="video/mp4">
-          </source></video>
-          <video class="auric-vc2-main" loop="" playsinline="" preload="metadata">
-            <source src="/custom_website/static/src/video/video4.mp4" type="video/mp4">
-          </source></video>
-        </div>
-      </div>
-
-    </div>
-  </div>
-
-  <div class="auric-vc2-controls">
-    <button class="auric-vc2-btn" id="auricVc2Prev">◀ Prev</button>
-    <button class="auric-vc2-btn" id="auricVc2Next">Next ▶</button>
-  </div>
-</div><script>
-(function () {
-  const carousel = document.getElementById("auricVc2Carousel");
-  const slidesWrap = document.getElementById("auricVc2Slides");
-  const slides = slidesWrap.querySelectorAll(".auric-vc2-slide");
-  const nextBtn = document.getElementById("auricVc2Next");
-  const prevBtn = document.getElementById("auricVc2Prev");
-
-  let index = 0;
-  let timer = null;
-  let audioUnlocked = false;
-  const INTERVAL = 15000;
-
-  function show(i) {
-    slidesWrap.style.transform = `translateX(-${i * 100}%)`;
-  }
-
-  function play() {
-    const v = slides[index].querySelector(".auric-vc2-main");
-    if (!audioUnlocked) v.muted = true;
-    v.play().catch(() =&gt; {});
-  }
-
-  function pauseOthers() {
-    slides.forEach((s, i) =&gt; {
-      const v = s.querySelector(".auric-vc2-main");
-      if (i !== index) {
-        v.pause();
-        v.currentTime = 0;
-      }
-    });
-  }
-
-  function next() {
-    index = (index + 1) % slides.length;
-    show(index);
-    pauseOthers();
-    play();
-  }
-
-  function prev() {
-    index = (index - 1 + slides.length) % slides.length;
-    show(index);
-    pauseOthers();
-    play();
-  }
-
-  function start() {
-    if (!timer) timer = setInterval(next, INTERVAL);
-  }
-
-  function stop() {
-    clearInterval(timer);
-    timer = null;
-  }
-
-  function unlockAudio() {
-    if (audioUnlocked) return;
-    audioUnlocked = true;
-    slides.forEach(s =&gt; s.querySelector(".auric-vc2-main").muted = false);
-    play();
-  }
-
-  carousel.addEventListener("click", unlockAudio);
-  carousel.addEventListener("touchstart", unlockAudio);
-  carousel.addEventListener("mouseenter", () =&gt; { unlockAudio(); stop(); });
-  carousel.addEventListener("mouseleave", start);
-
-  nextBtn.addEventListener("click", () =&gt; { unlockAudio(); stop(); next(); start(); });
-  prevBtn.addEventListener("click", () =&gt; { unlockAudio(); stop(); prev(); start(); });
-
-  /* 🔒 STOP AUDIO WHEN OUT OF VIEW (MOBILE SAFE) */
-  const observer = new IntersectionObserver(entries =&gt; {
-    entries.forEach(entry =&gt; {
-      const v = slides[index].querySelector(".auric-vc2-main");
-      if (!entry.isIntersecting) {
-        v.pause();
-        v.muted = true;
-      } else if (audioUnlocked) {
-        v.muted = false;
-        v.play().catch(() =&gt; {});
-      }
-    });
-  }, { threshold: 0.3 });
-
-  observer.observe(carousel);
-
-  show(index);
-  play();
-  start();
-})();
-</script></div>
-    </section><section class="s_embed_code o_colored_level pt0 pb0 text-center" data-snippet="s_embed_code" data-name="Embed Code">
+    </section><section class="s_embed_code o_colored_level text-center pb32 pt48" data-snippet="s_embed_code" data-name="Embed Code" style="background-color: rgb(249, 250, 251);">
         <template class="s_embed_code_saved"><style>
   /* ===== SECTION HEADER ===== */
   .tm-section-header {
     text-align: center;
-    margin-bottom: 10px;
+    margin-bottom: 20px;
   }
 
   .tm-section-title {
@@ -3038,35 +3700,34 @@
     margin-bottom: 6px;
   }
 
-  .tm-section-desc {
-    font-size: 15px;
-    color: #6b6b6b;
-    margin-bottom: 20px;
-  }
-
-  /* ===== COMMON ===== */
+  /* ===== CAROUSEL CORE ===== */
   .tm-carousel-wrapper {
     overflow: hidden;
-    width: 100%;
-    margin: 0px 0;
+    width: 100%; /* Full screen width */
+    position: relative;
+    padding: 20px 0;
   }
 
   .tm-carousel-track {
     display: flex;
     gap: 20px;
-    padding: 15px;
     width: max-content;
     will-change: transform;
+    cursor: grab;
   }
 
   .tm-testimonial-card {
     background: #fff;
-    padding: 20px;
+    padding: 25px;
     border-radius: 14px;
-    width: 260px;
-    min-width: 260px;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    /* Flexible width: Desktop pe 300px, Mobile pe thoda chota */
+    width: 300px;
+    min-width: 300px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
     text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
   }
 
   .tm-quote {
@@ -3078,21 +3739,24 @@
   .tm-text {
     font-size: 14px;
     color: #4f4f4f;
-    margin-bottom: 15px;
-    line-height: 1.4;
+    margin-bottom: 20px;
+    line-height: 1.6;
   }
 
   .tm-profile {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 4px;
+    gap: 8px;
+    margin-top: auto;
   }
 
   .tm-profile img {
-    width: 40px;
-    height: 40px;
+    width: 50px;
+    height: 50px;
     border-radius: 50%;
+    object-fit: cover; /* Round image fix */
+    border: 2px solid #f0e6dd;
   }
 
   .tm-name {
@@ -3106,14 +3770,21 @@
     color: #7a6a5a;
   }
 
-  @media (max-width: 500px) {
+  /* Responsive adjustments */
+  @media (max-width: 768px) {
     .tm-testimonial-card {
-      width: 220px;
-      min-width: 220px;
+      width: 260px;
+      min-width: 260px;
     }
+  }
 
+  @media (max-width: 480px) {
+    .tm-testimonial-card {
+      width: 240px;
+      min-width: 240px;
+    }
     .tm-section-title {
-      font-size: 22px;
+      font-size: 20px;
     }
   }
 </style>
@@ -3123,7 +3794,7 @@
 </div>
 
 <div class="tm-carousel-wrapper">
-  <div class="tm-carousel-track" data-speed="0.5">
+  <div class="tm-carousel-track" id="master-track" data-speed="0.8">
     <div class="tm-testimonial-card">
       <div class="tm-quote">❝</div>
       <p class="tm-text">
@@ -3133,7 +3804,7 @@
       <div class="tm-profile">
         <img src="https://auricmills.com/web/image/1827-86530bc2/dr-rajesh-bhojwani-digestive-obesity-and-cancer-surgery-clinic-c-scheme-jaipur-general-surgeon-doctors-e1acu5q4dq.webp" loading="lazy"/>
         <div class="tm-name">Dr. Rajesh Bhojwani</div>
-        <div class="tm-role">Surgical Gastroenterologist, SDMH Jaipur</div>
+        <div class="tm-role">Surgical Gastroenterologist</div>
       </div>
     </div>
 
@@ -3167,42 +3838,57 @@
 
 <script>
   (function () {
-    document.querySelectorAll(".tm-carousel-track").forEach((track) =&gt; {
-      let speed = parseFloat(track.dataset.speed) || 0.4;
-      let pos = 0;
-      let paused = false;
-
-      function animate() {
-        if (!paused) {
-          pos -= speed;
-          track.style.transform = `translateX(${pos}px)`;
-
-          const first = track.children[0];
-          const gap = parseInt(getComputedStyle(track).gap) || 20;
-          const width = first.offsetWidth + gap;
-
-          if (Math.abs(pos) &gt;= width) {
-            pos += width;
-            track.appendChild(first);
-          }
-        }
-        requestAnimationFrame(animate);
-      }
-
-      track.addEventListener("mouseenter", () =&gt; (paused = true));
-      track.addEventListener("mouseleave", () =&gt; (paused = false));
-      track.addEventListener("touchstart", () =&gt; (paused = true));
-      track.addEventListener("touchend", () =&gt; (paused = false));
-
-      animate();
+    const track = document.getElementById("master-track");
+    const cards = Array.from(track.children);
+    
+    // 1. Automatic Cloning: Jab tak track screen se bada na ho jaye, cards copy karo
+    // Isse right side ki empty space bhar jayegi
+    cards.forEach(card =&gt; {
+      const clone = card.cloneNode(true);
+      track.appendChild(clone);
     });
+    
+    // Ek baar aur clone for safety on ultra-wide screens
+    cards.forEach(card =&gt; {
+      const clone = card.cloneNode(true);
+      track.appendChild(clone);
+    });
+
+    let speed = parseFloat(track.dataset.speed) || 0.8;
+    let pos = 0;
+    let paused = false;
+
+    function animate() {
+      if (!paused) {
+        pos -= speed;
+        track.style.transform = `translateX(${pos}px)`;
+
+        const firstCard = track.children[0];
+        const gap = parseInt(window.getComputedStyle(track).gap) || 20;
+        const totalMoveWidth = firstCard.offsetWidth + gap;
+
+        // Infinite loop logic: pehla card last mein move karo smoothly
+        if (Math.abs(pos) &gt;= totalMoveWidth) {
+          pos += totalMoveWidth;
+          track.appendChild(firstCard);
+        }
+      }
+      requestAnimationFrame(animate);
+    }
+
+    track.addEventListener("mouseenter", () =&gt; (paused = true));
+    track.addEventListener("mouseleave", () =&gt; (paused = false));
+    track.addEventListener("touchstart", () =&gt; (paused = true));
+    track.addEventListener("touchend", () =&gt; (paused = false));
+
+    animate();
   })();
 </script></template>
         <div class="s_embed_code_embedded container o_not_editable"><style>
   /* ===== SECTION HEADER ===== */
   .tm-section-header {
     text-align: center;
-    margin-bottom: 10px;
+    margin-bottom: 20px;
   }
 
   .tm-section-title {
@@ -3212,35 +3898,34 @@
     margin-bottom: 6px;
   }
 
-  .tm-section-desc {
-    font-size: 15px;
-    color: #6b6b6b;
-    margin-bottom: 20px;
-  }
-
-  /* ===== COMMON ===== */
+  /* ===== CAROUSEL CORE ===== */
   .tm-carousel-wrapper {
     overflow: hidden;
-    width: 100%;
-    margin: 0px 0;
+    width: 100%; /* Full screen width */
+    position: relative;
+    padding: 20px 0;
   }
 
   .tm-carousel-track {
     display: flex;
     gap: 20px;
-    padding: 15px;
     width: max-content;
     will-change: transform;
+    cursor: grab;
   }
 
   .tm-testimonial-card {
     background: #fff;
-    padding: 20px;
+    padding: 25px;
     border-radius: 14px;
-    width: 260px;
-    min-width: 260px;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    /* Flexible width: Desktop pe 300px, Mobile pe thoda chota */
+    width: 300px;
+    min-width: 300px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
     text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
   }
 
   .tm-quote {
@@ -3252,21 +3937,24 @@
   .tm-text {
     font-size: 14px;
     color: #4f4f4f;
-    margin-bottom: 15px;
-    line-height: 1.4;
+    margin-bottom: 20px;
+    line-height: 1.6;
   }
 
   .tm-profile {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 4px;
+    gap: 8px;
+    margin-top: auto;
   }
 
   .tm-profile img {
-    width: 40px;
-    height: 40px;
+    width: 50px;
+    height: 50px;
     border-radius: 50%;
+    object-fit: cover; /* Round image fix */
+    border: 2px solid #f0e6dd;
   }
 
   .tm-name {
@@ -3280,20 +3968,27 @@
     color: #7a6a5a;
   }
 
-  @media (max-width: 500px) {
+  /* Responsive adjustments */
+  @media (max-width: 768px) {
     .tm-testimonial-card {
-      width: 220px;
-      min-width: 220px;
+      width: 260px;
+      min-width: 260px;
     }
+  }
 
+  @media (max-width: 480px) {
+    .tm-testimonial-card {
+      width: 240px;
+      min-width: 240px;
+    }
     .tm-section-title {
-      font-size: 22px;
+      font-size: 20px;
     }
   }
 </style><div class="tm-section-header">
   <div class="tm-section-title">Note From Health Experts</div>
 </div><div class="tm-carousel-wrapper">
-  <div class="tm-carousel-track" data-speed="0.5">
+  <div class="tm-carousel-track" id="master-track" data-speed="0.8">
     <div class="tm-testimonial-card">
       <div class="tm-quote">❝</div>
       <p class="tm-text">
@@ -3303,7 +3998,7 @@
       <div class="tm-profile">
         <img src="https://auricmills.com/web/image/1827-86530bc2/dr-rajesh-bhojwani-digestive-obesity-and-cancer-surgery-clinic-c-scheme-jaipur-general-surgeon-doctors-e1acu5q4dq.webp" loading="lazy"/>
         <div class="tm-name">Dr. Rajesh Bhojwani</div>
-        <div class="tm-role">Surgical Gastroenterologist, SDMH Jaipur</div>
+        <div class="tm-role">Surgical Gastroenterologist</div>
       </div>
     </div>
 
@@ -3335,38 +4030,53 @@
   </div>
 </div><script>
   (function () {
-    document.querySelectorAll(".tm-carousel-track").forEach((track) =&gt; {
-      let speed = parseFloat(track.dataset.speed) || 0.4;
-      let pos = 0;
-      let paused = false;
-
-      function animate() {
-        if (!paused) {
-          pos -= speed;
-          track.style.transform = `translateX(${pos}px)`;
-
-          const first = track.children[0];
-          const gap = parseInt(getComputedStyle(track).gap) || 20;
-          const width = first.offsetWidth + gap;
-
-          if (Math.abs(pos) &gt;= width) {
-            pos += width;
-            track.appendChild(first);
-          }
-        }
-        requestAnimationFrame(animate);
-      }
-
-      track.addEventListener("mouseenter", () =&gt; (paused = true));
-      track.addEventListener("mouseleave", () =&gt; (paused = false));
-      track.addEventListener("touchstart", () =&gt; (paused = true));
-      track.addEventListener("touchend", () =&gt; (paused = false));
-
-      animate();
+    const track = document.getElementById("master-track");
+    const cards = Array.from(track.children);
+    
+    // 1. Automatic Cloning: Jab tak track screen se bada na ho jaye, cards copy karo
+    // Isse right side ki empty space bhar jayegi
+    cards.forEach(card =&gt; {
+      const clone = card.cloneNode(true);
+      track.appendChild(clone);
     });
+    
+    // Ek baar aur clone for safety on ultra-wide screens
+    cards.forEach(card =&gt; {
+      const clone = card.cloneNode(true);
+      track.appendChild(clone);
+    });
+
+    let speed = parseFloat(track.dataset.speed) || 0.8;
+    let pos = 0;
+    let paused = false;
+
+    function animate() {
+      if (!paused) {
+        pos -= speed;
+        track.style.transform = `translateX(${pos}px)`;
+
+        const firstCard = track.children[0];
+        const gap = parseInt(window.getComputedStyle(track).gap) || 20;
+        const totalMoveWidth = firstCard.offsetWidth + gap;
+
+        // Infinite loop logic: pehla card last mein move karo smoothly
+        if (Math.abs(pos) &gt;= totalMoveWidth) {
+          pos += totalMoveWidth;
+          track.appendChild(firstCard);
+        }
+      }
+      requestAnimationFrame(animate);
+    }
+
+    track.addEventListener("mouseenter", () =&gt; (paused = true));
+    track.addEventListener("mouseleave", () =&gt; (paused = false));
+    track.addEventListener("touchstart", () =&gt; (paused = true));
+    track.addEventListener("touchend", () =&gt; (paused = false));
+
+    animate();
   })();
 </script></div>
-    </section><section class="s_embed_code o_colored_level pt0 pb0 text-center" data-snippet="s_embed_code" data-name="Embed Code">
+    </section><section class="s_embed_code o_colored_level pb0 pt32 text-center" data-snippet="s_embed_code" data-name="Embed Code" style="background-color: rgb(249, 250, 251);">
         <template class="s_embed_code_saved"><style>
   /* ===== SECTION HEADER ===== */
   .carousel-section-header {
@@ -3779,7 +4489,7 @@
     loop();
   })();
 </script></div>
-    </section><section class="s_adventure o_colored_level s_parallax_no_overflow_hidden pt0 pb16" style="position: relative;" data-snippet="s_adventure" data-name="Adventure" data-attachment-id="179" data-scroll-background-ratio="0" data-oe-shape-data="{&quot;shape&quot;:&quot;html_builder/Floats/13&quot;,&quot;colors&quot;:{&quot;c1&quot;:&quot;#FFE7CE&quot;,&quot;c2&quot;:&quot;#EFEFEF&quot;,&quot;c5&quot;:&quot;#CEC6CE&quot;},&quot;flip&quot;:[],&quot;showOnMobile&quot;:false,&quot;shapeAnimationSpeed&quot;:&quot;0&quot;}"><div class="o_we_shape o_html_builder_Floats_13" style="background-image: url(&quot;/html_editor/shape/html_builder%2FFloats%2F13.svg?c1=%23FFE7CE&amp;c2=%23EFEFEF&amp;c5=%23CEC6CE&quot;); left: -0.0549999px; right: -0.0549999px;"/>
+    </section><section class="s_adventure o_colored_level s_parallax_no_overflow_hidden pb32 pt32" style="position: relative; background-color: rgb(249, 250, 251);" data-snippet="s_adventure" data-name="Adventure" data-attachment-id="179" data-scroll-background-ratio="0" data-oe-shape-data="{&quot;shape&quot;:&quot;html_builder/Floats/13&quot;,&quot;colors&quot;:{&quot;c1&quot;:&quot;#FFE7CE&quot;,&quot;c2&quot;:&quot;#EFEFEF&quot;,&quot;c5&quot;:&quot;#CEC6CE&quot;},&quot;flip&quot;:[],&quot;showOnMobile&quot;:false,&quot;shapeAnimationSpeed&quot;:&quot;0&quot;}"><div class="o_we_shape o_html_builder_Floats_13" style="background-image: url(&quot;/html_editor/shape/html_builder%2FFloats%2F13.svg?c1=%23FFE7CE&amp;c2=%23EFEFEF&amp;c5=%23CEC6CE&quot;);"/>
         
         
         <div class="s_allow_columns container">

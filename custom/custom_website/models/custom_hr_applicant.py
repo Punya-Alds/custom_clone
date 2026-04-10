@@ -1,7 +1,10 @@
 from odoo import models, fields, api
-from odoo.tools import SQL, clean_context
+from odoo.tools import SQL, clean_context, _
 from random import choice
 from string import digits
+from odoo.exceptions import UserError
+from odoo.addons.custom_website.controllers.utils import send_message_on_mail
+from odoo.addons.custom_website.data.become_auric_initiator_mail_template import subject, body
 
 
 
@@ -12,6 +15,7 @@ class CustomHrApplicant(models.Model):
     address = fields.Char(string="Address")
     fee = fields.Float(string="Fee")
     degree = fields.Binary(string="Degree")
+    agreement = fields.Binary(string="Agreement", attachment=True)
     applicant_user_id = fields.Many2one(
         'res.users',
         string="Applicant User",
@@ -21,6 +25,7 @@ class CustomHrApplicant(models.Model):
     experience = fields.Char(string="Experience")
     state = fields.Char(string="State")
     city = fields.Char(string="City")
+    country = fields.Char(string="Country")
 
 
     def create_employee_from_applicant(self):
@@ -59,13 +64,20 @@ class CustomHrApplicant(models.Model):
             ],
             limit=1
         )
+        
+        country_obj = self.env['res.country'].sudo().search(
+            [
+                ("name",'=',self.country)
+            ],
+            limit=1
+        )
 
 
         employee.write({
             'job_id': self.job_id.id,
             'job_title': self.job_id.name,
             'department_id': self.department_id.id,
-            'work_email': self.department_id.company_id.email or self.email_from,
+            'work_email': self.email_from or self.department_id.company_id.email,
             'work_phone': self.partner_phone,
             'wage': self.fee,
             "address": self.address,
@@ -75,6 +87,9 @@ class CustomHrApplicant(models.Model):
             "experience": self.experience,
             "private_city": self.city,
             "private_state_id": state_obj.id,
+            "private_country_id": country_obj.id,
+            "private_phone": self.partner_phone,
+            "private_email": self.email_from,
             "barcode": '041'+"".join(choice(digits) for i in range(9))
         })
 
@@ -85,6 +100,12 @@ class CustomHrApplicant(models.Model):
             "description": self.applicant_notes
         }
         )
+        
+        send_message_on_mail(
+                email=self.email_from,
+                subject=subject,
+                body=body
+            )
         return action
 
 

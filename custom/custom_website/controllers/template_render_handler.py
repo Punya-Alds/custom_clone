@@ -15,3 +15,12 @@ class TemplateRenderHandler(http.Controller):
     @http.route("/our-story", type="http", auth="public", csrf=False, website=True)
     def render_our_story_template(self):
         return request.render("custom_website.website_our_story")
+    
+    
+    @http.route("/connect-us", type="http", auth="public", csrf=False, website=True)
+    def render_connect_us_template(self):
+        return request.render("custom_website.website_connect_us")
+    
+    @http.route("/auric-circle", type="http", auth="public", csrf=False, website=True)
+    def render_auric_circle_template(self):
+        return request.render("custom_website.website_auric_circle")

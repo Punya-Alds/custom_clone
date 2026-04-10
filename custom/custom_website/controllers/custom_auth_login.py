@@ -32,13 +32,11 @@ class CustomMobileAuthHandler(Home):
 
     @http.route('/web/mobile/verify', type='http', auth='public', website=True, sitemap=False, captcha='login', list_as_website_content=_lt("Mobile Verification"))
     def web_mobile_verification(self, *args, **kw):
-        print(F"KW: {kw}")
         country_obj = request.env['res.country'].sudo().browse(int(kw['country_id']))
         if not country_obj:
             raise UserError(_(f"Invalid Country"))
 
         kw['mobile'] = f"+{country_obj.phone_code}{kw['mobile']}"
-        print(F"KW2222: {kw}")
         mobile = kw.get('mobile')
 
         partner_obj = request.env['res.partner'].sudo().search(
@@ -47,7 +45,6 @@ class CustomMobileAuthHandler(Home):
             ],
             limit=1
         )
-        print(f"Partner: {partner_obj} name -> {partner_obj.name}")
 
         if not partner_obj:
             raise UserError(_("User does not exists, please Sign up."))
@@ -59,7 +56,6 @@ class CustomMobileAuthHandler(Home):
             limit=1
         )
 
-        print(f"User: {user} -> PASS")
 
         if not user:
             raise UserError(_("User already exists!"))
@@ -87,7 +83,6 @@ class CustomMobileAuthHandler(Home):
 
     @http.route('/web/mobile/confirm', type='http', auth='public', website=True, sitemap=False, captcha='login', list_as_website_content=_lt("Mobile Login"))
     def web_mobile_confirm(self, *args, **kw):
-        print(f"WEB MOBILE CONFIRM: {kw}")
         partner = request.env['res.partner'].sudo().search(
             [('phone', '=', kw['mobile'])],
             limit=1
@@ -101,12 +96,9 @@ class CustomMobileAuthHandler(Home):
             limit=1
         )
 
-        print(f"Partner phone: {partner.phone}")
-        print(f"Partner email: {user.login}")
 
 
         otp = self.send_otp_on_mail_phone(partner.phone, user.login)
-        print(f"OTP: {otp}")
         request.session['signup_otp_data'] = {
             'login': user.login,
             'mobile': partner.phone,
@@ -120,8 +112,6 @@ class CustomMobileAuthHandler(Home):
     @http.route('/web/mobile/reset-password', type='http', auth='public', website=True, sitemap=False, captcha='login', list_as_website_content=_lt("Mobile Login"))
     def web_mobile_reset_password(self, *args, **kw):
         signup_data = request.session.get('signup_otp_data')
-        print(F"KW: {kw}")
-        print(F"Sign up data: {signup_data}")
         password = kw.get("password")
         confirm_password = kw.get("confirm_password")
 
@@ -135,7 +125,6 @@ class CustomMobileAuthHandler(Home):
             limit=1
         )
 
-        print(f"User: {user}")
 
         if not user:
             raise UserError(_("User does not exists!"))

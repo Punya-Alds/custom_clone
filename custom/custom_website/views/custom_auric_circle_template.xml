@@ -1,0 +1,929 @@
+<odoo>
+    <template id="custom_website.website_auric_circle" name = "Auric Circle">
+    <t t-call="website.layout">
+        <div id="wrap" class="oe_structure oe_empty"><section class="s_embed_code o_colored_level pb0 pt48 text-center" data-snippet="s_embed_code" data-name="Embed Code" style="background-color: rgb(249, 250, 251);">
+        <template class="s_embed_code_saved">
+<style>
+  #cit-main-wrapper {
+    width: 100%;
+    overflow-x: hidden;
+  }
+   .container {
+    max-width: 1100px;
+    margin: auto;
+    box-sizing: border-box;
+  }
+ .title {
+    text-align: center;
+    font-size: 32px;
+    font-weight: bolder;
+    margin-top: 0;
+    margin-bottom: 12px;
+  }.brand-text {
+    text-align: center;
+    font-size: 16px;
+    color: #6b7280;
+    line-height: 1.6;
+  }
+
+  
+  
+   /* 1. TABLET FIX (Between 601px and 1024px) */
+  @media (min-width: 601px) and (max-width: 1024px) {
+    .container {
+      padding: 0 20px 15px !important; /* Force side gaps on Tablets */
+    }
+    
+    }
+    
+    @media (max-width: 600px) {
+    .container {
+      padding: 0 10px 10px !important; /* Side gap for small screens */
+    }.title {
+      font-size: 22px;
+      padding: 0 10px;
+    }.brand-text {
+      font-size: 14px;
+      padding: 0 15px;
+    }
+    }
+    
+    .title {
+    text-align: center;
+    font-size: 32px;
+    font-weight: bolder;
+    margin-top: 0;
+    margin-bottom: 12px;
+  }
+    
+    
+</style>
+<div id="cit-main-wrapper">
+  <div class="container">
+    <div class="title">Auric Mills Circle</div>
+
+    <div class="brand-text">
+     Priority Milling Membership crafted for conscious kitchens
+    </div>
+  </div>
+</div>
+</template>
+        <div class="s_embed_code_embedded o_not_editable container"><style>
+  /* Wrapper for safety */
+  #cit-main-wrapper {
+    width: 100%;
+    overflow-x: hidden;
+  }
+   .container {
+    max-width: 1100px;
+    margin: auto;
+    box-sizing: border-box;
+  }
+ .title {
+    text-align: center;
+    font-size: 32px;
+    font-weight: bolder;
+    margin-top: 0;
+    margin-bottom: 12px;
+  }.brand-text {
+    text-align: center;
+    font-size: 16px;
+    color: #6b7280;
+    line-height: 1.6;
+  }
+
+  
+  
+   /* 1. TABLET FIX (Between 601px and 1024px) */
+  @media (min-width: 601px) and (max-width: 1024px) {
+    .container {
+      padding: 0 20px 15px !important; /* Force side gaps on Tablets */
+    }
+    
+    }
+    
+    @media (max-width: 600px) {
+    .container {
+      padding: 0 10px 10px !important; /* Side gap for small screens */
+    }.title {
+      font-size: 22px;
+      padding: 0 10px;
+    }.brand-text {
+      font-size: 14px;
+      padding: 0 15px;
+    }
+    }
+    
+    .title {
+    text-align: center;
+    font-size: 32px;
+    font-weight: bolder;
+    margin-top: 0;
+    margin-bottom: 12px;
+  }
+    
+    
+    </style><div id="cit-main-wrapper">
+  <div class="container">
+    <div class="title">Auric Mills Circle</div>
+
+    <div class="brand-text">
+     Priority Milling Membership crafted for conscious kitchens
+    </div>
+
+    
+
+    
+
+
+  </div>
+</div></div>
+    </section><section class="s_embed_code o_colored_level text-center pt24 pb24" data-snippet="s_embed_code" data-name="Embed Code" style="background-color: rgb(249, 250, 251);">
+        <template class="s_embed_code_saved"><div id="membership-wrapper"/>
+
+<style>
+  .membership-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+    max-width: 1100px;
+    margin: auto;
+    padding: 16px;
+  }
+
+  .membership-card {
+    border: 1px solid #e5e5e5;
+    border-radius: 10px;
+    padding: 20px;
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .membership-title {
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  .membership-price {
+    font-size: 32px;
+    font-weight: 700;
+    margin: 8px 0;
+  }
+
+  .membership-desc {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 10px;
+  }
+
+  .feature {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    margin-bottom: 14px;
+  }
+
+  .feature::before {
+    content: "✔";
+    color: green;
+    font-weight: bold;
+  }
+
+  .join-btn {
+    background: #c88a2a;
+    color: #fff;
+    border: none;
+    padding: 12px;
+    border-radius: 6px;
+    font-size: 15px;
+    cursor: pointer;
+    width: 100%;
+  }
+
+  .join-btn:disabled {
+    background: #aaa;
+    cursor: not-allowed;
+  }
+
+  .loader {
+    width: 16px;
+    height: 16px;
+    border: 2px solid rgba(255, 255, 255, 0.4);
+    border-top-color: #fff;
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 8px;
+    vertical-align: middle;
+    animation: spin 0.8s linear infinite;
+  }
+
+  @keyframes spin {
+    0% {
+      transform: rotate(0deg);
+    }
+    100% {
+      transform: rotate(360deg);
+    }
+  }
+
+  @media (max-width: 768px) {
+    .membership-price {
+      font-size: 26px;
+    }
+  }
+</style>
+
+<script>
+  (async function () {
+    const wrapper = document.getElementById("membership-wrapper");
+
+    function rpc(route, params) {
+      return fetch(route, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        credentials: "same-origin",
+        body: JSON.stringify({
+          jsonrpc: "2.0",
+          method: "call",
+          params: params,
+          id: Math.random(),
+        }),
+      }).then((r) =&gt; r.json());
+    }
+
+    // 1️⃣ Fetch membership templates
+    /*const tmplRes = await rpc("/web/dataset/call_kw", {
+      model: "product.template",
+      method: "search_read",
+      args: [
+        [
+          ["recurring_invoice", "=", true],
+          ["website_published", "=", true],
+        ],
+      ],
+      kwargs: {
+        fields: ["id", "name", "list_price", "description_sale"],
+      },
+    });
+
+    console.log(`Template result : ${tmplRes.result}`)
+
+    if (!tmplRes.result || !tmplRes.result.length) {
+      wrapper.innerHTML = "&lt;p&gt;No memberships available.&lt;/p&gt;";
+      return;
+    }*/
+
+    const res = await fetch("/api/membership-products", {
+      method: "GET",
+      headers: { "Content-Type": "application/json" },
+      credentials: "same-origin",
+    });
+    const data = await res.json();
+
+    console.log(`Data: ${data}`);
+    console.log(`Result: ${data.products}`);
+
+    const grid = document.createElement("div");
+    grid.className = "membership-grid";
+
+    for (const tmpl of data.products) {
+      // 2️⃣ Fetch variant (single variant assumption)
+      /*const variantRes = await rpc("/web/dataset/call_kw", {
+        model: "product.product",
+        method: "search_read",
+        args: [[["product_tmpl_id", "=", tmpl.id]]],
+        kwargs: {
+          fields: ["id"],
+          limit: 1,
+        },
+      });
+
+      if (!variantRes.result.length) continue;
+
+      const productId = variantRes.result[0].id;*/
+      const productId = tmpl.variant_id;
+
+      const card = document.createElement("div");
+      card.className = "membership-card";
+      card.dataset.productTemplateId = tmpl.id;
+      card.dataset.productId = productId;
+
+      card.innerHTML = `
+      &lt;div&gt;
+        &lt;div class="membership-title"&gt;${tmpl.name}&lt;/div&gt;
+        &lt;div class="membership-price"&gt;₹${tmpl.price}/year&lt;/div&gt;
+        &lt;div class="membership-desc"&gt;
+          ${tmpl.description || "Join our exclusive membership today."}
+        &lt;/div&gt;
+        &lt;div class="feature"&gt;2 Nutrition Advice&lt;/div&gt;
+        &lt;div class="feature"&gt;Free Delivery on every order&lt;/div&gt;
+        &lt;div class="feature"&gt;1 Free Gift Hamper&lt;/div&gt;
+        &lt;div class="feature"&gt;Priority Milling&lt;/div&gt;
+      &lt;/div&gt;
+      &lt;button class="join-btn"&gt;Join Now&lt;/button&gt;
+    `;
+
+      const addBtn = card.querySelector(".join-btn");
+
+      function updateCartIcon(cartQuantity) {
+        console.log("entered into _updateCartIcon: ", cartQuantity);
+        window.sessionStorage.setItem(
+          "website_sale_cart_quantity",
+          cartQuantity,
+        );
+        console.log("done");
+        // Mobile and Desktop elements have to be updated.
+        const cartQuantityElements =
+          document.querySelectorAll(".my_cart_quantity");
+        console.log("cartQuantityElements ", cartQuantityElements);
+        for (const cartQuantityElement of cartQuantityElements) {
+          console.log("cartQuantityElement ", cartQuantityElement);
+          if (cartQuantity === 0) {
+            console.log("going into if");
+            cartQuantityElement.classList.add("d-none");
+          } else {
+            console.log("going into else");
+            const cartIconElement =
+              document.querySelector("li.o_wsale_my_cart");
+            console.log("cartIconElement ", cartIconElement);
+            cartIconElement.classList.remove("d-none");
+            cartQuantityElement.classList.remove("d-none");
+            cartQuantityElement.classList.add("o_mycart_zoom_animation");
+            setTimeout(() =&gt; {
+              cartQuantityElement.textContent = cartQuantity;
+              cartQuantityElement.classList.remove("o_mycart_zoom_animation");
+            }, 300);
+          }
+        }
+      }
+
+      function showLoader(text) {
+        addBtn.innerHTML = `
+          &lt;span class="loader"&gt;&lt;/span&gt;
+          &lt;span&gt;${text}&lt;/span&gt;
+        `;
+        addBtn.disabled = true;
+      }
+
+      // 3️⃣ ADD TO CART (YOUR METHOD)
+      addBtn.onclick = async () =&gt; {
+        try {
+          showLoader("Initiating Membership…");
+          addBtn.disabled = true;
+
+          const response = await fetch("/shop/cart/add", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            credentials: "same-origin",
+            body: JSON.stringify({
+              params: {
+                product_template_id: tmpl.id,
+                product_id: productId,
+                add_qty: 1,
+              },
+            }),
+          });
+
+          if (!response.ok) throw new Error("Add to cart failed");
+
+          await response.json();
+
+          // Update cart icon
+          const cartQtyEl = document.querySelector(".my_cart_quantity");
+          if (cartQtyEl) {
+            const qty = Number(cartQtyEl.textContent || 0);
+            cartQtyEl.textContent = qty + 1;
+            updateCartIcon(qty + 1);
+          }
+
+          setTimeout(() =&gt; {
+            showLoader("Process Done..");
+
+            // Step 2: brief confirmation state
+            setTimeout(() =&gt; {
+              addBtn.innerHTML = "Taking you to the payment page…";
+
+              // Step 3: redirect immediately after
+              setTimeout(() =&gt; {
+                window.location.href = "/shop/payment";
+              }, 1000);
+            }, 1000);
+          }, 1000);
+
+          // Optional redirect
+          // window.location.href = "/shop/cart";
+        } catch (err) {
+          console.error(err);
+          alert("Failed to add membership");
+          addBtn.innerText = "Join Now";
+          addBtn.disabled = false;
+        }
+      };
+
+      grid.appendChild(card);
+    }
+
+    wrapper.appendChild(grid);
+  })();
+</script></template>
+        <div class="s_embed_code_embedded o_not_editable container"><div id="membership-wrapper"/><style>
+  .membership-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+    max-width: 1100px;
+    margin: auto;
+    padding: 16px;
+  }
+
+  .membership-card {
+    border: 1px solid #e5e5e5;
+    border-radius: 10px;
+    padding: 20px;
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .membership-title {
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  .membership-price {
+    font-size: 32px;
+    font-weight: 700;
+    margin: 8px 0;
+  }
+
+  .membership-desc {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 10px;
+  }
+
+  .feature {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    margin-bottom: 14px;
+  }
+
+  .feature::before {
+    content: "✔";
+    color: green;
+    font-weight: bold;
+  }
+
+  .join-btn {
+    background: #c88a2a;
+    color: #fff;
+    border: none;
+    padding: 12px;
+    border-radius: 6px;
+    font-size: 15px;
+    cursor: pointer;
+    width: 100%;
+  }
+
+  .join-btn:disabled {
+    background: #aaa;
+    cursor: not-allowed;
+  }
+
+  .loader {
+    width: 16px;
+    height: 16px;
+    border: 2px solid rgba(255, 255, 255, 0.4);
+    border-top-color: #fff;
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 8px;
+    vertical-align: middle;
+    animation: spin 0.8s linear infinite;
+  }
+
+  @keyframes spin {
+    0% {
+      transform: rotate(0deg);
+    }
+    100% {
+      transform: rotate(360deg);
+    }
+  }
+
+  @media (max-width: 768px) {
+    .membership-price {
+      font-size: 26px;
+    }
+  }
+</style><script>
+  (async function () {
+    const wrapper = document.getElementById("membership-wrapper");
+
+    function rpc(route, params) {
+      return fetch(route, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        credentials: "same-origin",
+        body: JSON.stringify({
+          jsonrpc: "2.0",
+          method: "call",
+          params: params,
+          id: Math.random(),
+        }),
+      }).then((r) =&gt; r.json());
+    }
+
+    // 1️⃣ Fetch membership templates
+    /*const tmplRes = await rpc("/web/dataset/call_kw", {
+      model: "product.template",
+      method: "search_read",
+      args: [
+        [
+          ["recurring_invoice", "=", true],
+          ["website_published", "=", true],
+        ],
+      ],
+      kwargs: {
+        fields: ["id", "name", "list_price", "description_sale"],
+      },
+    });
+
+    console.log(`Template result : ${tmplRes.result}`)
+
+    if (!tmplRes.result || !tmplRes.result.length) {
+      wrapper.innerHTML = "&lt;p&gt;No memberships available.&lt;/p&gt;";
+      return;
+    }*/
+
+    const res = await fetch("/api/membership-products", {
+      method: "GET",
+      headers: { "Content-Type": "application/json" },
+      credentials: "same-origin",
+    });
+    const data = await res.json();
+
+    console.log(`Data: ${data}`);
+    console.log(`Result: ${data.products}`);
+
+    const grid = document.createElement("div");
+    grid.className = "membership-grid";
+
+    for (const tmpl of data.products) {
+      // 2️⃣ Fetch variant (single variant assumption)
+      /*const variantRes = await rpc("/web/dataset/call_kw", {
+        model: "product.product",
+        method: "search_read",
+        args: [[["product_tmpl_id", "=", tmpl.id]]],
+        kwargs: {
+          fields: ["id"],
+          limit: 1,
+        },
+      });
+
+      if (!variantRes.result.length) continue;
+
+      const productId = variantRes.result[0].id;*/
+      const productId = tmpl.variant_id;
+
+      const card = document.createElement("div");
+      card.className = "membership-card";
+      card.dataset.productTemplateId = tmpl.id;
+      card.dataset.productId = productId;
+
+      card.innerHTML = `
+      &lt;div&gt;
+        &lt;div class="membership-title"&gt;${tmpl.name}&lt;/div&gt;
+        &lt;div class="membership-price"&gt;₹${tmpl.price}/year&lt;/div&gt;
+        &lt;div class="membership-desc"&gt;
+          ${tmpl.description || "Join our exclusive membership today."}
+        &lt;/div&gt;
+        &lt;div class="feature"&gt;2 Nutrition Advice&lt;/div&gt;
+        &lt;div class="feature"&gt;Free Delivery on every order&lt;/div&gt;
+        &lt;div class="feature"&gt;1 Free Gift Hamper&lt;/div&gt;
+        &lt;div class="feature"&gt;Priority Milling&lt;/div&gt;
+      &lt;/div&gt;
+      &lt;button class="join-btn"&gt;Join Now&lt;/button&gt;
+    `;
+
+      const addBtn = card.querySelector(".join-btn");
+
+      function updateCartIcon(cartQuantity) {
+        console.log("entered into _updateCartIcon: ", cartQuantity);
+        window.sessionStorage.setItem(
+          "website_sale_cart_quantity",
+          cartQuantity,
+        );
+        console.log("done");
+        // Mobile and Desktop elements have to be updated.
+        const cartQuantityElements =
+          document.querySelectorAll(".my_cart_quantity");
+        console.log("cartQuantityElements ", cartQuantityElements);
+        for (const cartQuantityElement of cartQuantityElements) {
+          console.log("cartQuantityElement ", cartQuantityElement);
+          if (cartQuantity === 0) {
+            console.log("going into if");
+            cartQuantityElement.classList.add("d-none");
+          } else {
+            console.log("going into else");
+            const cartIconElement =
+              document.querySelector("li.o_wsale_my_cart");
+            console.log("cartIconElement ", cartIconElement);
+            cartIconElement.classList.remove("d-none");
+            cartQuantityElement.classList.remove("d-none");
+            cartQuantityElement.classList.add("o_mycart_zoom_animation");
+            setTimeout(() =&gt; {
+              cartQuantityElement.textContent = cartQuantity;
+              cartQuantityElement.classList.remove("o_mycart_zoom_animation");
+            }, 300);
+          }
+        }
+      }
+
+      function showLoader(text) {
+        addBtn.innerHTML = `
+          &lt;span class="loader"&gt;&lt;/span&gt;
+          &lt;span&gt;${text}&lt;/span&gt;
+        `;
+        addBtn.disabled = true;
+      }
+
+      // 3️⃣ ADD TO CART (YOUR METHOD)
+      addBtn.onclick = async () =&gt; {
+        try {
+          showLoader("Initiating Membership…");
+          addBtn.disabled = true;
+
+          const response = await fetch("/shop/cart/add", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            credentials: "same-origin",
+            body: JSON.stringify({
+              params: {
+                product_template_id: tmpl.id,
+                product_id: productId,
+                add_qty: 1,
+              },
+            }),
+          });
+
+          if (!response.ok) throw new Error("Add to cart failed");
+
+          await response.json();
+
+          // Update cart icon
+          const cartQtyEl = document.querySelector(".my_cart_quantity");
+          if (cartQtyEl) {
+            const qty = Number(cartQtyEl.textContent || 0);
+            cartQtyEl.textContent = qty + 1;
+            updateCartIcon(qty + 1);
+          }
+
+          setTimeout(() =&gt; {
+            showLoader("Process Done..");
+
+            // Step 2: brief confirmation state
+            setTimeout(() =&gt; {
+              addBtn.innerHTML = "Taking you to the payment page…";
+
+              // Step 3: redirect immediately after
+              setTimeout(() =&gt; {
+                window.location.href = "/shop/payment";
+              }, 1000);
+            }, 1000);
+          }, 1000);
+
+          // Optional redirect
+          // window.location.href = "/shop/cart";
+        } catch (err) {
+          console.error(err);
+          alert("Failed to add membership");
+          addBtn.innerText = "Join Now";
+          addBtn.disabled = false;
+        }
+      };
+
+      grid.appendChild(card);
+    }
+
+    wrapper.appendChild(grid);
+  })();
+</script></div>
+    </section>
+    
+    
+    <section class="s_showcase o_colored_level pb0 pt32" data-vcss="003" data-snippet="s_showcase" style="background-color: #f9fafb;">
+    <div class="container">
+        <style>
+            /* UI Improvements for Showcase Section */
+            .custom-showcase-title {
+                color: #111827;
+                margin-bottom: 48px; /* Increased bottom margin for breathing room */
+                font-weight: 700;
+                text-align: center; /* Centered as requested */
+            }
+            
+            .feature-item {
+                display: flex;
+                align-items: flex-start;
+                margin-bottom: 24px;
+                padding: 24px;
+                background: #ffffff;
+                border: 1px solid #e5e7eb;
+                border-radius: 8px;
+                transition: transform 0.2s ease;
+            }
+
+            .s_showcase_icon {
+                font-size: 1.5rem;
+                width: 48px;
+                height: 48px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                border-radius: 8px !important;
+                background-color: #f3f4f6 !important;
+                color: #374151 !important;
+                margin-right: 20px !important;
+                flex-shrink: 0;
+            }
+
+            .feature-content h3 {
+                font-size: 1.15rem;
+                font-weight: 600;
+                color: #111827;
+                margin-bottom: 8px;
+            }
+
+            .feature-content p {
+                font-size: 0.95rem;
+                color: #4b5563;
+                line-height: 1.6;
+                margin-bottom: 0;
+            }
+
+            /* Responsive Image Handling */
+            .showcase-image-container {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            @media (max-width: 991.98px) {
+                .feature-item {
+                    margin-bottom: 16px;
+                }
+                .showcase-image-container {
+                    margin-top: 0px;
+                }
+                .mobile-display-none{
+                    display:none;
+                }
+            }
+        </style>
+
+        <div class="row">
+            <div class="col-12 o_colored_level">
+                <h2 class="h3-fs custom-showcase-title">Other Benefits That Actually Matter</h2>
+            </div>
+        </div>
+
+        <div class="row align-items-center">
+            <div class="col-lg-7 o_colored_level">
+                
+                <div class="feature-item o_colored_level" data-name="Feature">
+                    <i class="s_showcase_icon fa fa-star-o" role="img"/>
+                    <div class="feature-content d-flex flex-column">
+                        <h3 class="s_showcase_title h5-fs">Priority Milling Access</h3>
+                        <p>Your orders move ahead of the queue. That means faster processing, fresher output, and zero waiting during peak demand.</p>
+                    </div>
+                </div>
+
+                <div class="feature-item o_colored_level" data-name="Feature">
+                    <i class="s_showcase_icon fa fa-user-o" role="img"/>
+                    <div class="feature-content d-flex flex-column">
+                        <h3 class="s_showcase_title h5-fs">24/7 Support</h3>
+                        <p>Questions don’t follow office hours. Our support team is available round-the-clock to ensure you’re never stuck or waiting when it matters.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-5 showcase-image-container o_colored_level mobile-display-none">
+                <img src="/web/image/334-f855179d/7ce425ee-ce6a-41bf-9c0b-8cdaef8a99e8-removebg-preview.webp" alt="" class="img img-fluid rounded o_we_custom_image" style="max-height: 350px; object-fit: contain;" loading="lazy"/>
+            </div>
+        </div>
+    </div>
+</section>
+    
+   <section class="s_faq_collapse o_colored_level pb40 pt24" data-vcss="001" data-snippet="s_faq_collapse" style="background-color: #f9fafb;">
+    <div class="o_container_small">
+        <div class="row s_nb_column_fixed align-items-start">
+            <div class="o_colored_level col-lg-12 pt16 text-center mb16">
+                <h2 class="h2-fs fw-bold" style="color: #111827;">Frequently asked questions</h2>
+                <p class="pt4 lead text-muted">Here are some common questions about our company.</p>
+            </div>
+            
+            <style>
+                /* Main Container */
+                .custom-faq .accordion-item {
+                    border: 1px solid #e5e7eb !important;
+                    border-radius: 5px !important;
+                    margin-bottom: 12px;
+                    overflow: hidden;
+                    background: #ffffff !important;
+                    transition: border-color 0.2s ease;
+                }
+
+                /* Removing Hover effects */
+                .custom-faq .accordion-item:hover {
+                    border-color: #e5e7eb !important;
+                }
+
+                /* Header/Button Spacing Fixes */
+                .custom-faq .accordion-button {
+                    padding: 14px 24px; /* Reduced vertical padding to fix the gap */
+                    font-weight: 600;
+                    color: #374151;
+                    box-shadow: none !important;
+                    background-color: transparent !important;
+                    display: flex;
+                    align-items: center;
+                }
+
+                /* Tighten gap for text inside button */
+                .custom-faq .accordion-button p,
+                .custom-faq .accordion-button span {
+                    margin: 0 !important;
+                    padding: 0 !important;
+                    line-height: 1.2;
+                }
+
+                /* Smooth Icon Rotation (Fixes "zigzag" jump) */
+                .custom-faq .accordion-button::after {
+                    transition: transform 0.3s ease-in-out !important;
+                    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23374151'%3e%3cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3e%3c/svg%3e") !important;
+                }
+
+                /* Smooth transition for the collapse panel */
+                .custom-faq .accordion-collapse {
+                    transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+                }
+                
+                .custom-faq .accordion-body {
+                    padding: 16px 24px 2px 24px; /* Reduced top padding to fix internal gap */
+                    color: #6b7280;
+                    line-height: 1.6;
+                    border-top: 1px solid #f3f4f6; /* Very subtle line for separation */
+                }
+
+                /* Active state cleanup */
+                .custom-faq .accordion-button:not(.collapsed) {
+                    color: #111827;
+                    background-color: transparent !important;
+                }
+            </style>
+
+            <div class="s_col_no_bgcolor col-lg-12" data-name="Accordion Box">
+                <div data-name="Accordion" class="s_accordion">
+                    <div id="myCollapse" class="accordion accordion-flush custom-faq">
+                        
+                        <div class="accordion-item position-relative z-1" data-name="Accordion Item">
+                            <button type="button" class="accordion-header accordion-button gap-2 bg-transparent h6-fs fw-bold text-decoration-none text-reset transition-none justify-content-between" data-bs-toggle="collapse" aria-expanded="true" id="accordion-button996532_1" data-bs-target="#myCollapseTab996532_1" aria-controls="myCollapseTab996532_1">
+                                <span class="flex-grow-1"><p>When do membership benefits start?</p></span>
+                            </button>
+                            <div class="accordion-collapse collapse show" data-bs-parent="#myCollapse" role="region" id="myCollapseTab996532_1" aria-labelledby="accordion-button996532_1">
+                                <div class="accordion-body">
+                                    <p>Immediately after purchase.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item position-relative z-1" data-name="Accordion Item">
+                            <button type="button" class="accordion-header accordion-button gap-2 bg-transparent h6-fs fw-bold text-decoration-none text-reset transition-none collapsed justify-content-between" data-bs-toggle="collapse" aria-expanded="false" id="accordion-button996532_2" data-bs-target="#myCollapseTab996532_2" aria-controls="myCollapseTab996532_2">
+                                <span class="flex-grow-1">How can I contact customer support ?</span>
+                            </button>
+                            <div class="accordion-collapse collapse" data-bs-parent="#myCollapse" role="region" id="myCollapseTab996532_2" aria-labelledby="accordion-button996532_2">
+                                <div class="accordion-body">
+                                    <p>You can reach our customer support team by emailing care@auricmills.com, calling +91-9829225114, or using the live chat on our website. Our dedicated team is available 24/7 to assist with any inquiries or issues.</p>
+                                    <p>We’re committed to providing prompt and effective solutions to ensure your satisfaction.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+    
+</div>
+    </t>
+</template>
+</odoo>

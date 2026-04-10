@@ -2,7 +2,7 @@ import json
 import base64
 from odoo import http
 from odoo.http import request
-from .utils import get_image_url_doc, get_auric_initiator_data, get_inititator_working_hours
+from .utils import get_image_url_doc, get_auric_initiator_data, get_inititator_working_hours, get_secrets_from_system_parameters
 from datetime import datetime, timedelta
 import razorpay
 
@@ -24,9 +24,8 @@ class InitiatorAdvisorController(http.Controller):
             return
 
         employee_data = get_auric_initiator_data(employee_obj)
+        employee_data["profile_image"] = f"{request.httprequest.host_url}{employee_data['profile_image']}"
         employee_data['working_hours'] = get_inititator_working_hours(employee_obj)
-
-        print(F"Employee data: {employee_data}")
         
         return request.render('custom_website.auric_initiators_advisor_profile_template', employee_data)
 
@@ -189,7 +188,11 @@ class InitiatorAdvisorController(http.Controller):
     @http.route('/api/create-razorpay-order', type='jsonrpc', auth='user', methods=['POST'], csrf=False)
     def create_razorpay_order(self, **kwargs):
         amount = kwargs.get("amount")
-        client = razorpay.Client(auth=("rzp_test_SNtblbW7klZc73", "mbDL1DOdFHVUZtnQQ0xO1Y2T"))
+        
+        secrets = get_secrets_from_system_parameters(["razorpay_key_id", "razorpay_key_secret"])
+        print(f"Secret: {secrets}")
+        # client = razorpay.Client(auth=("rzp_test_SNtblbW7klZc73", "mbDL1DOdFHVUZtnQQ0xO1Y2T"))
+        client = razorpay.Client(auth=(secrets["razorpay_key_id"], secrets["razorpay_key_secret"]))
 
         order = client.order.create({
             "amount": int(amount) * 100,
@@ -212,10 +215,16 @@ class InitiatorAdvisorController(http.Controller):
         payment_id = kwargs.get("payment_id")
         order_id = kwargs.get("order_id")
         signature = kwargs.get("signature")
+        
+        secrets = get_secrets_from_system_parameters(["razorpay_key_id", "razorpay_key_secret"])
+        
+        print(f"Secret: {secrets}")
 
         if payment_id:
-
-            client = razorpay.Client(auth=("rzp_test_SNtblbW7klZc73", "mbDL1DOdFHVUZtnQQ0xO1Y2T"))
+            
+            
+            # client = razorpay.Client(auth=("rzp_test_SNtblbW7klZc73", "mbDL1DOdFHVUZtnQQ0xO1Y2T"))
+            client = razorpay.Client(auth=(secrets["razorpay_key_id"], secrets["razorpay_key_secret"]))
 
             params = {
                 'razorpay_order_id': order_id,

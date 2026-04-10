@@ -136,7 +136,7 @@
                         }
 
                         advisors.forEach(advisor => {
-
+                            console.log("Advisor behan ka loda: ", advisor)
                             const card = document.createElement("div");
                             card.style.display = "flex";
                             card.style.justifyContent = "space-between";
@@ -256,29 +256,11 @@
                             <!-- INFO GRID -->
                             <div class="info-grid">
 
-                                <!-- <div class="info-box">
-                                    <span>Email</span>
-                                    <strong>
-                                        <t t-if="work_email">
-                                            <a t-att-href="'mailto:%s' % work_email">
-                                                <t t-esc="work_email"/>
-                                            </a>
-                                        </t>
-                                        <t t-else="">Not Available</t>
-                                    </strong>
-                                </div>
-
-                                <div class="info-box">
-                                    <span>Phone</span>
-                                    <strong>
-                                        <t t-esc="work_phone or 'Not Available'"/>
-                                    </strong>
-                                </div> -->
 
                                 <div class="info-box">
                                     <span>Experience</span>
                                     <strong>
-                                        <t t-esc="experience"/> Years
+                                        <t t-esc="experience"/>
                                     </strong>
                                 </div>
 
@@ -344,7 +326,8 @@
                             </div> 
 
                             <!-- BUTTON -->
-                            <button class="book-btn" onclick="bookSession()">
+                            <button class="book-btn"
+                                    t-att-onclick="'bookSession(%s)' % id">
                                 Book a Session
                             </button>
 
@@ -486,8 +469,13 @@
 
             <!-- ================= JAVASCRIPT ================= -->
             <script>
-                function bookSession() {
-                    alert("Booking functionality will be integrated soon.");
+                function bookSession(employee_id) {
+                    console.log("Booking session for employee ID:", employee_id);
+                    if (!employee_id) {
+                        alert("Employee ID missing!");
+                        return;
+                    }
+                    window.location.href = "/book-advice-template?employee_id=" + employee_id;
                 }
             </script>
 

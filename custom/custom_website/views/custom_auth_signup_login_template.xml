@@ -89,6 +89,14 @@
                             })
                             .then(function (data) {
                                 countries = data.result || [];
+
+                                const india = countries.find(c => c.name.toLowerCase() === "india" || c.code === "+91");
+                                if (india) {
+                                    searchInput.value = india.code + " (" + india.name + ")";
+                                    countryCodeInput.value = india.code;
+                                    countryNameInput.value = india.name;
+                                    countryIdInput.value = india.id;
+                                }
                             })
                             .catch(function (error) {
                                 console.error("Error fetching countries:", error);
@@ -120,7 +128,7 @@
                 </script>
             </xpath>
 
-        <!-- <xpath expr="//t[@t-call='auth_signup.fields']" position="after">
+        <xpath expr="//t[@t-call='auth_signup.fields']" position="after">
             <div class="mb-3 field-mobile">
                 <label for="referral_code" class="form-label">Referral Code (Optional)</label>
                 <input type="text"
@@ -129,7 +137,7 @@
                        class="form-control"
                        placeholder="Enter Referral Code"/>
             </div>
-        </xpath> -->
+        </xpath>
 
     </template>
 

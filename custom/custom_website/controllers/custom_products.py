@@ -504,3 +504,35 @@ class CustomProductApi(http.Controller):
             })
 
         return {'variants': variants}
+    
+    
+    @http.route('/get_product_meter_images/<int:product_id>', type='http', auth='public', csrf=False)
+    def get_product_meter_images(self, product_id):
+
+        product = request.env['product.template'].sudo().browse(product_id)
+
+        if not product.exists():
+            return request.make_response(
+                json.dumps({"status": "error", "message": "Product not found"}),
+                headers=[('Content-Type', 'application/json')]
+            )
+
+        def get_url(field_name):
+            if getattr(product, field_name):
+                return f"/web/image/product.template/{product.id}/{field_name}"
+            return None
+
+        data = {
+            "protein_meter_image": get_url("protein_meter_image"),
+            "gi_impact_meter_image": get_url("gi_impact_meter_image"),
+            "gut_health_meter_image": get_url("gut_health_meter_image"),
+            "fibre_meter_image": get_url("fibre_meter_image"),
+        }
+
+        return request.make_response(
+            json.dumps({
+                "status": "success",
+                "data": data
+            }),
+            headers=[('Content-Type', 'application/json')]
+        )

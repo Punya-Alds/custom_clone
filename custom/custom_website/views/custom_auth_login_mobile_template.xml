@@ -129,6 +129,14 @@
                             })
                             .then(function (data) {
                                 countries = data.result || [];
+
+                                const india = countries.find(c => c.name.toLowerCase() === "india" || c.code === "+91");
+                                if (india) {
+                                    searchInput.value = india.code + " (" + india.name + ")";
+                                    countryCodeInput.value = india.code;
+                                    countryNameInput.value = india.name;
+                                    countryIdInput.value = india.id;
+                                }
                             })
                             .catch(function (error) {
                                 console.error("Error fetching countries:", error);

@@ -2,29 +2,51 @@ import json
 import base64
 from odoo import http
 from odoo.http import request
+from .utils import send_message_to_customer, send_message_on_mail
+from odoo.addons.custom_website.data.become_auric_initiator_mail_template import subject, body
 
 
 class ApplyController(http.Controller):
+    
+    @http.route('/get-countries', type='http', auth='public', csrf=False, methods=['GET'])
+    def get_countries(self):
+        countries_obj = request.env['res.country'].sudo().search([])
+        
+        countries = []
+        
+        for country in countries_obj:
+            data = {
+                "id": country.id,
+                "name": country.name,
+                "code": country.code,
+                "phone_code": country.phone_code
+            }
+            
+            countries.append(data)
+            
+        return http.Response(
+            json.dumps({
+                "status": 200,
+                "countries": countries
+            }),
+            content_type="application/json",
+            status=200
+        )
+        
 
     @http.route('/apply-btn', type='http', auth='public', csrf=False, methods=['POST'])
     def apply_btn(self, **kw):
         try:
             print(F"Kwwww: {kw}")
             email = kw.get("email")
-            mobile = kw.get("mobile")
+            mobile = f"{kw.get('prefix')}{kw.get('mobile')}"
 
-            # -----------------------
-            # 1️⃣ Basic Validation
-            # -----------------------
             if not email and not mobile:
                 return self._response(
                     400,
                     "Email or Mobile is required."
                 )
 
-            # -----------------------
-            # 2️⃣ Check Duplicate Applicant
-            # -----------------------
             domain = [
                 ('active', '=', True),
                 '|',
@@ -40,9 +62,6 @@ class ApplyController(http.Controller):
                     "Applicant already exists with this email or mobile."
                 )
 
-            # -----------------------
-            # 3️⃣ Fetch Required Records
-            # -----------------------
             job = request.env['hr.job'].sudo().search(
                 [('name', '=', 'Auric Initiator')],
                 limit=1
@@ -86,6 +105,7 @@ class ApplyController(http.Controller):
                 "profession": kw.get("profession"),
                 "applicant_user_id": request.env.user.id,
                 "city": kw.get("city"),
+                "country": kw.get("country"),
                 "state": kw.get("state"),
                 "experience": kw.get("experience"),
                 "department_id": department_obj.id
@@ -93,14 +113,51 @@ class ApplyController(http.Controller):
 
             applicant = request.env['hr.applicant'].sudo().create(payload)
 
-            partner_obj = request.env['res.partner'].sudo().browse(request.env.user.partner_id.id)
+            # partner_obj = request.env['res.partner'].sudo().browse(request.env.user.partner_id.id)
 
-            if partner_obj:
-                partner_obj.write({
-                    "name": kw.get("partner_name"),
-                    "email": email,
-                    "phone": mobile
-                })
+            # if partner_obj:
+            #     partner_obj.write({
+            #         "name": kw.get("partner_name"),
+            #         "email": email,
+            #         "phone": mobile
+            #     })
+            
+            
+            # send_message_on_mail(
+            #     email=email,
+            #     subject=subject,
+            #     body=body
+            # )
+            
+            # send_message_to_customer(
+            #     customer_number=mobile,
+            #     message=f'''
+            #     Hi {kw.get("partner_name")},
+            #         Your application for the Auric Initiator Program has been received. Our team is now verifying your details.
+
+            #         Once approved, you will receive:
+            #         • Free Auric flour sample
+            #         • Your referral code + QR
+            #         • E-Guide & E-Agreement
+            #         • Social media templates
+
+            #         As an approved Initiator, you earn:
+            #         • Lifetime commission on your client’s future orders
+            #         • Client gets free Auric Gold Membership (₹500 value)
+            #         • Eligibility for expert empanelment & referrals
+            #         • ₹1 per like for tagged posts
+            #         • ₹200 cashback for every initiator you add
+            #         • Monthly incentives (5%–15%)
+
+            #         We’ll update you once verification is complete.
+            #         For support: care@auricmills.com
+
+            #         — Auric Mills
+            #     '''
+                
+            # )
+            
+            
 
             return http.Response(
                 json.dumps({

@@ -7,7 +7,8 @@
     'summary': 'Custom Accounts related changes',
     'depends': ['base', 'account'],
     'data': [
-        "views/custom_invoice_template.xml"
+        "views/custom_invoice_template.xml",
+        "views/custom_account_move.xml"
     ],
     'installable': True,
     'application': True,

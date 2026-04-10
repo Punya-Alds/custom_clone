@@ -1,0 +1,1242 @@
+<odoo>
+    <!-- <template id="custom_website.website_connect_us" name="Connect Us">
+        <t t-call="website.layout">
+            <div id="wrap" class="oe_structure oe_empty">
+                <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+
+                <style>
+                body {
+                    margin: 0;
+                    font-family: "Segoe UI", sans-serif;
+                    background: #f9fafb;
+                }
+
+                .container {
+                    max-width: 1100px;
+                    margin: auto;
+                    padding: 0 16px 48px;
+                }
+
+                /* Title */
+                .title {
+                    text-align: center;
+                    font-size: 32px;
+                    font-weight: bolder;
+                    margin-top: 0;
+                    margin-bottom: 12px;
+                }
+
+                /* Brand Text */
+                .brand-text {
+                    text-align: center;
+                    font-size: 16px;
+                    color: #6b7280;
+                    line-height: 1.6;
+                    margin-bottom: 45px;
+                }
+
+                /* Input */
+                .connect-box {
+                    max-width: 480px;
+                    margin: auto;
+                }
+
+                .input-row {
+                    display: flex;
+                    gap: 8px;
+                }
+
+                .input-row input {
+                    flex: 1;
+                    padding: 10px 12px;
+                    font-size: 15px;
+                    border-radius: 8px;
+                    border: 1px solid #ccc;
+                }
+
+                .input-row button {
+                    padding: 10px 18px;
+                    border-radius: 8px;
+                    border: none;
+                    background: #7a4a1d;
+                    color: #fff;
+                    font-size: 15px;
+                    cursor: pointer;
+                }
+
+                .validation {
+                    margin-top: 6px;
+                    font-size: 14px;
+                    font-weight: 600;
+                    color: #6b7280;
+                }
+
+                /* Cards */
+                .cards {
+                    display: none;
+                    margin: 32px 0;
+                    display: flex;
+                    flex-direction: column;
+                    gap: 16px;
+                }
+
+                .card {
+                    background: #fff;
+                    padding: 18px;
+                    border-radius: 14px;
+                    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+                    position: relative;
+                }
+
+                .card .type {
+                    font-size: 13px;
+                    font-weight: 700;
+                    margin-bottom: 6px;
+                }
+
+                .type.operational {
+                    color: #15803d;
+                }
+                .type.progress {
+                    color: #2563eb;
+                }
+                .type.planning {
+                    color: #ea580c;
+                }
+
+                .card p {
+                    font-size: 14px;
+                    margin: 4px 0;
+                    color: #444;
+                }
+
+                .map-link {
+                    position: absolute;
+                    bottom: 14px;
+                    right: 14px;
+                    font-size: 22px;
+                    cursor: pointer;
+                }
+
+                /* Map */
+                #map {
+                    height: 420px;
+                    border-radius: 14px;
+                }
+
+                /* Mobile */
+                @media (max-width: 600px) {
+                    .title {
+                    font-size: 24px;
+                    }
+                    .input-row {
+                    flex-direction: row;
+                    padding-left: 10px;
+                    padding-right: 10px;
+                    }
+                    #map {
+                    height: 320px;
+                    }
+                    
+                    .navbar{
+                        height: 5.5rem;
+                    }
+                }
+                </style>
+
+                <div class="container">
+                <div class="title">Connect with Auric Mills</div>
+
+                <div class="brand-text">
+                    Connect with Auric Mills to discover verified milling locations near you.Get direct access to operational units and upcoming facilities.Transparency, accessibility, and trust—right at your fingertips.
+                </div>
+
+                <div class="connect-box">
+                    <div class="input-row">
+                    <input type="text" id="pincode" placeholder="Enter pincode" maxlength="6"/>
+                    <button onclick="connect()">Connect</button>
+                    </div>
+                    <div class="validation" id="validationMsg"/>
+                </div>
+
+                <div class="cards" id="cards"/>
+
+                <div id="map"/>
+                </div>
+
+                <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"/>
+
+                <script>
+                /* ================= MAP SETUP ================= */
+
+                const indiaBounds = [
+                    [6.5, 68.1],
+                    [35.7, 97.4],
+                ];
+
+                const map = L.map("map", {
+                    maxBounds: indiaBounds,
+                    minZoom: 4,
+                    maxZoom: 8,
+                }).setView([22.5937, 78.9629], 5);
+
+                L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png").addTo(map);
+
+                let markers = [];
+
+                /* ================= ICONS ================= */
+
+                const icons = {
+                    Operational: L.icon({
+                    iconUrl: "https://maps.google.com/mapfiles/ms/icons/green-dot.png",
+                    iconSize: [32, 32],
+                    }),
+                    "Under Development": L.icon({
+                    iconUrl: "https://maps.google.com/mapfiles/ms/icons/blue-dot.png",
+                    iconSize: [32, 32],
+                    }),
+                    "Under Planning": L.icon({
+                    iconUrl: "https://maps.google.com/mapfiles/ms/icons/orange-dot.png",
+                    iconSize: [32, 32],
+                    }),
+                };
+
+                /* ================= STATE FALLBACK COORDS ================= */
+
+                const stateFallbackCoords = {
+                    Delhi: [28.6139, 77.2090],
+                    Maharashtra: [19.7515, 75.7139],
+                    Karnataka: [15.3173, 75.7139],
+                    "Tamil Nadu": [11.1271, 78.6569],
+                    Telangana: [18.1124, 79.0193],
+                    Gujarat: [22.2587, 71.1924],
+                    Rajasthan: [27.0238, 74.2179],
+                    "Uttar Pradesh": [26.8467, 80.9462],
+                    "West Bengal": [22.9868, 87.8550],
+                    Kerala: [10.8505, 76.2711],
+                    Punjab: [31.1471, 75.3412],
+                    Haryana: [29.0588, 76.0856],
+                    "Madhya Pradesh": [22.9734, 78.6569],
+                    Bihar: [25.0961, 85.3131],
+                    Odisha: [20.9517, 85.0985],
+                    "Andhra Pradesh": [15.9129, 79.7400],
+                };
+
+                /* ================= API ================= */
+
+                async function fetchLocations(pincode = "") {
+                    const url = pincode
+                    ? `/api/get-locations?pincode=${pincode}`
+                    : `/api/get-locations`;
+
+                    const res = await fetch(url);
+                    const json = await res.json();
+                    return json.data || [];
+                }
+
+                /* ================= MAP ================= */
+
+                function clearMarkers() {
+                    markers.forEach((m) =&gt; map.removeLayer(m));
+                    markers = [];
+                }
+
+                function renderMap(locations) {
+                    clearMarkers();
+
+                    locations.forEach((l) =&gt; {
+                    let lat = l.lat;
+                    let lng = l.long;
+
+                    // FALLBACK TO STATE CENTER
+                    if ((!lat || !lng) &amp;&amp; l.state &amp;&amp; stateFallbackCoords[l.state]) {
+                        [lat, lng] = stateFallbackCoords[l.state];
+                    }
+
+                    if (!lat || !lng) return;
+
+                    const status = l.tags[0];
+                    const icon = icons[status];
+
+                    const marker = L.marker([lat, lng], { icon })
+                        .addTo(map)
+                        .bindPopup(`
+                        &lt;b&gt;${l.name}&lt;/b&gt;&lt;br/&gt;
+                        ${status}&lt;br/&gt;
+                        ${l.city || l.state}
+                        `);
+
+                    markers.push(marker);
+                    });
+
+                    if (markers.length) {
+                    const group = new L.featureGroup(markers);
+                    map.fitBounds(group.getBounds().pad(0.3));
+                    }
+                }
+
+                /* ================= CARDS ================= */
+
+                function renderCards(locations) {
+                    const cards = document.getElementById("cards");
+                    cards.innerHTML = "";
+                    cards.style.display = locations.length ? "flex" : "none";
+
+                    locations.forEach((l) =&gt; {
+                    const status = l.tags[0];
+
+                    const typeClass =
+                        status === "Operational"
+                        ? "operational"
+                        : status === "Under Development"
+                        ? "progress"
+                        : "planning";
+
+                    cards.innerHTML += `
+                        &lt;div class="card"&gt;
+                        &lt;div class="type ${typeClass}"&gt;${status}&lt;/div&gt;
+                        &lt;p&gt;&lt;b&gt;${l.name}&lt;/b&gt;&lt;/p&gt;
+                        &lt;p&gt;${l.street} ${l.street2}&lt;/p&gt;
+                        &lt;p&gt;${l.city} - ${l.pincode}&lt;/p&gt;
+                        &lt;p&gt;&lt;b&gt;Phone:&lt;/b&gt; ${l.phone || "-"}&lt;/p&gt;
+                        &lt;p&gt;&lt;b&gt;Email:&lt;/b&gt; ${l.email || "-"}&lt;/p&gt;
+                        &lt;div class="map-link"
+                            onclick="window.open('https://www.google.com/maps/search/?api=1&amp;query=${l.lat || ""},${l.long || ""}')"&gt;
+                            📍
+                        &lt;/div&gt;
+                        &lt;/div&gt;
+                    `;
+                    });
+                }
+
+                /* ================= USER ACTION ================= */
+
+                async function connect() {
+                    const pin = document.getElementById("pincode").value.trim();
+                    const msg = document.getElementById("validationMsg");
+
+                    msg.textContent = "";
+
+                    if (!pin) {
+                    msg.textContent = "Enter pincode";
+                    return;
+                    }
+
+                    if (!/^\d{6}$/.test(pin)) {
+                    msg.textContent = "Invalid pincode";
+                    return;
+                    }
+
+                    const locations = await fetchLocations(pin);
+
+                    if (!locations.length) {
+                    msg.textContent = "No locations found";
+                    return;
+                    }
+
+                    renderMap(locations);
+                    renderCards(locations);
+                }
+
+                /* ================= INITIAL LOAD ================= */
+
+                window.addEventListener("DOMContentLoaded", async () =&gt; {
+                    const locations = await fetchLocations();
+                    renderMap(locations);
+                });
+                </script>
+            </div>
+        </t>
+    </template> -->
+
+    <!-- <template id="custom_website.website_connect_us" name="Connect Us">
+        <t t-call="website.layout">
+            <div id="wrap" class="oe_structure oe_empty">
+                <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+
+                <style>
+                /* Wrapper for safety */
+                #cit-main-wrapper {
+                    width: 100%;
+                    overflow-x: hidden;
+                }
+
+                /* Original Classes - Inko touch nahi kiya gaya */
+                .container {
+                    max-width: 1100px;
+                    margin: auto;
+                    padding: 0 16px 48px;
+                    box-sizing: border-box;
+                }
+
+                .title {
+                    text-align: center;
+                    font-size: 32px;
+                    font-weight: bolder;
+                    margin-top: 0;
+                    margin-bottom: 12px;
+                }
+
+                .brand-text {
+                    text-align: center;
+                    font-size: 16px;
+                    color: #6b7280;
+                    line-height: 1.6;
+                    margin-bottom: 45px;
+                }
+
+                .connect-box {
+                    max-width: 480px;
+                    margin: auto;
+                }
+
+                .input-row {
+                    display: flex;
+                    gap: 8px;
+                }
+
+                .input-row input {
+                    flex: 1;
+                    padding: 10px 12px;
+                    font-size: 15px;
+                    border-radius: 8px;
+                    border: 1px solid #ccc;
+                }
+
+                .input-row button {
+                    padding: 10px 18px;
+                    border-radius: 8px;
+                    border: none;
+                    background: #7a4a1d;
+                    color: #fff;
+                    font-size: 15px;
+                    cursor: pointer;
+                }
+
+                .validation {
+                    margin-top: 6px;
+                    font-size: 14px;
+                    font-weight: 600;
+                    color: #6b7280;
+                }
+
+                .cards {
+                    display: none;
+                    margin: 32px 0;
+                    display: flex;
+                    flex-wrap: wrap; 
+                    gap: 16px;
+                    justify-content: center;
+                }
+
+                .card {
+                    background: #fff;
+                    padding: 18px;
+                    border-radius: 14px;
+                    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+                    position: relative;
+                    flex: 1 1 300px;
+                    max-width: 100%;
+                }
+
+                .card .type {
+                    font-size: 13px;
+                    font-weight: 700;
+                    margin-bottom: 6px;
+                }
+
+                .type.operational { color: #15803d; }
+                .type.progress { color: #2563eb; }
+                .type.planning { color: #ea580c; }
+
+                .card p {
+                    font-size: 14px;
+                    margin: 4px 0;
+                    color: #444;
+                }
+
+                .map-link {
+                    position: absolute;
+                    bottom: 14px;
+                    right: 14px;
+                    font-size: 22px;
+                    cursor: pointer;
+                }
+
+                #map {
+                    height: 420px;
+                    border-radius: 14px;
+                    width: 100%;
+                }
+
+                /* 1. TABLET FIX (Between 601px and 1024px) */
+                @media (min-width: 601px) and (max-width: 1024px) {
+                    .container {
+                    padding: 0 20px 15px !important; /* Force side gaps on Tablets */
+                    }
+                    #map {
+                    width: 100% !important;
+                    }
+                }
+
+                /* 2. MOBILE FIX (Up to 600px) */
+                @media (max-width: 600px) {
+                    .container {
+                    padding: 0 10px 10px !important; /* Side gap for small screens */
+                    }
+                    .title {
+                    font-size: 22px;
+                    padding: 0 10px;
+                    }
+                    .brand-text {
+                    font-size: 14px;
+                    padding: 0 15px;
+                    }
+                    .input-row {
+                    flex-direction: column;
+                    padding: 0 10px;
+                    }
+                    #map {
+                    height: 320px;
+                    width: 94% !important; 
+                    margin: 0 auto !important;
+                    display: block;
+                    }
+                    .cards {
+                    padding: 0 15px;
+                    }
+                }
+                </style>
+
+                <div id="cit-main-wrapper">
+                    <div class="container">
+                        <div class="title">Let's Connect with Auric Mills</div>
+
+                        <div class="brand-text">
+                        Connect with Auric Mills to discover verified milling locations near you.<br/>
+                        Get direct access to operational units and upcoming facilities.<br/>
+                        Transparency, accessibility, and trust right at your fingertips.
+                        </div>
+
+                        <div class="connect-box">
+                        <div class="input-row">
+                            <input type="text" id="pincode" placeholder="Enter pincode" maxlength="6"/>
+                            <button onclick="connect()">Connect</button>
+                        </div>
+                        <div class="validation" id="validationMsg"/>
+                        </div>
+
+                        <div class="cards" id="cards"/>
+
+                        <div id="map"/>
+                    </div>
+                </div>
+
+                <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"/>
+
+                <script>
+                /* ================= MAP LOGIC (NO CHANGES) ================= */
+                const indiaBounds = [[6.5, 68.1], [35.7, 97.4]];
+                const map = L.map("map", {
+                    maxBounds: indiaBounds,
+                    minZoom: 4,
+                    maxZoom: 8,
+                }).setView([22.5937, 78.9629], 5);
+
+                L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png").addTo(map);
+
+                let markers = [];
+
+                const icons = {
+                    Operational: L.icon({
+                    iconUrl: "https://maps.google.com/mapfiles/ms/icons/green-dot.png",
+                    iconSize: [32, 32],
+                    }),
+                    "Under Development": L.icon({
+                    iconUrl: "https://maps.google.com/mapfiles/ms/icons/blue-dot.png",
+                    iconSize: [32, 32],
+                    }),
+                    "Under Planning": L.icon({
+                    iconUrl: "https://maps.google.com/mapfiles/ms/icons/orange-dot.png",
+                    iconSize: [32, 32],
+                    }),
+                };
+
+                const stateFallbackCoords = {
+                    Delhi: [28.6139, 77.2090], Maharashtra: [19.7515, 75.7139],
+                    Karnataka: [15.3173, 75.7139], "Tamil Nadu": [11.1271, 78.6569],
+                    Telangana: [18.1124, 79.0193], Gujarat: [22.2587, 71.1924],
+                    Rajasthan: [27.0238, 74.2179], "Uttar Pradesh": [26.8467, 80.9462],
+                    "West Bengal": [22.9868, 87.8550], Kerala: [10.8505, 76.2711],
+                    Punjab: [31.1471, 75.3412], Haryana: [29.0588, 76.0856],
+                    "Madhya Pradesh": [22.9734, 78.6569], Bihar: [25.0961, 85.3131],
+                    Odisha: [20.9517, 85.0985], "Andhra Pradesh": [15.9129, 79.7400],
+                };
+
+                async function fetchLocations(pincode = "") {
+                    const url = pincode ? `/api/get-locations?pincode=${pincode}` : `/api/get-locations`;
+                    const res = await fetch(url);
+                    const json = await res.json();
+                    return json.data || [];
+                }
+
+                function clearMarkers() {
+                    markers.forEach((m) =&gt; map.removeLayer(m));
+                    markers = [];
+                }
+
+                function renderMap(locations) {
+                    clearMarkers();
+                    locations.forEach((l) =&gt; {
+                    let lat = l.lat; let lng = l.long;
+                    if ((!lat || !lng) &amp;&amp; l.state &amp;&amp; stateFallbackCoords[l.state]) {
+                        [lat, lng] = stateFallbackCoords[l.state];
+                    }
+                    if (!lat || !lng) return;
+                    const status = l.tags[0];
+                    const icon = icons[status] || icons["Operational"];
+                    const marker = L.marker([lat, lng], { icon }).addTo(map).bindPopup(`
+                        &lt;b&gt;${l.name}&lt;/b&gt;&lt;br/&gt;${status}&lt;br/&gt;${l.city || l.state}
+                    `);
+                    markers.push(marker);
+                    });
+                    if (markers.length) {
+                    const group = new L.featureGroup(markers);
+                    map.fitBounds(group.getBounds().pad(0.3));
+                    }
+                }
+
+                function renderCards(locations) {
+                    const cards = document.getElementById("cards");
+                    cards.innerHTML = "";
+                    cards.style.display = locations.length ? "flex" : "none";
+                    locations.forEach((l) =&gt; {
+                    const status = l.tags[0];
+                    const typeClass = status === "Operational" ? "operational" : 
+                                        status === "Under Development" ? "progress" : "planning";
+                    cards.innerHTML += `
+                        &lt;div class="card"&gt;
+                        &lt;div class="type ${typeClass}"&gt;${status}&lt;/div&gt;
+                        &lt;p&gt;&lt;b&gt;${l.name}&lt;/b&gt;&lt;/p&gt;
+                        &lt;p&gt;${l.street} ${l.street2}&lt;/p&gt;
+                        &lt;p&gt;${l.city} - ${l.pincode}&lt;/p&gt;
+                        &lt;p&gt;&lt;b&gt;Phone:&lt;/b&gt; ${l.phone || "-"}&lt;/p&gt;
+                        &lt;p&gt;&lt;b&gt;Email:&lt;/b&gt; ${l.email || "-"}&lt;/p&gt;
+                        &lt;div class="map-link" onclick="window.open('http://googleusercontent.com/maps.google.com/7{l.lat},${l.long}')"&gt;📍&lt;/div&gt;
+                        &lt;/div&gt;
+                    `;
+                    });
+                }
+
+                async function connect() {
+                    const pin = document.getElementById("pincode").value.trim();
+                    const msg = document.getElementById("validationMsg");
+                    msg.textContent = "";
+                    if (!pin) { msg.textContent = "Enter pincode"; return; }
+                    if (!/^\d{6}$/.test(pin)) { msg.textContent = "Invalid pincode"; return; }
+                    const locations = await fetchLocations(pin);
+                    if (!locations.length) { msg.textContent = "No locations found"; return; }
+                    renderMap(locations);
+                    renderCards(locations);
+                }
+
+                window.addEventListener("DOMContentLoaded", async () =&gt; {
+                    const locations = await fetchLocations();
+                    renderMap(locations);
+                });
+                </script>
+            </div>
+        </t>
+    </template> -->
+
+    <template id="custom_website.website_connect_us" name="Connect Us">
+    <t t-call="website.layout">
+        <div id="wrap" class="oe_structure oe_empty"><section class="s_embed_code o_colored_level pt48 pb16 text-center" data-snippet="s_embed_code" data-name="Embed Code" style="background-color: rgb(249, 250, 251);">
+        <template class="s_embed_code_saved"><meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Connect with Auric Mills</title>
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+
+<style>
+  /* Wrapper for safety */
+  #cit-main-wrapper {
+    width: 100%;
+    overflow-x: hidden;
+  }
+
+  /* Original Classes - Inko touch nahi kiya gaya */
+  .container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 0 16px 48px;
+    box-sizing: border-box;
+  }
+
+  .title {
+    text-align: center;
+    font-size: 32px;
+    font-weight: bolder;
+    margin-top: 0;
+    margin-bottom: 12px;
+  }
+
+  .brand-text {
+    text-align: center;
+    font-size: 16px;
+    color: #6b7280;
+    line-height: 1.6;
+    margin-bottom: 45px;
+  }
+
+  .connect-box {
+    max-width: 480px;
+    margin: auto;
+  }
+
+  .input-row {
+    display: flex;
+    gap: 8px;
+  }
+
+  .input-row input {
+    flex: 1;
+    padding: 10px 12px;
+    font-size: 15px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+  }
+
+  .input-row button {
+    padding: 10px 18px;
+    border-radius: 8px;
+    border: none;
+    background: #7a4a1d;
+    color: #fff;
+    font-size: 15px;
+    cursor: pointer;
+  }
+
+  .validation {
+    margin-top: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #6b7280;
+  }
+
+  .cards {
+    display: none;
+    margin: 32px 0;
+    display: flex;
+    flex-wrap: wrap; 
+    gap: 16px;
+    justify-content: center;
+  }
+
+  .card {
+    background: #fff;
+    padding: 18px;
+    border-radius: 14px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+    position: relative;
+    flex: 1 1 300px;
+    max-width: 100%;
+  }
+
+  .card .type {
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  .type.operational { color: #15803d; }
+  .type.progress { color: #2563eb; }
+  .type.planning { color: #ea580c; }
+
+  .card p {
+    font-size: 14px;
+    margin: 4px 0;
+    color: #444;
+  }
+
+  .map-link {
+    position: absolute;
+    bottom: 14px;
+    right: 14px;
+    font-size: 22px;
+    cursor: pointer;
+  }
+
+  #map {
+    height: 420px;
+    border-radius: 14px;
+    width: 100%;
+  }
+
+  /* 1. TABLET FIX (Between 601px and 1024px) */
+  @media (min-width: 601px) and (max-width: 1024px) {
+    .container {
+      padding: 0 20px 15px !important; /* Force side gaps on Tablets */
+    }
+    #map {
+      width: 100% !important;
+    }
+  }
+
+  /* 2. MOBILE FIX (Up to 600px) */
+  @media (max-width: 600px) {
+    .container {
+      padding: 0 10px 10px !important; /* Side gap for small screens */
+    }
+    .title {
+      font-size: 22px;
+      padding: 0 10px;
+    }
+    .brand-text {
+      font-size: 14px;
+      padding: 0 15px;
+    }
+    .input-row {
+      flex-direction: column;
+      padding: 0 10px;
+    }
+    #map {
+      height: 320px;
+      width: 94% !important; 
+      margin: 0 auto !important;
+      display: block;
+    }
+    .cards {
+      padding: 0 15px;
+    }
+  }
+</style>
+
+<div id="cit-main-wrapper">
+  <div class="container">
+    <div class="title">Let's Connect with Auric Mills</div>
+
+    <div class="brand-text">
+      Connect with Auric Mills to discover verified milling locations near you.<br/>
+      Get direct access to operational units and upcoming facilities.<br/>
+      Transparency, accessibility, and trust right at your fingertips.
+    </div>
+
+    <div class="connect-box">
+      <div class="input-row">
+        <input type="text" id="pincode" placeholder="Enter pincode" maxlength="6"/>
+        <button onclick="connect()">Connect</button>
+      </div>
+      <div class="validation" id="validationMsg"/>
+    </div>
+
+    <div class="cards" id="cards"/>
+
+    <div id="map"/>
+  </div>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"/>
+
+<script>
+  /* ================= MAP LOGIC (NO CHANGES) ================= */
+  const indiaBounds = [[6.5, 68.1], [35.7, 97.4]];
+  const map = L.map("map", {
+    maxBounds: indiaBounds,
+    minZoom: 4,
+    maxZoom: 8,
+  }).setView([22.5937, 78.9629], 5);
+
+  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png").addTo(map);
+
+  let markers = [];
+
+  const icons = {
+    Operational: L.icon({
+      iconUrl: "https://maps.google.com/mapfiles/ms/icons/green-dot.png",
+      iconSize: [32, 32],
+    }),
+    "Under Development": L.icon({
+      iconUrl: "https://maps.google.com/mapfiles/ms/icons/blue-dot.png",
+      iconSize: [32, 32],
+    }),
+    "Under Planning": L.icon({
+      iconUrl: "https://maps.google.com/mapfiles/ms/icons/orange-dot.png",
+      iconSize: [32, 32],
+    }),
+  };
+
+  const stateFallbackCoords = {
+    Delhi: [28.6139, 77.2090], Maharashtra: [19.7515, 75.7139],
+    Karnataka: [15.3173, 75.7139], "Tamil Nadu": [11.1271, 78.6569],
+    Telangana: [18.1124, 79.0193], Gujarat: [22.2587, 71.1924],
+    Rajasthan: [27.0238, 74.2179], "Uttar Pradesh": [26.8467, 80.9462],
+    "West Bengal": [22.9868, 87.8550], Kerala: [10.8505, 76.2711],
+    Punjab: [31.1471, 75.3412], Haryana: [29.0588, 76.0856],
+    "Madhya Pradesh": [22.9734, 78.6569], Bihar: [25.0961, 85.3131],
+    Odisha: [20.9517, 85.0985], "Andhra Pradesh": [15.9129, 79.7400],
+  };
+
+  async function fetchLocations(pincode = "") {
+    const url = pincode ? `/api/get-locations?pincode=${pincode}` : `/api/get-locations`;
+    const res = await fetch(url);
+    const json = await res.json();
+    return json.data || [];
+  }
+
+  function clearMarkers() {
+    markers.forEach((m) =&gt; map.removeLayer(m));
+    markers = [];
+  }
+
+  function renderMap(locations) {
+    clearMarkers();
+    locations.forEach((l) =&gt; {
+      let lat = l.lat; let lng = l.long;
+      if ((!lat || !lng) &amp;&amp; l.state &amp;&amp; stateFallbackCoords[l.state]) {
+        [lat, lng] = stateFallbackCoords[l.state];
+      }
+      if (!lat || !lng) return;
+      const status = l.tags[0];
+      const icon = icons[status] || icons["Operational"];
+      const marker = L.marker([lat, lng], { icon }).addTo(map).bindPopup(`
+          &lt;b&gt;${l.name}&lt;/b&gt;&lt;br/&gt;${status}&lt;br/&gt;${l.city || l.state}
+      `);
+      markers.push(marker);
+    });
+    if (markers.length) {
+      const group = new L.featureGroup(markers);
+      map.fitBounds(group.getBounds().pad(0.3));
+    }
+  }
+
+  function renderCards(locations) {
+    const cards = document.getElementById("cards");
+    cards.innerHTML = "";
+    cards.style.display = locations.length ? "flex" : "none";
+    locations.forEach((l) =&gt; {
+      const status = l.tags[0];
+      const typeClass = status === "Operational" ? "operational" : 
+                        status === "Under Development" ? "progress" : "planning";
+      cards.innerHTML += `
+        &lt;div class="card"&gt;
+          &lt;div class="type ${typeClass}"&gt;${status}&lt;/div&gt;
+          &lt;p&gt;&lt;b&gt;${l.name}&lt;/b&gt;&lt;/p&gt;
+          &lt;p&gt;${l.street} ${l.street2}&lt;/p&gt;
+          &lt;p&gt;${l.city} - ${l.pincode}&lt;/p&gt;
+          &lt;p&gt;&lt;b&gt;Phone:&lt;/b&gt; ${l.phone || "-"}&lt;/p&gt;
+          &lt;p&gt;&lt;b&gt;Email:&lt;/b&gt; ${l.email || "-"}&lt;/p&gt;
+          &lt;div class="map-link" onclick="window.open('http://googleusercontent.com/maps.google.com/7{l.lat},${l.long}')"&gt;📍&lt;/div&gt;
+        &lt;/div&gt;
+      `;
+    });
+  }
+
+  async function connect() {
+    const pin = document.getElementById("pincode").value.trim();
+    const msg = document.getElementById("validationMsg");
+    msg.textContent = "";
+    if (!pin) { msg.textContent = "Enter pincode"; return; }
+    if (!/^\d{6}$/.test(pin)) { msg.textContent = "Invalid pincode"; return; }
+    const locations = await fetchLocations(pin);
+    if (!locations.length) { msg.textContent = "No locations found"; return; }
+    renderMap(locations);
+    renderCards(locations);
+  }
+
+  window.addEventListener("DOMContentLoaded", async () =&gt; {
+    const locations = await fetchLocations();
+    renderMap(locations);
+  });
+</script></template>
+        <div class="s_embed_code_embedded o_not_editable container"><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><title>Connect with Auric Mills</title><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/><style>
+  /* Wrapper for safety */
+  #cit-main-wrapper {
+    width: 100%;
+    overflow-x: hidden;
+  }
+
+  /* Original Classes - Inko touch nahi kiya gaya */
+  .container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 0 16px 48px;
+    box-sizing: border-box;
+  }
+
+  .title {
+    text-align: center;
+    font-size: 32px;
+    font-weight: bolder;
+    margin-top: 0;
+    margin-bottom: 12px;
+  }
+
+  .brand-text {
+    text-align: center;
+    font-size: 16px;
+    color: #6b7280;
+    line-height: 1.6;
+    margin-bottom: 45px;
+  }
+
+  .connect-box {
+    max-width: 480px;
+    margin: auto;
+  }
+
+  .input-row {
+    display: flex;
+    gap: 8px;
+  }
+
+  .input-row input {
+    flex: 1;
+    padding: 10px 12px;
+    font-size: 15px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+  }
+
+  .input-row button {
+    padding: 10px 18px;
+    border-radius: 8px;
+    border: none;
+    background: #7a4a1d;
+    color: #fff;
+    font-size: 15px;
+    cursor: pointer;
+  }
+
+  .validation {
+    margin-top: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #6b7280;
+  }
+
+  .cards {
+    display: none;
+    margin: 32px 0;
+    display: flex;
+    flex-wrap: wrap; 
+    gap: 16px;
+    justify-content: center;
+  }
+
+  .card {
+    background: #fff;
+    padding: 18px;
+    border-radius: 14px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+    position: relative;
+    flex: 1 1 300px;
+    max-width: 100%;
+  }
+
+  .card .type {
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  .type.operational { color: #15803d; }
+  .type.progress { color: #2563eb; }
+  .type.planning { color: #ea580c; }
+
+  .card p {
+    font-size: 14px;
+    margin: 4px 0;
+    color: #444;
+  }
+
+  .map-link {
+    position: absolute;
+    bottom: 14px;
+    right: 14px;
+    font-size: 22px;
+    cursor: pointer;
+  }
+
+  #map {
+    height: 420px;
+    border-radius: 14px;
+    width: 100%;
+  }
+
+  /* 1. TABLET FIX (Between 601px and 1024px) */
+  @media (min-width: 601px) and (max-width: 1024px) {
+    .container {
+      padding: 0 20px 15px !important; /* Force side gaps on Tablets */
+    }
+    #map {
+      width: 100% !important;
+    }
+  }
+
+  /* 2. MOBILE FIX (Up to 600px) */
+  @media (max-width: 600px) {
+    .container {
+      padding: 0 10px 10px !important; /* Side gap for small screens */
+    }
+    .title {
+      font-size: 22px;
+      padding: 0 10px;
+    }
+    .brand-text {
+      font-size: 14px;
+      padding: 0 15px;
+    }
+    .input-row {
+      flex-direction: column;
+      padding: 0 10px;
+    }
+    #map {
+      height: 320px;
+      width: 94% !important; 
+      margin: 0 auto !important;
+      display: block;
+    }
+    .cards {
+      padding: 0 15px;
+    }
+  }
+</style><div id="cit-main-wrapper">
+  <div class="container">
+    <div class="title">Let's Connect with Auric Mills</div>
+
+    <div class="brand-text">
+      Connect with Auric Mills to discover verified milling locations near you.<br/>
+      Get direct access to operational units and upcoming facilities.<br/>
+      Transparency, accessibility, and trust right at your fingertips.
+    </div>
+
+    <div class="connect-box">
+      <div class="input-row">
+        <input type="text" id="pincode" placeholder="Enter pincode" maxlength="6"/>
+        <button onclick="connect()">Connect</button>
+      </div>
+      <div class="validation" id="validationMsg"/>
+    </div>
+
+    <div class="cards" id="cards"/>
+
+    <div id="map"/>
+  </div>
+</div><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"/><script>
+  /* ================= MAP LOGIC (NO CHANGES) ================= */
+  const indiaBounds = [[6.5, 68.1], [35.7, 97.4]];
+  const map = L.map("map", {
+    maxBounds: indiaBounds,
+    minZoom: 4,
+    maxZoom: 8,
+  }).setView([22.5937, 78.9629], 5);
+
+  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png").addTo(map);
+
+  let markers = [];
+
+  const icons = {
+    Operational: L.icon({
+      iconUrl: "https://maps.google.com/mapfiles/ms/icons/green-dot.png",
+      iconSize: [32, 32],
+    }),
+    "Under Development": L.icon({
+      iconUrl: "https://maps.google.com/mapfiles/ms/icons/blue-dot.png",
+      iconSize: [32, 32],
+    }),
+    "Under Planning": L.icon({
+      iconUrl: "https://maps.google.com/mapfiles/ms/icons/orange-dot.png",
+      iconSize: [32, 32],
+    }),
+  };
+
+  const stateFallbackCoords = {
+    Delhi: [28.6139, 77.2090], Maharashtra: [19.7515, 75.7139],
+    Karnataka: [15.3173, 75.7139], "Tamil Nadu": [11.1271, 78.6569],
+    Telangana: [18.1124, 79.0193], Gujarat: [22.2587, 71.1924],
+    Rajasthan: [27.0238, 74.2179], "Uttar Pradesh": [26.8467, 80.9462],
+    "West Bengal": [22.9868, 87.8550], Kerala: [10.8505, 76.2711],
+    Punjab: [31.1471, 75.3412], Haryana: [29.0588, 76.0856],
+    "Madhya Pradesh": [22.9734, 78.6569], Bihar: [25.0961, 85.3131],
+    Odisha: [20.9517, 85.0985], "Andhra Pradesh": [15.9129, 79.7400],
+  };
+
+  async function fetchLocations(pincode = "") {
+    const url = pincode ? `/api/get-locations?pincode=${pincode}` : `/api/get-locations`;
+    const res = await fetch(url);
+    const json = await res.json();
+    return json.data || [];
+  }
+
+  function clearMarkers() {
+    markers.forEach((m) =&gt; map.removeLayer(m));
+    markers = [];
+  }
+
+  function renderMap(locations) {
+    clearMarkers();
+    locations.forEach((l) =&gt; {
+      let lat = l.lat; let lng = l.long;
+      if ((!lat || !lng) &amp;&amp; l.state &amp;&amp; stateFallbackCoords[l.state]) {
+        [lat, lng] = stateFallbackCoords[l.state];
+      }
+      if (!lat || !lng) return;
+      const status = l.tags[0];
+      const icon = icons[status] || icons["Operational"];
+      const marker = L.marker([lat, lng], { icon }).addTo(map).bindPopup(`
+          &lt;b&gt;${l.name}&lt;/b&gt;&lt;br/&gt;${status}&lt;br/&gt;${l.city || l.state}
+      `);
+      markers.push(marker);
+    });
+    if (markers.length) {
+      const group = new L.featureGroup(markers);
+      map.fitBounds(group.getBounds().pad(0.3));
+    }
+  }
+
+  function renderCards(locations) {
+    const cards = document.getElementById("cards");
+    cards.innerHTML = "";
+    cards.style.display = locations.length ? "flex" : "none";
+    locations.forEach((l) =&gt; {
+      const status = l.tags[0];
+      const typeClass = status === "Operational" ? "operational" : 
+                        status === "Under Development" ? "progress" : "planning";
+      cards.innerHTML += `
+        &lt;div class="card"&gt;
+          &lt;div class="type ${typeClass}"&gt;${status}&lt;/div&gt;
+          &lt;p&gt;&lt;b&gt;${l.name}&lt;/b&gt;&lt;/p&gt;
+          &lt;p&gt;${l.street} ${l.street2}&lt;/p&gt;
+          &lt;p&gt;${l.city} - ${l.pincode}&lt;/p&gt;
+          &lt;p&gt;&lt;b&gt;Phone:&lt;/b&gt; ${l.phone || "-"}&lt;/p&gt;
+          &lt;p&gt;&lt;b&gt;Email:&lt;/b&gt; ${l.email || "-"}&lt;/p&gt;
+          &lt;div class="map-link" onclick="window.open('http://googleusercontent.com/maps.google.com/7{l.lat},${l.long}')"&gt;📍&lt;/div&gt;
+        &lt;/div&gt;
+      `;
+    });
+  }
+
+  async function connect() {
+    const pin = document.getElementById("pincode").value.trim();
+    const msg = document.getElementById("validationMsg");
+    msg.textContent = "";
+    if (!pin) { msg.textContent = "Enter pincode"; return; }
+    if (!/^\d{6}$/.test(pin)) { msg.textContent = "Invalid pincode"; return; }
+    const locations = await fetchLocations(pin);
+    if (!locations.length) { msg.textContent = "No locations found"; return; }
+    renderMap(locations);
+    renderCards(locations);
+  }
+
+  window.addEventListener("DOMContentLoaded", async () =&gt; {
+    const locations = await fetchLocations();
+    renderMap(locations);
+  });
+</script></div>
+    </section>
+    
+</div>
+    </t>
+</template>
+</odoo>
