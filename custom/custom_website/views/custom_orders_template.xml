@@ -1,0 +1,78 @@
+<odoo>
+    <template id="portal_my_orders_custom" inherit_id="sale.portal_my_orders" name="your orders page">
+        <xpath expr="//t[@t-call='portal.portal_table']" position="replace">
+            
+            <div class="d-none d-md-block">
+                <t t-call="portal.portal_table">
+                    <thead>
+                        <tr class="active">
+                            <th>Sales Order #</th>
+                            <th class="text-end">Order Date</th>
+                            <th class="text-end">Shipping Status</th>
+                            <th name="order_total" class="text-end">Total</th>
+                        </tr>
+                    </thead>
+                    <t t-foreach="orders" t-as="order">
+                        <tr>
+                            <td><a t-att-href="order.get_portal_url()"><t t-out="order.name"/></a></td>
+                            <td class="text-end">
+                                <span t-field="order.date_order" t-options="{'widget': 'date'}"/>&amp;nbsp;
+                                <span t-field="order.date_order" t-options="{'time_only': True}"/>
+                            </td>
+                            <td class="text-end">
+                                <span t-if="order.delivery_status == 'pending'" class="badge rounded-pill text-bg-warning">Not Delivered</span>
+                                <span t-elif="order.delivery_status == 'started'" class="badge rounded-pill text-bg-primary">Started</span>
+                                <span t-elif="order.delivery_status == 'partial'" class="badge rounded-pill text-bg-info">Partially Delivered</span>
+                                <span t-elif="order.delivery_status == 'full'" class="badge rounded-pill text-bg-success">Delivered</span>
+                                <span t-else="" class="badge rounded-pill text-bg-danger">Not Available</span>
+                            </td>
+                            <td class="text-end">
+                                <span t-field="order.amount_total"/>
+                            </td>
+                        </tr>
+                    </t>
+                </t>
+            </div>
+
+            <div class="d-md-none">
+                <t t-foreach="orders" t-as="order">
+                    <div class="card mb-3 shadow-sm border-0">
+                        <div class="card-body">
+                            <div class="row mb-2">
+                                <div class="col-6 text-start">
+                                    <small class="text-muted d-block">Sales Order</small>
+                                    <strong><a t-att-href="order.get_portal_url()"><t t-out="order.name"/></a></strong>
+                                </div>
+                                <div class="col-6 text-end">
+                                    <small class="text-muted d-block">Total</small>
+                                    <strong t-field="order.amount_total" style="color: #665d7e;"/>
+                                </div>
+                            </div>
+
+                            <hr class="mt-0 mb-2" style="opacity: 0.1;"/>
+
+                            <div class="d-flex justify-content-between align-items-center py-1">
+                                <span class="text-muted small">Order Date</span>
+                                <span class="small text-end">
+                                    <span t-field="order.date_order" t-options="{'widget': 'date'}"/> 
+                                    <span t-field="order.date_order" t-options="{'time_only': True}"/>
+                                </span>
+                            </div>
+
+                            <div class="d-flex justify-content-between align-items-center py-1">
+                                <span class="text-muted small">Shipping Status</span>
+                                <span class="small text-end">
+                                    <span t-if="order.delivery_status == 'pending'" class="badge rounded-pill text-bg-warning">Not Delivered</span>
+                                    <span t-elif="order.delivery_status == 'started'" class="badge rounded-pill text-bg-primary">Started</span>
+                                    <span t-elif="order.delivery_status == 'partial'" class="badge rounded-pill text-bg-info">Partially Delivered</span>
+                                    <span t-elif="order.delivery_status == 'full'" class="badge rounded-pill text-bg-success">Delivered</span>
+                                    <span t-else="" class="badge rounded-pill text-bg-danger">Not Available</span>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </div>
+        </xpath>
+    </template>
+</odoo>

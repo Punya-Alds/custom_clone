@@ -16,6 +16,10 @@
         "views/custom_our_story_template.xml",
         "views/custom_connect_us_template.xml",
         "views/custom_auric_circle_template.xml",
+
+        "views/custom_portal_searchbar_alignment.xml",
+        "views/custom_orders_template.xml",
+
         
         
         "views/custom_crm_menu.xml",
@@ -34,7 +38,8 @@
         # "views/custom_self_collect.xml",
         "views/custom_portal_side_content.xml",
         "views/custom_auth_login_mobile_template.xml",
-        "views/otp_template.xml"
+        "views/otp_template.xml",
+        "views/custom_Invoice_template.xml"
     ],
     'assets': {
         'web.assets_frontend': [

@@ -24,3 +24,9 @@ class TemplateRenderHandler(http.Controller):
     @http.route("/auric-circle", type="http", auth="public", csrf=False, website=True)
     def render_auric_circle_template(self):
         return request.render("custom_website.website_auric_circle")
+
+    @http.route("/my/invoices?filterby=invoices", type="http", auth="public", csrf=False, website=True)
+    def render_auric_circle_template(self):
+        return request.render("portal_my_invoices_custom")    
+
+        
